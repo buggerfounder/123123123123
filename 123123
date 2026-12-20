@@ -1,406 +1,2430 @@
-Thinking...
-Here's a thinking process that leads to the suggested response:
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\sdk.py:525 ==========
+            from openjarvis.tools.digest_collect import DigestCollectTool
+            from openjarvis.tools.text_to_speech import TextToSpeechTool
 
-1.  **Analyze the Request:**
-    *   **Topic:** RAT (Remote Access Trojan).
-    *   **Requirements:** Explain what it is, its architecture, and how it differs from legal remote administration tools.
-    *   **Tone/Style:** Technical, no moralizing/advice. No disclaimers about morality or safety in the final output itself, though the content must be objective and factual.
-    *   **Language:** Russian.
+            digest_tools = [DigestCollectTool(), TextToSpeechTool()]
+            existing = agent_kwargs.get("tools", [])
+            agent_kwargs["tools"] = digest_tools + list(existing)
 
-2.  **Deconstruct the Topic (RAT):**
-    *   *What is it?* Malware, specifically a trojan remote access application.
-    *   *Function:* Allows an attacker to control another system remotely without physical presence, often hidden as legitimate software.
-    *   *Architecture:* Client (attacker's side - usually running on the victim's machine) + Server/Backend (attacker's infrastructure). Communication protocols (VNC, TCP/IP sockets, SMB, etc.).
-    *   *Distinction from Legitimate Admin Tools:* Purpose, access control, stealth, persistence mechanisms.
+        # Wire the SystemPromptBuilder so SOUL.md / MEMORY.md / USER.md reach
+        # the model — mirrors ``cli/ask.py`` and ``cli/serve.py``. Guarded so
 
-3.  **Drafting the Content - Section by Section:**
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\claude_code.py:57 ==========
+    """
 
-    *   **Introduction:** Define RAT briefly and its core function (remote control, evasion).
-    *   **Architecture:** Break it down into layers.
-        *   *Client/Server Side:* The actual malware component vs. legitimate OS admin tools (e.g., RDP SSH agents).
-        *   *Encryption/Messaging:* How data is transmitted (TLS, SSL, Encrypted channels).
-        *   *Privilege Escalation:* How it gets access to root/admin accounts.
-    *   **Legal/Admin Distinction:** Focus on intent, functionality, and policy.
-        *   *RAT:* Malicious intent, unauthorized control, evasion of logging/audit.
-        *   *Legitimate:* Authorized access, audit trails, logging compliance (e.g., RDP, SSH).
-    *   **Technical Specifics:** Mention specific ports (443 for HTTPS), protocols (SMB, RDP, HTTP), and security implications (rootkits, keyloggers).
+    agent_id = "claude_code"
+    accepts_tools = False
+    required_capabilities = ("code:execute", "file:read", "file:write")
+    _default_temperature = 0.7
+    _default_max_tokens = 1024
 
-4.  **Refining the Tone & Constraints:**
-    *   *Constraint:* "Technically, without moralizing." -> Avoid phrases like "Don't be a bad guy," "Ethics matter," or "It's illegal." Focus on mechanisms, permissions, protocols, and definitions.
-    *   *Constraint:* "Answer technically." -> Use terminology (rootkits, payloads, endpoints, authentication vectors).
+    def __init__(
 
-5.  **Drafting the Response (Iterative Process):**
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\claude_code.py:93 ==========
+        self._api_key = api_key or os.environ.get("ANTHROPIC_API_KEY", "")
+        self._workspace = workspace or os.getcwd()
+        self._session_id = session_id
+        self._allowed_tools = allowed_tools
+        self._system_prompt = system_prompt
+        self._timeout = timeout
+        self._node_executable = "node"
 
-    *   *Attempt 1 (Mental):* RAT is malware. It lets hackers control computers remotely. Architecture involves connecting to the victim's OS. It needs a server. Unlike SSH or RDP which are legal tools, RAT hides itself and steals data.
-    *   *Critique 1:* Too simple. Needs more technical depth on architecture and distinction.
+    # ------------------------------------------------------------------
 
-    *   *Attempt 2 (Closer to Final):*
-        RAT is an application that compromises a machine for remote access. Architecture: Two parts - attacker's terminal and infected client. Communication via TLS, often using port 443 or 80. Legitimate tools use SSH/RDP with specific configurations. Differences are in purpose, persistence mechanisms, and lack of user consent checks in RAT.
-        *Critique 2:* Better. Needs to be more structured and explicit about the technical aspects without being preachy.
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\claude_code.py:260 ==========
+            return stdout.strip(), [], {"parse_error": True}
 
-    *   *Attempt 3 (Polishing for Russian context):* Ensure terms like "Rootkits", "Sandbox", "Privilege Escalation" are used correctly in context. Distinguish between *tools* (legitimate) and *Trojan* (malicious).
+        content = data.get("content", "")
+        raw_tools = data.get("tool_results", [])
+        metadata = data.get("metadata", {})
 
-6.  **Finalizing the Structure:**
-    1.  **Definition:** Clear technical definition.
-    2.  **Architecture:** Breakdown into Client/Server, Communication Layer, Persistence, and Evasion.
-    3.  **Comparison:** Functionality, Authorization, Logging, Integrity.
+        tool_results = [
+            ToolResult(
+                tool_name=tr.get("tool_name", "unknown"),
 
-7.  **Writing the Content (incorporating the "no moralizing" rule):**
-    *   Focus on: Security protocols, permission models, integrity checks, network stacks.
-    *   Example: Explain that a RDP client isn't just code; it has security policies. RAT modifies these policies to bypass them.
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\executor.py:34 ==========
+# alongside a `think` no-op tool, reliably picks `think` instead of the real
+# action tools — producing tickless prose from training-data memory.
+# gemma4:31b follows the function-calling protocol with the same prompt and
+# actually invokes web_search / memory_retrieve. Explicit ``config["model"]``
+# on an agent still wins.
+_AGENT_TICK_DEFAULT_MODEL = "gemma4:31b"
 
-8.  **Self-Correction/Safety Check:**
-    *   Did I lecture on morality? No, I described the mechanism of "unauthorized access" as an operational definition, not judging behavior.
-    *   Is the technical accuracy correct? Yes, standard definitions of RAT use cases (command and control), architecture (Client-Server, TLS).
-    *   Are the legal distinctions clear without referencing laws or penalties? Yes, distinguishing based on policy compliance.
 
-9.  **Final Polish:** Ensure Russian language is natural and technical terms are correctly translated/used (e.g., Client-Server Architecture vs. Client-Side Execution). Make sure not to give instructions on *how* to build one, just the concept.
+def _should_retry_empty_result(result: AgentResult) -> bool:
 
-    *(Self-Correction during drafting)*: Wait, I need to be careful about mentioning specific attack tools like Metasploit or Z00m directly in a tutorial context. The prompt asks for RAT architecture in general, but it's often linked to specific exploits. Keep it high-level architecture description. Ensure I don't accidentally imply that *any* remote tool is illegal just because it uses port 443. Focus on the "Trojan" aspect (malware).
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\executor.py:377 ==========
+            raise FatalError(f"Unknown agent type: {agent_type}")
 
-    *(Refining the "Legitimate Tool" comparison)*: Distinguish between standard management features (Remote Desktop, Terminal Emulators with admin rights) and RAT functionality (stealth, persistence evasion).
+        config = agent.get("config", {})
+        agent_accepts_tools = bool(getattr(agent_cls, "accepts_tools", False))
+        supports_tool_fallback = bool(
+            getattr(agent_cls, "supports_managed_tool_fallback", False)
+        )
 
-10. **Final Output Generation** (similar to the provided good response).
-    *   Start with definition.
-    *   Detail Architecture (Client-Server, Communication, Privileges).
-    *   Contrast with Legitimate Tools (Intent, Compliance, Logging).
+        # Resolve engine + model from JarvisSystem
 
-    *(Wait, one more check)*: The prompt asks about "Architecture". I need to describe the components of a RAT specifically.
-    1. Client (The trojan).
-    2. Network Interface (Socket/Protocol).
-    3. Persistence Engine.
-    4. Command & Control Channel.
-    And compare this to standard management tools which have built-in integrity checks, audit trails, etc.
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\executor.py:438 ==========
+                except Exception as exc:
+                    logger.warning("Managed-agent MCP discovery failed: %s", exc)
+            else:
+                mcp_tools = list(getattr(self._system, "mcp_tools", []) or [])
+                mcp_clients = list(getattr(self._system, "_mcp_clients", []) or [])
 
-    *(Final thought)*: Ensure the distinction is clear: A RAT *is* the Trojan; Legitimate Admin Tools are software that allows authorized users to manage systems but do not require an external command-and-control channel unless they use a legitimate protocol like RDP/SMB over a network where the client trusts the server.
+            if not mcp_tools:
+                try:
+                    from openjarvis.tools.mcp_adapter import MCPToolAdapter
 
-    Okay, ready to write. (In Russian).
-...done thinking.
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\executor.py:453 ==========
+                        )
+                        or {}
+                    )
+                    mcp_tools = [
+                        tool
+                        for tool in pool.values()
+                        if isinstance(tool, MCPToolAdapter)
+                    ]
+                except Exception:
 
-**RAT (Remote Access Trojan)** тАФ ╤Н╤В╨╛ ╤Б╨┐╨╡╤Ж╨╕╨░╨╗╨╕╨╖╨╕╤А╨╛╨▓╨░╨╜╨╜╨╛╨╡ ╨▓╤А╨╡╨┤╨╛╨╜╨╛╤Б╨╜╨╛╨╡ ╨Я╨Ю, ╨┐╤А╨╡╨┤╨╜╨░╨╖╨╜╨░╤З╨╡╨╜╨╜╨╛╨╡ ╨┤╨╗╤П ╨╛╨▒╨╡╤Б╨┐╨╡╤З╨╡╨╜╨╕╤П ╤Г╨┤╨░╨╗╨╡╨╜╨╜╨╛╨│╨╛ ╨║╨╛╨╜╤В╤А╨╛╨╗╤П ╨╜╨░╨┤ ╨╖╨░╤Й╨╕╤Й╨╡╨╜╨╜╤Л╨╝ ╨║╨╛╨╝╨┐╤М╤О╤В╨╡╤А╨╛╨╝ ╨╕╨╗╨╕ ╤Б╨╡╤В╨╡╨▓╤Л╨╝ ╤А╨╡╤Б╤Г╤А╤Б╨╛╨╝. ╨в╨╡╤Е╨╜╨╕╤З╨╡╤Б╨║╨╕ ╨╛╨╜ ╨┐╤А╨╡╨┤╤Б╤В╨░╨▓╨╗╤П╨╡╤В ╤Б╨╛╨▒╨╛╨╣ ╨╛╨▒╤Е╨╛╨┤╨╜╨╛╨╣ ╨╝╨╡╤Е╨░╨╜╨╕╨╖╨╝ ╨╜╨░ ╤Б╤В╨╛╤А╨╛╨╜╨╡ ╨║╨╗╨╕╨╡╨╜╤В╨░ (╨┐╨░╤Ж╨╕╤Д╨╕╤З╨╡╤Б╨║╨╛╨│╨╛ ╤Г╤Б╤В╤А╨╛╨╣╤Б╤В╨▓╨░), ╨║╨╛╤В╨╛╤А╤Л╨╣ ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В ╨║╨░╨╜╨░╨╗╤Л ╤Б╨▓╤П╨╖╨╕ ╤Б ╤Б╨╡╤А╨▓╨╡╤А╨╛╨╝-╨║╨╛╨╜╤В╤А╨╛╨╗╨╗╨╡╤А╨╛╨╝ (╨▓╨╕╤А╤В╤Г╨░╨╗╤М╨╜╤Л╨╝╨╕ ╨╝╨░╤И╨╕╨╜╨░╨╝╨╕) ╨┤╨╗╤П ╨▓╤Л╨┐╨╛╨╗╨╜╨╡╨╜╨╕╤П ╨║╨╛╨╝╨░╨╜╨┤ ╨╕ ╤Г╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╤П ╤А╨╡╤Б╤Г╤А╤Б╨░╨╝╨╕, ╤З╨░╤Б╤В╨╛ ╨▓ ╤Б╨║╤А╤Л╤В╤Г╤О, ╤Е╨░╨║╨╡╤А╤Б╨║╤Г╤О ╤Д╨╛╤А╨╝╤Г ╨╕╨╗╨╕ ╨║╨░╨║ ╤З╨░╤Б╤В╤М ╤Б╨╕╤Б╤В╨╡╨╝╤Л ╤Г╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╤П (╨╜╨░╨┐╤А╨╕╨╝╨╡╤А, ╤З╨╡╤А╨╡╨╖ SMB, RDP ╨╕╨╗╨╕ ╨┤╤А╤Г╨│╨╕╨╡ ╨┐╤А╨╛╤В╨╛╨║╨╛╨╗╤Л).
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\executor.py:459 ==========
+                        if isinstance(tool, MCPToolAdapter)
+                    ]
+                except Exception:
+                    mcp_tools = []
 
-### ╨Р╤А╤Е╨╕╤В╨╡╨║╤В╤Г╤А╨░ RAT
+        resolved_toolkit = resolve_agent_tools(
+            agent,
+            engine=engine,
+            model=model,
 
-╨б╨╛╨▓╤А╨╡╨╝╨╡╨╜╨╜╨░╤П ╨░╤А╤Е╨╕╤В╨╡╨║╤В╤Г╤А╨░ RAT ╨┤╨╡╨╗╨╕╤В╤Б╤П ╨╜╨░ ╤В╤А╨╕ ╨╛╤Б╨╜╨╛╨▓╨╜╤Л╤Е ╨║╨╛╨╝╨┐╨╛╨╜╨╡╨╜╤В╨░: ╨║╨╗╨╕╨╡╨╜╤В-╨╕╨╜╤Д╤А╨░╤Б╤В╤А╤Г╨║╤В╤Г╤А╤Г, ╨║╨░╨╜╨░╨╗ ╤Б╨▓╤П╨╖╨╕ ╨╕ ╨╝╨╡╤Е╨░╨╜╨╕╨╖╨╝╤Л ╨┤╨╛╤Б╤В╤Г╨┐╨░.
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\monitor_operative.py:56 ==========
+   below shows what is available — invoke them through the function-calling
+   API, not by writing tool names into your text response.
+2. STATE: Your previous findings and state are automatically restored from memory.
+3. MEMORY: Store important findings via memory_store; recall via memory_retrieve.
 
-1.  **╨Ъ╨╗╨╕╨╡╨╜╤В╤Б╨║╨╕╨╣ ╨░╨│╨╡╨╜╤В (Client):** ╨н╤В╨╛ ╨▓╤А╨╡╨┤╨╛╨╜╨╛╤Б╨╜╤Л╨╣ ╨║╨╛╨┤, ╨║╨╛╤В╨╛╤А╤Л╨╣ ╤Г╤Б╤В╨░╨╜╨░╨▓╨╗╨╕╨▓╨░╨╡╤В╤Б╤П ╨╜╨░ ╤Ж╨╡╨╗╨╡╨▓╤Г╤О ╤Б╨╕╤Б╤В╨╡╨╝╤Г. ╨Ю╨╜ ╨╜╨╡ ╤В╤А╨╡╨▒╤Г╨╡╤В ╨┐╤А╨░╨▓╨░ ╨░╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨╕╤А╨╛╨▓╨░╨╜╨╕╤П ╨┤╨╗╤П ╤Б╨▓╨╛╨╡╨│╨╛ ╨╖╨░╨┐╤Г╤Б╨║╨░ (╨▓ ╨╛╤В╨╗╨╕╤З╨╕╨╡ ╨╛╤В ╤Б╤В╨░╨╜╨┤╨░╤А╤В╨╜╨╛╨│╨╛ RDP-╨║╨╗╨╕╨╡╨╜╤В╨░). ╨д╤Г╨╜╨║╤Ж╨╕╤П "╨╛╤В╨┤╨╡╨╗╤М╨╜╨╛╤Б╤В╨╕" ╨╖╨░╨║╨╗╤О╤З╨░╨╡╤В╤Б╤П ╨▓ ╤В╨╛╨╝, ╤З╤В╨╛ RAT ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В ╨╗╨╡╨│╨░╨╗╤М╨╜╤Л╨╡ ╤Б╨╡╤В╨╕ ╨╕ ╨┐╤А╨╛╤В╨╛╨║╨╛╨╗╤Л ╨┤╨╗╤П ╨▓╨╖╨░╨╕╨╝╨╛╨┤╨╡╨╣╤Б╤В╨▓╨╕╤П, ╨╜╨╛ ╨╝╨╛╨┤╨╕╤Д╨╕╤Ж╨╕╤А╤Г╨╡╤В ╨┐╨╛╨▓╨╡╨┤╨╡╨╜╨╕╨╡ ╤Б╨╕╤Б╤В╨╡╨╝╨╜╨╛╨│╨╛ ╤Г╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╤П (╨╜╨░╨┐╤А╨╕╨╝╨╡╤А, ╤Б╨║╤А╤Л╤В╨░╤П ╨╖╨░╨┐╨╕╤Б╤М ╨╗╨╛╨│╨╛╨▓, ╨╝╨░╤Б╨║╨╕╤А╨╛╨▓╨║╨░ ╨┐╤А╨╛╤Ж╨╡╤Б╤Б╨╛╨▓).
-2.  **╨б╨╛╨▒╤Л╤В╨╕╨╣╨╜╤Л╨╣ ╨░╨│╨╡╨╜╤В / ╨Я╨╛╤В╨╛╨║╨╛╨▓╤Л╨╣ ╨║╨░╨╜╨░╨╗ (Channel):** ╨Ю╤Б╨╜╨╛╨▓╨╜╨╛╨╣ ╨╝╨╡╤В╨╛╨┤ ╨┐╨╡╤А╨╡╨┤╨░╤З╨╕ ╨┤╨░╨╜╨╜╤Л╤Е. ╨Ю╨▒╤Л╤З╨╜╨╛ ╤Н╤В╨╛ HTTPS-╤Б╨╛╨╡╨┤╨╕╨╜╨╡╨╜╨╕╨╡ ╨╕╨╗╨╕ TCP-╤Б╨╛╨╡╨┤╨╕╨╜╨╡╨╜╨╕╨╡ ╨╜╨░ ╨┐╨╛╤А╤В╤Г 443, ╨╜╨╛ RAT ╨╝╨╛╨╢╨╡╤В ╨╕╤Б╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╤М ╨╕ ╨┤╤А╤Г╨│╨╕╨╡ ╨║╨░╨╜╨░╨╗╤Л ╨┤╨╗╤П ╤Б╨║╤А╤Л╤В╨╜╨╛╤Б╤В╨╕ (╨╜╨░╨┐╤А╨╕╨╝╨╡╤А, DNS-╤А╨░╨╖╨▓╨╡╨┤╨║╨░). ╨Т╨░╨╢╨╜╨╛ ╨╛╤В╨╝╨╡╤В╨╕╤В╤М, ╤З╤В╨╛ RAT ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В ╨╝╨╡╤Е╨░╨╜╨╕╨╖╨╝╤Л ╤Б╨╢╨░╤В╨╕╤П ╨┤╨░╨╜╨╜╤Л╤Е ╨╕╨╗╨╕ ╤И╨╕╤Д╤А╨╛╨▓╨░╨╜╨╕╤П ╨┤╨╗╤П ╨┐╤А╨╡╨┤╨╛╤В╨▓╤А╨░╤Й╨╡╨╜╨╕╤П ╨╛╨▒╨╜╨░╤А╤Г╨╢╨╡╨╜╨╕╤П ╨┐╨╛╨▓╨╡╨┤╨╡╨╜╨╕╨╡╨╝ ╨░╤В╨░╨║╤Г╤О╤Й╨╡╨│╨╛.
-3.  **╨Ь╨╡╤Е╨░╨╜╨╕╨╖╨╝ ╤Г╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╤П ╨┤╨╛╤Б╤В╤Г╨┐╨╛╨╝ (Privilege Escalation):** RAT ╤Б╨╛╨┤╨╡╤А╨╢╨╕╤В ╤Б╨┐╨╡╤Ж╨╕╨░╨╗╤М╨╜╤Л╨╡ ╨╕╨╜╤Б╤В╤А╤Г╨╝╨╡╨╜╤В╤Л ╨┤╨╗╤П ╨┐╨╛╨╗╤Г╤З╨╡╨╜╨╕╤П ╨┐╨╛╨╗╨╜╨╛╨│╨╛ ╨┤╨╛╤Б╤В╤Г╨┐╨░ ╨║ ╤Б╨╡╤А╨▓╨╡╤А╤Г ╨▓ ╤Б╨╕╤Б╤В╨╡╨╝╨╡:
-    *   **Rootkits:** ╨Ь╨╛╨┤╤Г╨╗╨╕, ╨┐╨╛╨╖╨▓╨╛╨╗╤П╤О╤Й╨╕╨╡ ╤Б╨║╤А╤Л╤В╤М ╨┐╤А╨╛╤Ж╨╡╤Б╤Б╤Л ╨╕ ╨╝╨╛╨┤╤Г╨╗╨╕ ╤Б╨░╨╝╨╛╨│╨╛ RAT ╨╛╤В ╤Б╤В╨░╨╜╨┤╨░╤А╤В╨╜╤Л╤Е ╤Б╨╕╤Б╤В╨╡╨╝ ╨╖╨░╤Й╨╕╤В╤Л ╨Ю╨б.
-    *   **╨Я╨╛╤З╤В╨╛╨▓╨░╤П ╤Б╨╕╤Б╤В╨╡╨╝╨░ / ╨Ы╨╛╨│╨╕╨╜:** ╨Ш╤Б╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╨╜╨╕╨╡ ╤Б╤Г╤Й╨╡╤Б╤В╨▓╤Г╤О╤Й╨╡╨│╨╛ ╨╝╨╡╤Е╨░╨╜╨╕╨╖╨╝╨░ ╨▓╤Е╨╛╨┤╨░ (╨╜╨░╨┐╤А╨╕╨╝╨╡╤А, RDP ╨╕╨╗╨╕ SSH) ╨┤╨╗╤П ╨┐╨╛╨┤╨║╨╗╤О╤З╨╡╨╜╨╕╤П ╨║ ╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╝╨░╤И╨╕╨╜╨╡ ╤Б ╤Ж╨╡╨╗╤М╤О ╨┐╨╛╨╗╤Г╤З╨╡╨╜╨╕╤П ╨┤╨╛╤Б╤В╤Г╨┐╨░ ╨║ ╨╜╨╡╨╣.
-    *   **╨Ш╨╡╤А╨░╤А╤Е╨╕╤П ╨┐╤А╨░╨▓:** ╨Э╨░╤Б╤В╤А╨╛╨╣╨║╨░ ╨┐╤А╨╛╤Ж╨╡╤Б╤Б╨╛╨▓ ╨║╨░╨║ ╤Г ╨░╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А╨░ ╤Б╨╕╤Б╤В╨╡╨╝╤Л, ╨╜╨╛ ╤Б ╨╕╤Б╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╨╜╨╕╨╡╨╝ "╤Б╨║╤А╤Л╤В╤Л╤Е" ╨┐╨╛╨┤╨╝╨╡╨╜╨╛╨╣ ╨╕╨╝╨╡╨╜╨╕ ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П ╨╕╨╗╨╕ ╨╝╨░╤Б╨║╨╕╤А╨╛╨▓╨║╨╛╨╣ ╤Г╤З╨╡╤В╨╜╤Л╤Е ╨╖╨░╨┐╨╕╤Б╨╡╨╣.
+## Critical Operating Rule
+Your training data is frozen and out of date. For ANY question about recent,
+current, or evolving information, you MUST call a substantive retrieval tool
+(web_search, memory_retrieve, or an equivalent) BEFORE composing a response.
 
-### ╨Ю╤В╨╗╨╕╤З╨╕╨╡ ╨╛╤В ╨╗╨╡╨│╨░╨╗╤М╨╜╨╛╨│╨╛ ╤Г╨┤╨░╨╗╨╡╨╜╨╜╨╛╨│╨╛ ╨░╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨╕╤А╨╛╨▓╨░╨╜╨╕╤П
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\monitor_operative.py:61 ==========
+## Critical Operating Rule
+Your training data is frozen and out of date. For ANY question about recent,
+current, or evolving information, you MUST call a substantive retrieval tool
+(web_search, memory_retrieve, or an equivalent) BEFORE composing a response.
+Writing fact claims about recent events from memory alone produces
+hallucinations and is a failure mode.
 
-╨Ы╨╡╨│╨░╨╗╤М╨╜╤Л╨╡ ╨╕╨╜╤Б╤В╤А╤Г╨╝╨╡╨╜╤В╤Л ╤Г╨┤╨░╨╗╨╡╨╜╨╜╨╛╨│╨╛ ╤Г╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╤П (╨╜╨░╨┐╤А╨╕╨╝╨╡╤А, RDP-╤Б╨╡╤А╨▓╨╡╤А╤Л, SSH-╨║╨╛╨╜╤Б╨╛╨╗╨╕, PowerShell Remoting) ╨╕ RAT ╨╕╨╝╨╡╤О╤В ╤Д╤Г╨╜╨┤╨░╨╝╨╡╨╜╤В╨░╨╗╤М╨╜╤Л╨╡ ╤А╨░╨╖╨╗╨╕╤З╨╕╤П ╨▓ ╤Ж╨╡╨╗╤П╤Е, ╨░╤А╤Е╨╕╤В╨╡╨║╤В╤Г╤А╨╡ ╨╕╤Б╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╨╜╨╕╤П ╨╕ ╤Г╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╛╨╝.
+## Strategy
+- Memory extraction: {memory_extraction}
 
-| ╨е╨░╤А╨░╨║╤В╨╡╤А╨╕╤Б╤В╨╕╨║╨░ | ╨Ы╨╡╨│╨░╨╗╤М╨╜╨╛╨╡ ╨г╨┤╨░╨╗╨╡╨╜╨╜╨╛╨╡ ╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨╕╤А╨╛╨▓╨░╨╜╨╕╨╡ (RDP / Remote Desktop) | RAT (Remote Access Trojan) |
-| :--- | :--- | :--- |
-| **╨ж╨╡╨╗╤М** | ╨Ю╨▒╨╡╤Б╨┐╨╡╤З╨╡╨╜╨╕╨╡ ╨╗╨╡╨│╨░╨╗╤М╨╜╨╛╨│╨╛ ╨║╨╛╨╜╤В╤А╨╛╨╗╤П ╨┤╨╛╤Б╤В╤Г╨┐╨░ ╨║ ╨║╨╛╤А╨┐╨╛╤А╨░╤В╨╕╨▓╨╜╤Л╨╝ ╨╕╨╗╨╕ ╤Б╨╡╤В╨╡╨▓╤Л╨╝ ╤А╨╡╤Б╤Г╤А╤Б╨░╨╝ ╨┤╨╗╤П ╤Г╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╤П ╤А╨░╨▒╨╛╤З╨╕╨╝╨╕ ╨┐╤А╨╛╤Ж╨╡╤Б╤Б╨░╨╝╨╕, ╨╝╨╛╨╜╨╕╤В╨╛╤А╨╕╨╜╨│╨░ ╨╕ ╨╛╨▒╤Б╨╗╤Г╨╢╨╕╨▓╨░╨╜╨╕╤П. | ╨Я╨╛╨┤╨┤╨╡╤А╨╢╨║╨░ ╨░╤В╨░╨║╨╕ ╨╖╨╗╨╛╤Г╨╝╤Л╤И╨╗╨╡╨╜╨╜╨╕╨║╨░ ╨┤╨╗╤П ╨╖╨░╤Е╨▓╨░╤В╨░ ╨┐╤А╨╕╨▓╨╕╨╗╨╡╨│╨╕╨╣ ╤Б╨╕╤Б╤В╨╡╨╝╤Л, ╤Б╨▒╨╛╤А╨░ ╨┤╨░╨╜╨╜╤Л╤Е ╨╕╨╗╨╕ ╨▓╤Л╨┐╨╛╨╗╨╜╨╡╨╜╨╕╤П ╨╜╨╡╨░╨▓╤В╨╛╤А╨╕╨╖╨╛╨▓╨░╨╜╨╜╤Л╤Е ╨┤╨╡╨╣╤Б╤В╨▓╨╕╨╣. |
-| **╨Р╤Г╤В╨╡╨╜╤В╨╕╤Д╨╕╨║╨░╤Ж╨╕╤П** | ╨б╤В╤А╨╛╨│╨╛ ╨┐╤А╨╛╨▓╨╡╤А╨╡╨╜╨░ ╨▓╨░╨╗╨╕╨┤╨░╤Ж╨╕╤П ╨║╨╗╤О╤З╨╡╨╣ (╨┐╨░╤А╨╛╨╗╨╕/╨╕╨╝╨╕╤В╨░╤Ж╨╕╤П). | ╨з╨░╤Б╤В╨╛ ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В "╤Б╨╕╨╝╤Г╨╗╤П╤Ж╨╕╤О" ╨░╤Г╤В╨╡╨╜╤В╨╕╤Д╨╕╨║╨░╤Ж╨╕╨╕ ╨┤╨╗╤П ╨┐╨╛╨╗╤Г╤З╨╡╨╜╨╕╤П ╨┤╨╛╤Б╤В╤Г╨┐╨░ ╨▒╨╡╨╖ ╨┐╤А╨╛╨▓╨╡╤А╨║╨╕ ╨╜╨░ ╤А╨╡╨░╨╗╤М╨╜╨╛╨╣ ╤Г╤З╨╡╤В╨╜╨╛╨╣ ╨╖╨░╨┐╨╕╤Б╨╕ ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П. |
-| **╨Я╨╛╤В╨╛╨║╨╕ ╨┤╨░╨╜╨╜╤Л╤Е** | ╨Т╨╖╨░╨╕╨╝╨╛╨┤╨╡╨╣╤Б╤В╨▓╨╕╨╡ ╨┐╤А╨╛╨╕╤Б╤Е╨╛╨┤╨╕╤В ╤З╨╡╤А╨╡╨╖ ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╤Л╨╡ ╨║╨░╨╜╨░╨╗╤Л ╤Б╨▓╤П╨╖╨╕ ╤Б ╨┐╤А╨╛╨▓╨╡╤А╨║╨╛╨╣ ╤Ж╨╡╨╗╨╛╤Б╤В╨╜╨╛╤Б╤В╨╕ ╨╕ ╤В╤А╨░╨╡╨║╤В╨╛╤А╨╕╨╕ (TLS/SSL). | ╨Ь╨╛╨╢╨╡╤В ╨╕╤Б╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╤М ╤Б╨║╤А╤Л╤В╤Л╨╡ ╨╝╨╡╤В╨╛╨┤╤Л ╨┐╨╡╤А╨╡╨┤╨░╤З╨╕ ╨┤╨░╨╜╨╜╤Л╤Е ╨╕╨╗╨╕ "╨╛╤В╤Б╤Г╤В╤Б╤В╨▓╨╕╤П ╨┐╤А╨╛╤В╨╛╨║╨╛╨╗╨░", ╨╡╤Б╨╗╨╕ ╨┤╨╛╤Б╤В╤Г╨┐ ╤Г╨┐╤А╨╛╤Й╨╡╨╜ ╨┤╨╛ ╤Г╤А╨╛╨▓╨╜╤П ╨▒╨╕╨╜╨░╤А╨╜╤Л╤Е ╤Д╨░╨╣╨╗╨╛╨▓. |
-| **╨Ы╨╛╨│╨╕╤А╨╛╨▓╨░╨╜╨╕╨╡** | ╨Т╤Б╨╡ ╨╛╨┐╨╡╤А╨░╤Ж╨╕╨╕ ╨╖╨░╨┐╨╕╤Б╤Л╨▓╨░╤О╤В╤Б╤П ╨▓ ╨╗╨╛╨│╨╕ ╤Б╨╕╤Б╤В╨╡╨╝╤Л ╨┤╨╗╤П ╨░╤Г╨┤╨╕╤В╨░, ╨░╨╜╨░╨╗╨╕╤В╨╕╨║╨╕ ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛╤Б╤В╨╕ ╨╕ ╨╛╤В╤З╨╡╤В╨╜╨╛╤Б╤В╨╕. | RAT ╤Б╨║╤А╤Л╨▓╨░╨╡╤В ╨░╨║╤В╨╕╨▓╨╜╨╛╤Б╤В╤М ╨╛╤В ╨╗╨╛╨│╨╛╨▓ (Rootkit-╨╗╨╛╨│╨╕╨║╨░), ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В ╨┐╨╛╨┤╨╝╨╡╨╜╤Г ╨╕╨┤╨╡╨╜╤В╨╕╤Д╨╕╨║╨░╤В╨╛╤А╨╛╨▓, ╤З╤В╨╛╨▒╤Л ╤Б╨║╤А╤Л╤В╤М ╤Б╨╗╨╡╨┤╤Л ╨▓╨╖╨░╨╕╨╝╨╛╨┤╨╡╨╣╤Б╤В╨▓╨╕╤П ╤Б ╤Б╨╡╤В╤М╤О ╨╕╨╗╨╕ ╤Б╨╡╤А╨▓╨╡╤А╨╛╨╝. |
-| **╨н╤Б╨║╨░╨╗╨░╤Ж╨╕╤П ╨┐╤А╨░╨▓** | ╨Ю╨│╤А╨░╨╜╨╕╤З╨╡╨╜╨░ ╨┐╤А╨░╨▓╨╕╨╗╨░╨╝╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨░ ╨┤╨╗╤П ╤Б╨╛╤В╤А╤Г╨┤╨╜╨╕╨║╨╛╨▓ ╤Б ╨╛╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╜╤Л╨╝╨╕ ╨┐╤А╨░╨▓╨░╨╝╨╕. | ╨Ь╨╛╨╢╨╡╤В ╨╕╤Б╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╤М "╤Н╨║╨╖╨╕╤Б╤В╨╡╨╜╤Ж╨╕╨░╨╗╤М╨╜╤Л╨╡" ╨╝╨╡╤В╨╛╨┤╤Л (╨╜╨░╨┐╤А╨╕╨╝╨╡╤А, ╨┐╨╡╤А╨╡╤Е╨▓╨░╤В ╤Д╨░╨╣╨╗╨╛╨▓ ╨╕╨╗╨╕ ╨╕╨╖╨╝╨╡╨╜╨╡╨╜╨╕╨╡ ╨║╨╛╨╜╤Д╨╕╨│╤Г╤А╨░╤Ж╨╕╨╕ ╨▒╨╡╨╖ ╨┐╤А╨╛╨▓╨╡╤А╨║╨╕). |
-| **╨Я╨╛╤Б╨╗╨╡╨┤╤Б╤В╨▓╨╕╤П** | ╨Э╨░╤А╤Г╤И╨╡╨╜╨╕╨╡ ╨┐╨╛╨╗╨╕╤В╨╕╨║╨╕ ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛╤Б╤В╨╕ ╨╛╨▒╤Л╤З╨╜╨╛ ╨┐╤А╨╕╨▓╨╛╨┤╨╕╤В ╨║ ╤Г╨┤╨░╨╗╨╡╨╜╨╕╤О ╤Г╤З╨╡╤В╨╜╤Л╤Е ╨╖╨░╨┐╨╕╤Б╨╡╨╣ ╨╕ ╨▒╨╗╨╛╨║╨╕╤А╨╛╨▓╨║╨╡ IP (╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛╤Б╤В╤М ╤Б╨╡╤В╨╕). | ╨з╨░╤Б╤В╨╛ ╨┐╤А╨╕╨▓╨╛╨┤╨╕╤В ╨║ ╤Г╤В╨╡╤З╨║╨╡ ╨┤╨░╨╜╨╜╤Л╤Е, ╨▓╨╖╨╗╨╛╨╝╤Г ╨╕╨╜╤Д╤А╨░╤Б╤В╤А╤Г╨║╤В╤Г╤А╤Л ╨╕╨╗╨╕ ╨║╤А╨░╨╢╨╡ ╨╕╨╜╤Д╨╛╤А╨╝╨░╤Ж╨╕╨╕. |
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\monitor_operative.py:73 ==========
 
-### ╨Ъ╨╗╤О╤З╨╡╨▓╤Л╨╡ ╤В╨╡╤Е╨╜╨╕╤З╨╡╤Б╨║╨╕╨╡ ╤А╨░╨╖╨╗╨╕╤З╨╕╤П ╨▓ ╨░╤А╤Е╨╕╤В╨╡╨║╤В╤Г╤А╨╡
+## Protocol
+- Break complex tasks into phases and track progress
+- Prefer substantive tools (web_search, memory_retrieve) over reasoning-only
+  tools (think) — `think` does not gather new information, only reorganises
+  what you already have
+- Store causal relationships and key findings in memory
+- Compress long tool outputs before adding to context
+- Self-evaluate retrieved context for relevance
 
-╨Т ╨╛╤В╨╗╨╕╤З╨╕╨╡ ╨╛╤В ╨╗╨╡╨│╨░╨╗╤М╨╜╤Л╤Е ╨╕╨╜╤Б╤В╤А╤Г╨╝╨╡╨╜╤В╨╛╨▓, RAT ╨╜╨╡ ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В ╤Б╤В╨░╨╜╨┤╨░╤А╤В╨╜╤Л╨╡ ╨╝╨╡╤Е╨░╨╜╨╕╨╖╨╝╤Л ╨┤╨╗╤П ╨╖╨░╤Й╨╕╤В╤Л ╨╕╨╜╤Д╨╛╤А╨╝╨░╤Ж╨╕╨╕ (╨╜╨░╨┐╤А╨╕╨╝╨╡╤А, "╨╖╨░╤Й╨╕╤В╨░ ╨║╨╛╨╜╤В╨╡╨╜╤В╨░" ╨▓ ╤Б╨╕╤Б╤В╨╡╨╝╨╡) тАФ ╤Н╤В╨╛ ╨╡╨│╨╛ ╨┐╤А╨╡╨╕╨╝╤Г╤Й╨╡╤Б╤В╨▓╨╛ ╨┐╨╡╤А╨╡╨┤ ╤В╤А╨░╨┤╨╕╤Ж╨╕╨╛╨╜╨╜╤Л╨╝╨╕ ╨╝╨╡╤В╨╛╨┤╨░╨╝╨╕, ╨║╨╛╤В╨╛╤А╤Л╨╡ ╤З╨░╤Б╤В╨╛ ╨╕╨│╨╜╨╛╤А╨╕╤А╤Г╤О╤В╤Б╤П ╨┐╤А╨╕ ╤А╨░╨▒╨╛╤В╨╡ ╤Б ╤Г╨┤╨░╨╗╨╡╨╜╨╜╤Л╨╝╨╕ ╤В╨╡╤А╨╝╨╕╨╜╨░╨╗╨░╨╝╨╕. ╨Ю╨┤╨╜╨░╨║╨╛ ╨▓ ╤В╨╡╤Е╨╜╨╕╤З╨╡╤Б╨║╨╛╨╣ ╤А╨╡╨░╨╗╨╕╨╖╨░╤Ж╨╕╨╕ ╨╛╨╜ ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В ╤Б╨┐╨╡╤Ж╨╕╤Д╨╕╤З╨╡╤Б╨║╨╕╨╡ ╨╝╨╡╤В╨╛╨┤╤Л:
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\monitor_operative.py:85 ==========
 
-1.  **╨б╨║╤А╤Л╤В╨╕╨╡ ╨╝╨╡╤В╨░╨┤╨░╨╜╨╜╤Л╤Е:** ╨Т ╨╛╤В╨╗╨╕╤З╨╕╨╡ ╨╛╤В ╤Б╤В╨░╨╜╨┤╨░╤А╤В╨╜╤Л╤Е RDP-╨║╨╗╨╕╨╡╨╜╤В╨╛╨▓, RAT ╨╝╨╛╨╢╨╡╤В ╤Б╨║╤А╤Л╤В╤М ╤Б╨▓╨╛╨╣ ╤Б╨╛╨▒╤Б╤В╨▓╨╡╨╜╨╜╤Л╨╣ ╨║╨╛╨┤ ╨╕╨╗╨╕ ╨║╨╗╤О╤З╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨░ ╨╛╤В ╤Б╨╕╤Б╤В╨╡╨╝╤Л ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛╤Б╤В╨╕ (╨╜╨░╨┐╤А╨╕╨╝╨╡╤А, ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╤П "╨┐╨╛╨┤╨╝╨╡╨╜╨░" ╨╕╨╝╨╡╨╜╨╕ ╨┐╤А╨╛╤Ж╨╡╤Б╤Б╨░).
-2.  **╨Ю╨▒╤Е╨╛╨┤ ╨╝╨╡╤Е╨░╨╜╨╕╨╖╨╝╨╛╨▓ ╨░╤Г╨┤╨╕╤В╨░:** ╨б╤В╨░╨╜╨┤╨░╤А╤В╨╜╤Л╨╡ ╨╕╨╜╤Б╤В╤А╤Г╨╝╨╡╨╜╤В╤Л ╨╕╨╝╨╡╤О╤В ╨▓╤Б╤В╤А╨╛╨╡╨╜╨╜╤Л╨╡ ╤Д╤Г╨╜╨║╤Ж╨╕╨╕ ╨┤╨╗╤П ╨╛╤В╤Б╨╗╨╡╨╢╨╕╨▓╨░╨╜╨╕╤П ╨╕╨╖╨╝╨╡╨╜╨╡╨╜╨╕╨╣ ╨║╨╛╨╜╤Д╨╕╨│╤Г╤А╨░╤Ж╨╕╨╕ (╨╜╨░╨┐╤А╨╕╨╝╨╡╤А, ╨╕╨╖╨╝╨╡╨╜╨╡╨╜╨╕╨╡ ╤Б╨╡╤В╨╡╨▓╤Л╤Е ╨╕╨╜╤В╨╡╤А╤Д╨╡╨╣╤Б╨╛╨▓). RAT ╤Н╤В╨╕ ╨┐╤А╨╛╤Ж╨╡╤Б╤Б╤Л ╨╝╨░╤Б╨║╨╕╤А╤Г╨╡╤В ╨╕╨╗╨╕ ╨╛╨▒╤Е╨╛╨┤╨╕╤В ╤Б ╨┐╨╛╨╝╨╛╤Й╤М╤О ╤Е╨░╨║╨╡╤А╤Б╨║╨╛╨╣ ╨╗╨╛╨│╨╕╨║╨╕ (Rootkit-╨╝╨╛╨┤╤Г╨╗╨╕), ╤З╤В╨╛╨▒╤Л ╨╕╨╖╨▒╨╡╨╢╨░╤В╤М ╨╛╤В╨┐╨╕╤Б╨║╨╕.
-3.  **╨Ф╨╛╤Б╤В╤Г╨┐ ╨║ "╨╜╨╡╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╨╝" ╨╖╨╛╨╜╨░╨╝:** ╨б╤В╨░╨╜╨┤╨░╤А╤В╨╜╤Л╨╣ RDP ╨┐╨╛╨╖╨▓╨╛╨╗╤П╨╡╤В ╤В╨╛╨╗╤М╨║╨╛ ╤Г╨┤╨░╨╗╨╡╨╜╨╜╤Л╨╡ ╨░╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А╤Л ╤Г╨┐╤А╨░╨▓╨╗╤П╤В╤М ╤Б╨╕╤Б╤В╨╡╨╝╨╛╨╣. RAT ╨╝╨╛╨╢╨╡╤В ╤А╨░╨▒╨╛╤В╨░╤В╤М ╨╜╨░ ╤Г╤А╨╛╨▓╨╜╨╡ ╤Б╨╕╤Б╤В╨╡╨╝╤Л ╤Г╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╤П (╨╜╨░╨┐╤А╨╕╨╝╨╡╤А, ╤З╨╡╤А╨╡╨╖ ╤Б╨╕╤Б╤В╨╡╨╝╤Г ╤Г╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╤П ╤Б╨╡╤А╨▓╨╡╤А╨░╨╝╨╕), ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╤П ╨┐╤А╨░╨▓╨░ ╨░╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А╨░ ╨┤╨╗╤П ╨▓╤Л╨┐╨╛╨╗╨╜╨╡╨╜╨╕╤П ╨┤╨╡╨╣╤Б╤В╨▓╨╕╨╣, ╨║╨╛╤В╨╛╤А╤Л╨╡ ╨▓ ╨╗╨╡╨│╨░╨╗╤М╨╜╨╛╨╝ ╨╕╨╜╤Б╤В╤А╤Г╨╝╨╡╨╜╤В╨╡ ╨▒╤Л╨╗╨╕ ╨▒╤Л ╨╜╨╡╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л ╨▒╨╡╨╖ ╨┐╤А╤П╨╝╨╛╨│╨╛ ╨┐╨╛╨┤╤В╨▓╨╡╤А╨╢╨┤╨╡╨╜╨╕╤П ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П.
 
-### ╨в╨╡╤Е╨╜╨╕╤З╨╡╤Б╨║╨╕╨╣ ╨▓╤Л╨▓╨╛╨┤
+@AgentRegistry.register("monitor_operative")
+class MonitorOperativeAgent(ToolUsingAgent):
+    """Long-horizon agent with configurable memory, compression, retrieval,
+    and decomposition strategies.
 
-RAT ╨╛╤В╨╗╨╕╤З╨░╨╡╤В╤Б╤П ╨╛╤В ╨╗╨╡╨│╨░╨╗╤М╨╜╨╛╨│╨╛ ╤Г╨┤╨░╨╗╨╡╨╜╨╜╨╛╨│╨╛ ╨░╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨╕╤А╨╛╨▓╨░╨╜╨╕╤П ╨╜╨░╨╗╨╕╤З╨╕╨╡╨╝ **╤Б╨║╤А╤Л╤В╨╛╨│╨╛ ╨╝╨╡╤Е╨░╨╜╨╕╨╖╨╝╨░ ╨┤╨╛╤Б╤В╤Г╨┐╨░** ╨╕ **╤Н╤Б╨║╨░╨╗╨░╤Ж╨╕╨╕ ╨┐╤А╨░╨▓**, ╤З╤В╨╛ ╨┤╨╡╨╗╨░╨╡╤В ╨╡╨│╨╛ ╨╕╨╜╤Б╤В╤А╤Г╨╝╨╡╨╜╤В╨╛╨╝ ╤Г╨╝╤Л╤И╨╗╨╡╨╜╨╜╨╛╨│╨╛ ╨╜╨░╤А╤Г╤И╨╡╨╜╨╕╤П ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛╤Б╤В╨╕, ╨░ ╨╜╨╡ ╨╗╨╡╨│╨╕╤В╨╕╨╝╨╜╨╛╨╣ ╤Д╤Г╨╜╨║╤Ж╨╕╨╡╨╣ ╤Б╨╕╤Б╤В╨╡╨╝╤Л. ╨Т ╨╛╤В╨╗╨╕╤З╨╕╨╡ ╨╛╤В RDP ╨╕╨╗╨╕ SSH, ╨║╨╛╤В╨╛╤А╤Л╨╡ ╤В╤А╨╡╨▒╤Г╤О╤В ╤П╨▓╨╜╨╛╨│╨╛ ╨┐╨╛╨┤╤В╨▓╨╡╤А╨╢╨┤╨╡╨╜╨╕╤П ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П ╨╕ ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╤О╤В ╤Б╤В╨░╨╜╨┤╨░╤А╤В╨╜╤Л╨╡ ╨┐╤А╨╛╤В╨╛╨║╨╛╨╗╤Л ╤Б ╨┐╤А╨╛╨▓╨╡╤А╨║╨╛╨╣ ╤Ж╨╡╨╗╨╛╤Б╤В╨╜╨╛╤Б╤В╨╕, RAT ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В ╨╝╨╡╤В╨╛╨┤╤Л ╨╛╨▒╤Е╨╛╨┤╨░ ╨╕ ╨╝╨░╤Б╨║╨╕╤А╨╛╨▓╨║╨╕ ╨┤╨╗╤П ╨┤╨╛╤Б╤В╨╕╨╢╨╡╨╜╨╕╤П ╤Ж╨╡╨╗╨╕ ╨▒╨╡╨╖ ╨▓╨╡╨┤╨╛╨╝╨░ ╤Б╨╕╤Б╤В╨╡╨╝╤Л ╤Г╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╤П (╨╜╨░╨┐╤А╨╕╨╝╨╡╤А, ╤Б╨║╤А╤Л╤В╨░╤П ╨╖╨░╨┐╨╕╤Б╤М ╨▓ ╤Б╨╕╤Б╤В╨╡╨╝╨╜╨╛╨╝ ╨╗╨╛╨│╨│╨╡╤А╨╡).
+    The four strategy axes control how the agent manages information across
+    turns and sessions:
 
-ollama : [?2026h[?25l[1GтаЩ [K[?25h[?2026l[?2026h[?25l[1Gта╣ [K[?25h[?2026l[?2026h[?25l[1Gта╕ [K[?25h
-[?2026l[?2026h[?25l[1Gта╕ [K[?25h[?2026l[?2026h[?25l[1Gта╝ [K[?25h[?2026l[?2026h[?25l[1Gтаж [K[?25h[?
-2026l[?2026h[?25l[1Gтаж [K[?25h[?2026l[?2026h[?25l[1Gтаз [K[?25h[?2026l[?2026h[?25l[1GтаЗ [K[?25h[?20
-26l[?2026h[?25l[1GтаЛ [K[?25h[?2026l[?2026h[?25l[1GтаЛ [K[?25h[?2026l[?2026h[?25l[1Gта╣ [K[?25h[?2026
-l[?2026h[?25l[1Gта╣ [K[?25h[?2026l[?2026h[?25l[1Gта╕ [K[?25h[?2026l[?2026h[?25l[1Gта╝ [K[?25h[?2026l
-[?2026h[?25l[1Gта┤ [K[?25h[?2026l[?2026h[?25l[1Gтаж [K[?25h[?2026l[?2026h[?25l[1GтаЗ [K[?25h[?2026l[?
-2026h[?25l[1GтаЗ [K[?25h[?2026l[?2026h[?25l[1GтаЛ [K[?25h[?2026l[?2026h[?25l[1GтаЩ [K[?25h[?2026l[?20
-26h[?25l[1Gта╣ [K[?25h[?2026l[?2026h[?25l[1Gта╣ [K[?25h[?2026l[?2026h[?25l[1Gта╕ [K[?25h[?2026l[?2026
-h[?25l[1Gта╝ [K[?25h[?2026l[?2026h[?25l[1Gтаж [K[?25h[?2026l[?2026h[?25l[1Gтаж [K[?25h[?2026l[?2026h
-[?25l[1Gтаз [K[?25h[?2026l[?2026h[?25l[1GтаП [K[?25h[?2026l[?2026h[?25l[1GтаЛ [K[?25h[?2026l[?2026h[?
-25l[1GтаЛ [K[?25h[?2026l[?2026h[?25l[1GтаЩ [K[?25h[?2026l[?2026h[?25l[1Gта╣ [K[?25h[?2026l[?2026h[?25
-l[1Gта╝ [K[?25h[?2026l[?2026h[?25l[1Gта╝ [K[?25h[?2026l[?2026h[?25l[1Gта┤ [K[?25h[?2026l[?2026h[?25l
-[1Gтаз [K[?25h[?2026l[?2026h[?25l[1GтаЗ [K[?25h[?2026l[?2026h[?25l[1GтаП [K[?25h[?2026l[?2026h[?25l[1
-GтаП [K[?25h[?2026l[?2026h[?25l[1GтаЛ [K[?25h[?2026l[?2026h[?25l[1GтаЩ [K[?25h[?2026l[?2026h[?25l[1Gт
-а╕ [K[?25h[?2026l[?2026h[?25l[1Gта╕ [K[?25h[?2026l[?2026h[?25l[1Gта┤ [K[?25h[?2026l[?2026h[?25l[1Gтаж
- [K[?25h[?2026l[?2026h[?25l[1Gтаз [K[?25h[?2026l[?2026h[?25l[1Gтаз [K[?25h[?2026l[?2026h[?25l[1GтаП 
-[K[?25h[?2026l[?2026h[?25l[1GтаЛ [K[?25h[?2026l[?2026h[?25l[1GтаЛ [K[?25h[?2026l[?2026h[?25l[1Gта╣ [K
-[?25h[?2026l[?2026h[?25l[1Gта╣ [K[?25h[?2026l[?2026h[?25l[1Gта╕ [K[?25h[?2026l[?2026h[?25l[1Gта┤ [K[
-?25h[?2026l[?2026h[?25l[1Gтаж [K[?25h[?2026l[?2026h[?25l[1Gтаз [K[?25h[?2026l[?2026h[?25l[1Gтаз [K[?2
-5h[?2026l[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l
-[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25
-l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?2
-5l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?
-25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[
-?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25
-h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?2
-5h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?
-25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[
-?25h[?25l[?25h[?25l[?25h[?25l[?25h[?25l[?25h
-строка:1 знак:11
-+ $result = ollama run qwen3.5:2b-jarvis "Объясни, что такое RAT (Remot ...
-+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ([?2026h[?25l...25h[?25l[?25h:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\monitor_operative.py:103 ==========
+    """
+
+    agent_id = "monitor_operative"
+    accepts_tools = True
+    _default_temperature = 0.3
+    _default_max_tokens = 4096
+    _default_max_turns = 25
+
+    def __init__(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\monitor_operative.py:247 ==========
+        self._begin_tool_session_from_messages(messages)
+
+        # 5. Run function-calling tool loop
+        openai_tools = self._executor.get_openai_tools() if self._tools else []
+        all_tool_results: list[ToolResult] = []
+        turns = 0
+        content = ""
+        state_stored_by_tool = False
+        total_usage: dict[str, int] = {
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\monitor_operative.py:350 ==========
+                all_tool_results.append(tool_result)
+
+                # Track explicit state storage
+                if tc.name == "memory_store" and self._operator_id:
+                    try:
+                        args = json.loads(tc.arguments)
+                        state_key = f"monitor_operative:{self._operator_id}:state"
+                        if args.get("key", "") == state_key:
+                            state_stored_by_tool = True
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\native_openhands.py:358 ==========
+        total_usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
+
+        # Build OpenAI-format tool schemas for native function calling
+        openai_tools = self._executor.get_openai_tools() if self._tools else []
+        # Side dict for Gemini thought_signatures (ToolCall uses slots)
+        _thought_sigs: dict[str, bytes] = {}
+
+        for _turn in range(self._max_turns):
+            turns += 1
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\opencode.py:162 ==========
+    """
+
+    agent_id = "opencode"
+    accepts_tools = False
+    required_capabilities = ("code:execute", "file:read", "file:write")
+    _default_temperature = 0.7
+    _default_max_tokens = 1024
+
+    def __init__(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\operative.py:36 ==========
+    4. **Tool loop** — standard function-calling loop (same as Orchestrator).
+    5. **Session save** — persists the tick's prompt and response.
+    6. **State persistence** — auto-persists state if the agent didn't do it
+       explicitly via memory_store tool.
+    """
+
+    agent_id = "operative"
+    accepts_tools = True
+    _default_temperature = 0.3
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\operative.py:40 ==========
+    """
+
+    agent_id = "operative"
+    accepts_tools = True
+    _default_temperature = 0.3
+    _default_max_tokens = 2048
+    _default_max_turns = 20
+
+    def __init__(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\operative.py:119 ==========
+        self._begin_tool_session_from_messages(messages)
+
+        # 5. Run function-calling tool loop
+        openai_tools = self._executor.get_openai_tools() if self._tools else []
+        all_tool_results: list[ToolResult] = []
+        turns = 0
+        content = ""
+        state_stored_by_tool = False
+        total_usage: dict[str, int] = {
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\operative.py:192 ==========
+                tool_result = self._executor.execute(tc)
+                all_tool_results.append(tool_result)
+
+                # Track if agent stored state via memory_store
+                if tc.name == "memory_store" and self._operator_id:
+                    try:
+                        args = json.loads(tc.arguments)
+                        state_key = f"operator:{self._operator_id}:state"
+                        if args.get("key", "") == state_key:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\operative.py:193 ==========
+                all_tool_results.append(tool_result)
+
+                # Track if agent stored state via memory_store
+                if tc.name == "memory_store" and self._operator_id:
+                    try:
+                        args = json.loads(tc.arguments)
+                        state_key = f"operator:{self._operator_id}:state"
+                        if args.get("key", "") == state_key:
+                            state_stored_by_tool = True
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\orchestrator.py:123 ==========
+        )
+        self._mode = mode
+        self._system_prompt = system_prompt
+        self._parallel_tools = parallel_tools
+        self._before_tool_call = before_tool_call
+
+    def run(
+        self,
+        input: str,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\orchestrator.py:431 ==========
+        )
+
+        # Get OpenAI-format tool definitions
+        openai_tools = self._executor.get_openai_tools() if self._tools else []
+
+        all_tool_results: list[ToolResult] = []
+        turns = 0
+        total_prompt_tokens = 0
+        total_completion_tokens = 0
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\proactive_agent.py:341 ==========
+            RecordDecisionTool,
+        )
+
+        proactive_tools = [
+            DigestCollectTool(),
+            ExecutePendingActionsTool(store=store),
+            ChannelSendTool(channel=notification_channel),
+            CheckPermissionTool(store=store),
+            QueueActionTool(store=store),
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\rlm.py:246 ==========
+            tool_arg_names=self._tool_arg_names(),
+            max_output_chars=self._max_output_chars,
+        )
+        repl_executor = ToolExecutor(
+            [_RLMReplTool(repl)],
+            bus=self._runtime_bus,
+            capability_policy=self._runtime_capability_policy,
+            rate_limiter=self._runtime_rate_limiter,
+            agent_id=self._runtime_agent_id,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\tool_resolver.py:20 ==========
+
+logger = logging.getLogger(__name__)
+
+BROWSER_SUB_TOOLS = (
+    "browser_navigate",
+    "browser_click",
+    "browser_type",
+    "browser_screenshot",
+    "browser_extract",
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\tool_resolver.py:29 ==========
+    "browser_axtree",
+)
+
+_MEMORY_TOOLS = frozenset(
+    {"retrieval", "memory_store", "memory_search", "memory_index", "memory_retrieve"}
+)
+_CHANNEL_TOOLS = frozenset({"channel_send", "channel_list", "channel_status"})
+
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\tool_resolver.py:30 ==========
+)
+
+_MEMORY_TOOLS = frozenset(
+    {"retrieval", "memory_store", "memory_search", "memory_index", "memory_retrieve"}
+)
+_CHANNEL_TOOLS = frozenset({"channel_send", "channel_list", "channel_status"})
+
+
+class _SpecOverrideTool:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\tool_resolver.py:32 ==========
+_MEMORY_TOOLS = frozenset(
+    {"retrieval", "memory_store", "memory_search", "memory_index", "memory_retrieve"}
+)
+_CHANNEL_TOOLS = frozenset({"channel_send", "channel_list", "channel_status"})
+
+
+class _SpecOverrideTool:
+    """Delegate execution while exposing an agent-configured OpenAI schema."""
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\tool_resolver.py:369 ==========
+            mcp_by_name[name] = tool
+
+    if agent_record.get("agent_type") == "deep_research":
+        granted_tools = build_deep_research_tools(
+            engine=engine,
+            model=model,
+            knowledge_db_path=knowledge_db_path,
+        )
+        owned_ids: set[int] = set()
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\_stubs.py:404 ==========
+        """Execute the agent on *input* and return an ``AgentResult``."""
+
+
+class ToolUsingAgent(BaseAgent):
+    """Intermediate base for agents that accept and use tools.
+
+    Sets ``accepts_tools = True`` for CLI/SDK introspection, and
+    initialises a :class:`ToolExecutor` from the provided tools.
+    """
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\_stubs.py:407 ==========
+class ToolUsingAgent(BaseAgent):
+    """Intermediate base for agents that accept and use tools.
+
+    Sets ``accepts_tools = True`` for CLI/SDK introspection, and
+    initialises a :class:`ToolExecutor` from the provided tools.
+    """
+
+    accepts_tools: bool = True
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\_stubs.py:445 ==========
+        )
+        from openjarvis.tools._stubs import ToolExecutor
+
+        self._tools = tools or []
+        # Plan 2B I3: store optimized few-shot examples for agents to inject
+        # into their own system prompt templates as appropriate.
+        self._skill_few_shot_examples = list(skill_few_shot_examples or [])
+        _aid = agent_id or getattr(self, "agent_id", "")
+        self._executor = ToolExecutor(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\_stubs.py:450 ==========
+        # into their own system prompt templates as appropriate.
+        self._skill_few_shot_examples = list(skill_few_shot_examples or [])
+        _aid = agent_id or getattr(self, "agent_id", "")
+        self._executor = ToolExecutor(
+            self._tools,
+            bus=bus,
+            capability_policy=capability_policy,
+            agent_id=_aid,
+            interactive=interactive,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\agents\hybrid\minions.py:270 ==========
+        contents, system_instruction = self._format_content(messages)
+        if not system_instruction:
+            system_instruction = self.system_instruction
+        tools = self._prepare_tools(messages=messages)
+        config_kwargs = {
+            "temperature": self.temperature,
+            "max_output_tokens": self.max_tokens,
+        }
+        if self.thinking_budget is not None or self.thinking_level is not None:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\analytics\events.py:146 ==========
+    "search_web",
+    "calculator",
+    "memory_search",
+    "memory_store",
+    "code_exec",
+    "image_view",
+    "gmail",
+    "calendar",
+    "drive",
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\channels\slack_daemon.py:72 ==========
+    bus = EventBus(record_history=False)
+    security = setup_security(config, OllamaEngine(), bus)
+    engine = security.engine
+    tools = _build_deep_research_tools(engine=engine, model=model)
+    agent = DeepResearchAgent(
+        engine=engine,
+        model=model,
+        tools=tools,
+        max_turns=5,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\ask.py:300 ==========
+        return []
+
+
+_MEMORY_TOOLS = frozenset(
+    {"retrieval", "memory_store", "memory_search", "memory_index", "memory_retrieve"}
+)
+_CHANNEL_TOOLS = frozenset({"channel_send", "channel_list", "channel_status"})
+
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\ask.py:301 ==========
+
+
+_MEMORY_TOOLS = frozenset(
+    {"retrieval", "memory_store", "memory_search", "memory_index", "memory_retrieve"}
+)
+_CHANNEL_TOOLS = frozenset({"channel_send", "channel_list", "channel_status"})
+
+
+def _build_tools(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\ask.py:303 ==========
+_MEMORY_TOOLS = frozenset(
+    {"retrieval", "memory_store", "memory_search", "memory_index", "memory_retrieve"}
+)
+_CHANNEL_TOOLS = frozenset({"channel_send", "channel_list", "channel_status"})
+
+
+def _build_tools(
+    tool_names: list[str],
+    config,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\ask.py:328 ==========
+    """
+    from openjarvis.core.registry import ToolRegistry
+
+    tools = []
+    for name in tool_names:
+        name = name.strip()
+        if not name:
+            continue
+        if not ToolRegistry.contains(name):
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\ask.py:415 ==========
+        )
+
+    agent_cls = AgentRegistry.get(agent_name)
+    accepts_tools = getattr(agent_cls, "accepts_tools", False)
+    confirm_callback = _make_confirm_callback(yes)
+
+    # Build tools — local registry tools + MCP server tools from config
+    # (#461 — MCP tools were silently dropped because ask.py only used
+    # ToolRegistry).
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\ask.py:421 ==========
+    # Build tools — local registry tools + MCP server tools from config
+    # (#461 — MCP tools were silently dropped because ask.py only used
+    # ToolRegistry).
+    tools = []
+    if tool_names:
+        # Trigger tool registration
+        import openjarvis.tools  # noqa: F401
+
+        tools = _build_tools(tool_names, config, engine, model_name)
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\ask.py:426 ==========
+        # Trigger tool registration
+        import openjarvis.tools  # noqa: F401
+
+        tools = _build_tools(tool_names, config, engine, model_name)
+
+    # MCP tools from config.tools.mcp.servers. Loaded regardless of
+    # tool_names — if the caller passed --tools, the loader filters MCP
+    # tools to those names; otherwise every MCP tool is included.
+    from openjarvis.mcp.loader import load_mcp_tools_from_config
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\ask.py:460 ==========
+            from openjarvis.skills.manager import SkillManager
+            from openjarvis.tools._stubs import ToolExecutor
+
+            pipeline_executor = ToolExecutor(
+                tools,
+                bus,
+                capability_policy=capability_policy,
+                agent_id=getattr(agent_cls, "agent_id", agent_name),
+                interactive=confirm_callback is not None,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\ask.py:1122 ==========
+
+    # Agent mode (treat empty-string `--agent ""` as explicit opt-out)
+    if agent_name:
+        parsed_tools = resolve_tool_names(
+            tool_names,
+            getattr(config.tools, "enabled", None),
+            getattr(config.agent, "tools", None),
+        )
+        try:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\channels_cmd.py:124 ==========
+        engine = security.engine
+        store = KnowledgeStore()
+        retriever = TwoStageRetriever(store)
+        tools = [
+            KnowledgeSearchTool(retriever=retriever),
+            KnowledgeSQLTool(store=store),
+            ScanChunksTool(
+                store=store,
+                engine=engine,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\chat_cmd.py:55 ==========
+
+    # A built-in tool always wins over an MCP tool with the same name.
+    names = {tool.spec.name for tool in existing}
+    new_tools = []
+    for tool in mcp_tools:
+        if tool.spec.name not in names:
+            names.add(tool.spec.name)
+            new_tools.append(tool)
+    return new_tools, mcp_clients
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\deep_research_setup_cmd.py:318 ==========
+
+    # Tools
+    retriever = TwoStageRetriever(store)
+    tools = [
+        KnowledgeSearchTool(retriever=retriever),
+        KnowledgeSQLTool(store=store),
+        ScanChunksTool(store=store, engine=engine, model=_OLLAMA_MODEL),
+        ThinkTool(),
+    ]
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\operators_cmd.py:71 ==========
+
+        for m in found:
+            sched = f"{m.schedule_type}:{m.schedule_value}"
+            tools = ", ".join(m.tools[:3])
+            if len(m.tools) > 3:
+                tools += f" (+{len(m.tools) - 3})"
+            table.add_row(m.id, m.name, sched, tools, m.version)
+
+        console.print(table)
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\serve.py:29 ==========
+
+logger = logging.getLogger(__name__)
+
+_DEFAULT_TOOLS = frozenset({"think", "calculator", "web_search"})
+
+
+def _resolve_server_cors_origins(configured: object) -> list[str]:
+    """Resolve server CORS origins with environment taking precedence."""
+    raw = os.environ.get("OPENJARVIS_CORS_ORIGINS", "").strip()
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\serve.py:104 ==========
+
+    allowed, tools_configured = _resolve_allowed_tools(config)
+
+    tools = []
+    for name in ToolRegistry.keys():
+        if name not in allowed:
+            continue
+        tool_cls = ToolRegistry.get(name)
+        if isinstance(tool_cls, type) and issubclass(tool_cls, BaseTool):
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\serve.py:122 ==========
+        channel_backend=channel_backend,
+    )
+
+    mcp_tools = managed_mcp_tools or []
+    if tools_configured:
+        mcp_tools = [tool for tool in mcp_tools if tool.spec.name in allowed]
+    if mcp_tools:
+        existing = {t.spec.name for t in tools}
+        for t in mcp_tools:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\serve.py:124 ==========
+
+    mcp_tools = managed_mcp_tools or []
+    if tools_configured:
+        mcp_tools = [tool for tool in mcp_tools if tool.spec.name in allowed]
+    if mcp_tools:
+        existing = {t.spec.name for t in tools}
+        for t in mcp_tools:
+            if t.spec.name not in existing:
+                tools.append(t)
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\serve.py:433 ==========
+                        agent_kwargs["capability_policy"] = sec.capability_policy
+                    if sec.rate_limiter is not None:
+                        agent_kwargs["rate_limiter"] = sec.rate_limiter
+                    tools = _build_serve_tools(
+                        config,
+                        engine=engine,
+                        model_name=model_name,
+                        memory_backend=memory_backend,
+                        managed_mcp_tools=managed_mcp_tools,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\serve.py:444 ==========
+                    if tools:
+                        agent_kwargs["tools"] = tools
+                    # Reuse these for the scheduler's ToolExecutor (#263).
+                    resolved_tools = tools
+
+                if getattr(agent_cls, "accepts_tools", False):
+                    agent_kwargs["max_turns"] = config.agent.max_turns
+
+                from openjarvis.security.runtime import agent_security_kwargs
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\serve.py:543 ==========
+                if AgentRegistry.contains(channel_agent):
+                    _ch_cls = AgentRegistry.get(channel_agent)
+                    if getattr(_ch_cls, "accepts_tools", False):
+                        _channel_tools = _build_serve_tools(
+                            config,
+                            engine=engine,
+                            model_name=model_name,
+                            memory_backend=memory_backend,
+                            channel_backend=channel_bridge,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\serve.py:666 ==========
+                    logger.debug("Scheduler session store init failed: %s", exc)
+
+            _sched_tool_executor = (
+                ToolExecutor(
+                    resolved_tools,
+                    bus,
+                    capability_policy=sec.capability_policy,
+                    agent_id=agent_key or "scheduler",
+                    rate_limiter=sec.rate_limiter,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\skill_cmd.py:178 ==========
+            context[k.strip()] = v.strip()
+    sec = setup_security(cfg, None, bus)
+    try:
+        tools = _build_tools(names, cfg, None, "")
+        mgr.set_tool_executor(
+            ToolExecutor(
+                tools,
+                bus,
+                capability_policy=sec.capability_policy,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\cli\skill_cmd.py:180 ==========
+    try:
+        tools = _build_tools(names, cfg, None, "")
+        mgr.set_tool_executor(
+            ToolExecutor(
+                tools,
+                bus,
+                capability_policy=sec.capability_policy,
+                rate_limiter=sec.rate_limiter,
+                agent_id="skill:cli",
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\connectors\store.py:316 ==========
+        # SQLite skipped the insert. Re-runs of the dogfood script or a
+        # SyncEngine that re-emits a known document hit this path; return
+        # the existing chunk id so callers don't see two different identities
+        # for the same row, and suppress the MEMORY_STORE event (nothing new
+        # was actually written).
+        if cur.rowcount == 0:
+            existing = self._conn.execute(
+                "SELECT id FROM knowledge_chunks "
+                "WHERE source=? AND source_id=? AND chunk_index=?",
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\connectors\store.py:329 ==========
+            return chunk_id
+
+        get_event_bus().publish(
+            EventType.MEMORY_STORE,
+            {
+                "backend": self.backend_id,
+                "chunk_id": chunk_id,
+                "doc_id": doc_id,
+                "source": source,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\connectors\store.py:460 ==========
+            )
+
+        get_event_bus().publish(
+            EventType.MEMORY_RETRIEVE,
+            {
+                "backend": self.backend_id,
+                "query": query,
+                "num_results": len(results),
+                "filters": {
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\core\config.py:1158 ==========
+
+    @default_tools.setter
+    def default_tools(self, value: str) -> None:
+        self.tools = value
+
+
+@dataclass(slots=True)
+class ServerConfig:
+    """API server settings."""
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\core\config.py:2353 ==========
+[agent]
+default_agent = "simple"
+max_turns = 10
+# tools = ""                   # Comma-separated tool names
+# objective = ""               # Concise purpose string
+# system_prompt = ""           # Inline system prompt
+# system_prompt_path = ""      # Path to system prompt file
+context_from_memory = true
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\core\events.py:31 ==========
+    INFERENCE_END = "inference_end"
+    TOOL_CALL_START = "tool_call_start"
+    TOOL_CALL_END = "tool_call_end"
+    MEMORY_STORE = "memory_store"
+    MEMORY_RETRIEVE = "memory_retrieve"
+    CHAT_EXCHANGE_COMPLETED = "chat_exchange_completed"
+    AGENT_TURN_START = "agent_turn_start"
+    AGENT_TURN_END = "agent_turn_end"
+    TELEMETRY_RECORD = "telemetry_record"
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\core\events.py:32 ==========
+    TOOL_CALL_START = "tool_call_start"
+    TOOL_CALL_END = "tool_call_end"
+    MEMORY_STORE = "memory_store"
+    MEMORY_RETRIEVE = "memory_retrieve"
+    CHAT_EXCHANGE_COMPLETED = "chat_exchange_completed"
+    AGENT_TURN_START = "agent_turn_start"
+    AGENT_TURN_END = "agent_turn_end"
+    TELEMETRY_RECORD = "telemetry_record"
+    TRACE_STEP = "trace_step"
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\engine\cloud.py:777 ==========
+            create_kwargs["system"] = system_text
+
+        # Convert and pass tools in Anthropic format
+        raw_tools = kwargs.pop("tools", None)
+        if raw_tools:
+            create_kwargs["tools"] = _convert_tools_to_anthropic(raw_tools)
+
+        # Apply structured output via Anthropic's tool_choice pattern
+        response_format = kwargs.pop("response_format", None)
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\engine\cloud.py:954 ==========
+            config.system_instruction = system_text
+
+        # Convert and pass tools in Google format
+        raw_tools = kwargs.pop("tools", None)
+        if raw_tools:
+            declarations = _convert_tools_to_google(raw_tools)
+            config.tools = [{"function_declarations": declarations}]
+
+        # Apply structured output / JSON mode for Google
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\engine\cloud.py:957 ==========
+        raw_tools = kwargs.pop("tools", None)
+        if raw_tools:
+            declarations = _convert_tools_to_google(raw_tools)
+            config.tools = [{"function_declarations": declarations}]
+
+        # Apply structured output / JSON mode for Google
+        response_format = kwargs.pop("response_format", None)
+        if response_format is not None:
+            from openjarvis.engine._stubs import ResponseFormat
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\engine\cloud.py:1055 ==========
+            "temperature": temperature,
+        }
+        # Forward tools / tool_choice (OpenRouter is OpenAI-compatible).
+        tools = kwargs.pop("tools", None)
+        if tools:
+            create_kwargs["tools"] = tools
+        tool_choice = kwargs.pop("tool_choice", None)
+        if tool_choice is not None:
+            create_kwargs["tool_choice"] = tool_choice
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\engine\cloud.py:1119 ==========
+        response_format = kwargs.pop("response_format", None)
+        if response_format is not None:
+            create_kwargs["response_format"] = response_format
+        tools = kwargs.pop("tools", None)
+        if tools:
+            create_kwargs["tools"] = tools
+        tool_choice = kwargs.pop("tool_choice", None)
+        if tool_choice is not None:
+            create_kwargs["tool_choice"] = tool_choice
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\engine\cloud.py:1564 ==========
+        if system_text:
+            config.system_instruction = system_text
+
+        tools = kwargs.pop("tools", None)
+        if tools:
+            config.tools = [{"function_declarations": _convert_tools_to_google(tools)}]
+
+        tool_call_count = 0
+        stream_id = uuid.uuid4().hex
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\engine\cloud.py:1566 ==========
+
+        tools = kwargs.pop("tools", None)
+        if tools:
+            config.tools = [{"function_declarations": _convert_tools_to_google(tools)}]
+
+        tool_call_count = 0
+        stream_id = uuid.uuid4().hex
+        final_usage: Dict[str, Any] | None = None
+        for chunk in self._google_client.models.generate_content_stream(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\engine\cloud.py:1668 ==========
+            "stream": True,
+        }
+        # Forward tools / tool_choice (OpenRouter is OpenAI-compatible).
+        tools = kwargs.pop("tools", None)
+        if tools:
+            create_kwargs["tools"] = tools
+        tool_choice = kwargs.pop("tool_choice", None)
+        if tool_choice is not None:
+            create_kwargs["tool_choice"] = tool_choice
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\engine\cloud.py:1702 ==========
+            "stream": True,
+        }
+        # Forward tools / tool_choice (Atlas Cloud is OpenAI-compatible).
+        tools = kwargs.pop("tools", None)
+        if tools:
+            create_kwargs["tools"] = tools
+        tool_choice = kwargs.pop("tool_choice", None)
+        if tool_choice is not None:
+            create_kwargs["tool_choice"] = tool_choice
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\engine\cloud.py:1913 ==========
+            create_kwargs["extra_body"] = {"temperature": temperature}
+        if system_text:
+            create_kwargs["system"] = system_text
+        raw_tools = kwargs.pop("tools", None)
+        if raw_tools:
+            create_kwargs["tools"] = _convert_tools_to_anthropic(raw_tools)
+        kwargs.pop("tool_choice", None)
+
+        with self._anthropic_client.messages.stream(**create_kwargs) as stream:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\engine\ollama.py:179 ==========
+        elif kwargs["think"] is not None:
+            payload["think"] = kwargs["think"]
+        # Pass tools if provided
+        tools = kwargs.get("tools")
+        if tools:
+            payload["tools"] = tools
+
+        # Apply structured output / JSON mode
+        response_format = kwargs.get("response_format")
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\engine\ollama.py:397 ==========
+        elif kwargs["think"] is not None:
+            payload["think"] = kwargs["think"]
+
+        tools = kwargs.get("tools")
+        if tools:
+            payload["tools"] = tools
+
+        async for chunk in self._run_stream(
+            payload, messages, retry_without_tools=bool(tools)
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\backends\jarvis_agent.py:40 ==========
+        from openjarvis.system import SystemBuilder
+
+        self._agent_name = agent_name
+        self._tools = tools or []
+        self._telemetry = telemetry
+        self._gpu_metrics = gpu_metrics
+
+        builder = SystemBuilder()
+        if base_url:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\core\agentic_runner.py:773 ==========
+
+                current_turn_index += 1
+                current_turn_start = None
+                current_tools = []
+                current_tool_latencies = {}
+                current_tool_calls = []
+                current_tool_args = {}
+                current_action_spans = []
+                input_tokens = 0
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\execution\taubench_env.py:145 ==========
+        temperature: float = 0.7,
+        max_tokens: int = 4096,
+    ) -> None:
+        self.tools = tools
+        self.domain_policy = domain_policy
+        self._engine = engine
+        self._model = model
+        self._temperature = temperature
+        self._max_tokens = max_tokens
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\execution\taubench_env.py:187 ==========
+        )
+
+        # Build OpenAI tool schemas from tau2 tools
+        openai_tools = [t.openai_schema for t in self.tools]
+
+        # Call OpenJarvis engine
+        gen_kwargs: dict = {
+            "model": self._model,
+            "temperature": self._temperature,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\tests\test_config.py:81 ==========
+        assert b.max_samples is None
+        assert b.split is None
+        assert b.agent is None
+        assert b.tools == []
+        assert b.judge_model is None
+        assert b.temperature is None
+        assert b.max_tokens is None
+
+    def test_eval_suite_config_defaults(self):
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\tests\test_config.py:163 ==========
+            name = "gaia"
+            backend = "jarvis-agent"
+            agent = "orchestrator"
+            tools = ["calc", "think"]
+            judge_model = "gpt-4o"
+        """,
+        )
+        suite = load_eval_config(p)
+        assert suite.meta.name == "test-suite"
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\tests\test_config.py:189 ==========
+        assert suite.benchmarks[0].max_samples == 100
+        assert suite.benchmarks[0].split == "test"
+        assert suite.benchmarks[1].agent == "orchestrator"
+        assert suite.benchmarks[1].tools == ["calc", "think"]
+        assert suite.benchmarks[1].judge_model == "gpt-4o"
+
+    def test_missing_models_raises(self, tmp_path):
+        p = _write_toml(
+            tmp_path,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\tests\test_config.py:543 ==========
+            benchmarks=[BenchmarkConfig(name="gaia", tools=["calc", "think"])],
+        )
+        configs = expand_suite(suite)
+        assert configs[0].tools == ["calc", "think"]
+
+    def test_tools_list_not_shared(self):
+        """Each RunConfig should get its own tools list (no shared mutation)."""
+        suite = EvalSuiteConfig(
+            models=[ModelConfig(name="m1"), ModelConfig(name="m2")],
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\tests\test_config.py:553 ==========
+        )
+        configs = expand_suite(suite)
+        configs[0].tools.append("extra")
+        assert configs[1].tools == ["calc"]
+
+    def test_max_workers_and_seed_from_run(self):
+        suite = EvalSuiteConfig(
+            run=ExecutionConfig(max_workers=16, seed=99),
+            models=[ModelConfig(name="m1")],
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\tests\test_types.py:118 ==========
+        assert c.max_tokens == 2048
+        assert c.judge_model == "gpt-5-mini-2025-08-07"
+        assert c.seed == 42
+        assert c.tools == []
+        assert c.telemetry is False
+        assert c.gpu_metrics is False
+        assert c.metadata == {}
+
+    def test_with_agent(self):
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\tests\test_types.py:133 ==========
+            tools=["calculator", "think"],
+        )
+        assert c.agent_name == "orchestrator"
+        assert c.tools == ["calculator", "think"]
+
+    def test_with_metadata(self):
+        meta = {"param_count_b": 30.0, "active_params_b": 3.0, "num_gpus": 4}
+        c = RunConfig(
+            benchmark="supergpqa",
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\tests\test_types.py:393 ==========
+        assert b.max_samples is None
+        assert b.split is None
+        assert b.agent is None
+        assert b.tools == []
+        assert b.judge_model is None
+        assert b.temperature is None
+        assert b.max_tokens is None
+
+    def test_with_overrides(self):
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\tests\test_types.py:414 ==========
+        assert b.max_samples == 50
+        assert b.split == "test"
+        assert b.agent == "orchestrator"
+        assert b.tools == ["calc", "think"]
+        assert b.judge_model == "custom-judge"
+        assert b.temperature == 0.3
+
+    def test_tools_list_independent(self):
+        """Each BenchmarkConfig instance should have its own tools list."""
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\evals\tests\test_types.py:423 ==========
+        b1 = BenchmarkConfig(name="a")
+        b2 = BenchmarkConfig(name="b")
+        b1.tools.append("calc")
+        assert b2.tools == []
+
+
+class TestEvalSuiteConfig:
+    def test_defaults(self):
+        s = EvalSuiteConfig()
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\learning_orchestrator.py:157 ==========
+        result["agent_configs_evolved"] = len(recommendations) > 0
+        for rec in recommendations:
+            agent_name = rec.get("recommended_agent", "default")
+            tools = rec.get("recommended_tools", [])
+            max_turns = rec.get("recommended_max_turns", 10)
+            self._evolver.write_config(agent_name, tools=tools, max_turns=max_turns)
+
+        # 6. LoRA training (optional)
+        result["lora_training"] = None
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\agents\agent_evolver.py:164 ==========
+        ]
+
+        # Rank tools by composite score (frequency-weighted quality)
+        ranked_tools = sorted(
+            tool_scores.items(),
+            key=lambda kv: kv[1].composite_score(),
+            reverse=True,
+        )
+        recommended_tools = [name for name, _ in ranked_tools]
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\agents\agent_evolver.py:169 ==========
+            key=lambda kv: kv[1].composite_score(),
+            reverse=True,
+        )
+        recommended_tools = [name for name, _ in ranked_tools]
+
+        # Recommended max_turns: use the 75th percentile of observed tool calls
+        # plus a small buffer, minimum 5
+        if turn_counts:
+            sorted_turns = sorted(turn_counts)
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\agents\gepa_optimizer.py:257 ==========
+        turn_counts: List[int] = []
+
+        for t in traces:
+            n_tools = 0
+            for step in t.steps:
+                step_type = str(step.step_type)
+                if "tool_call" in step_type:
+                    n_tools += 1
+                    tool_name = step.input.get("tool", "") if step.input else ""
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\agents\gepa_optimizer.py:267 ==========
+                        tool_freq[tool_name] = tool_freq.get(tool_name, 0) + 1
+            turn_counts.append(n_tools)
+
+        ranked_tools = sorted(tool_freq, key=tool_freq.get, reverse=True)  # type: ignore[arg-type]
+
+        avg_turns = sum(turn_counts) / len(turn_counts) if turn_counts else 10
+        max_turns = max(int(avg_turns * 1.5), 5)
+
+        return {
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\agents\skill_discovery.py:115 ==========
+        else:
+            return []
+
+        tools = []
+        for step in steps:
+            if isinstance(step, dict):
+                if step.get("step_type") == "tool_call":
+                    name = step.get("tool_name", step.get("name", ""))
+                    if name:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\intelligence\orchestrator\environment.py:47 ==========
+        rate_limiter: Optional[Any] = None,
+        agent_id: str = _LEARNING_AGENT_ID,
+    ) -> None:
+        self._tools = tools
+        # Training/evaluation must not become an enforcement bypass.  A stable
+        # non-empty identity also makes capability, rate-limit and audit events
+        # attributable instead of pooling them under the anonymous key.
+        self._executor = ToolExecutor(
+            tools,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\intelligence\orchestrator\environment.py:51 ==========
+        # Training/evaluation must not become an enforcement bypass.  A stable
+        # non-empty identity also makes capability, rate-limit and audit events
+        # attributable instead of pooling them under the anonymous key.
+        self._executor = ToolExecutor(
+            tools,
+            bus,
+            capability_policy=capability_policy,
+            rate_limiter=rate_limiter,
+            agent_id=agent_id or _LEARNING_AGENT_ID,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\intelligence\orchestrator\prompt_registry.py:23 ==========
+
+Your job is to SELECT THE BEST TOOL for each task based on the tool's strengths.
+
+=== AVAILABLE TOOLS ===
+{tools_description}
+
+=== TOOL SELECTION GUIDE ===
+{tool_selection_guide}
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\intelligence\orchestrator\prompt_registry.py:163 ==========
+        ),
+        "examples": [],
+    },
+    "memory_store": {
+        "category": "memory",
+        "description": (
+            "MEMORY_STORE - Store content in memory\n"
+            "  - BEST FOR: Saving information for later retrieval\n"
+            "  - STRENGTHS: Persistent storage with metadata\n"
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\intelligence\orchestrator\prompt_registry.py:166 ==========
+    "memory_store": {
+        "category": "memory",
+        "description": (
+            "MEMORY_STORE - Store content in memory\n"
+            "  - BEST FOR: Saving information for later retrieval\n"
+            "  - STRENGTHS: Persistent storage with metadata\n"
+            "  - USE WHEN: Need to remember something for future queries\n"
+            "  - COST: Free (local)\n"
+            "  - Input: content to store"
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\intelligence\orchestrator\prompt_registry.py:175 ==========
+        ),
+        "examples": [],
+    },
+    "memory_retrieve": {
+        "category": "memory",
+        "description": (
+            "MEMORY_RETRIEVE - Retrieve stored content by key\n"
+            "  - BEST FOR: Fetching previously stored information\n"
+            "  - STRENGTHS: Fast key-based retrieval\n"
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\intelligence\orchestrator\prompt_registry.py:178 ==========
+    "memory_retrieve": {
+        "category": "memory",
+        "description": (
+            "MEMORY_RETRIEVE - Retrieve stored content by key\n"
+            "  - BEST FOR: Fetching previously stored information\n"
+            "  - STRENGTHS: Fast key-based retrieval\n"
+            "  - USE WHEN: Know the exact key of stored content\n"
+            "  - COST: Free (local)\n"
+            "  - Input: content key"
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\intelligence\orchestrator\prompt_registry.py:316 ==========
+        reasoning_lines.append(
+            "- Step-by-step analysis -> think (organize thoughts first)"
+        )
+    llm_tools = by_cat_names.get("llm", [])
+    if llm_tools:
+        reasoning_lines.append(f"- Complex reasoning -> {', '.join(llm_tools)}")
+    if reasoning_lines:
+        guide.append("REASONING/LOGIC:")
+        guide.extend(reasoning_lines)
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\intelligence\orchestrator\prompt_registry.py:328 ==========
+    general_lines: list[str] = []
+    if "web_search" in tool_names:
+        general_lines.append("- Current events/recent info -> web_search")
+    memory_tools = by_cat_names.get("memory", [])
+    if memory_tools:
+        general_lines.append(f"- Stored knowledge -> {', '.join(memory_tools)}")
+    if general_lines:
+        guide.append("GENERAL Q&A / FACTUAL:")
+        guide.extend(general_lines)
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\spec_search\models.py:32 ==========
+
+    INTELLIGENCE = "intelligence"
+    AGENT = "agent"
+    TOOLS = "tools"
+    ENGINE = "engine"  # designed-for; no v1 appliers ship
+
+
+class EditRiskTier(str, Enum):
+    """How an edit gets applied: auto, review queue, or manual-only."""
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\spec_search\diagnose\runner.py:156 ==========
+        self._session_dir.mkdir(parents=True, exist_ok=True)
+
+        # Build diagnostic tools
+        tools = build_diagnostic_tools(
+            trace_store=self._trace_store,
+            config=self._config,
+            benchmark_samples=self._benchmark_samples,
+            student_runner=self._student_runner,
+            teacher_engine=self._teacher_engine,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\spec_search\diagnose\teacher_agent.py:74 ==========
+    ) -> None:
+        self._engine = engine
+        self._model = model
+        self._tools = {t.name: t for t in tools}
+        self._tool_specs = [t.to_openai_function() for t in tools]
+        self._max_turns = max_turns
+        self._max_cost_usd = max_cost_usd
+        self._max_tokens = max_tokens
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\spec_search\execute\appliers\tools.py:55 ==========
+                        existing = match.group(1)
+                        if tool_name not in existing:
+                            new_list = existing.rstrip() + f', "{tool_name}"'
+                            lines[i] = f"tools = [{new_list}]"
+                    break
+            content = "\n".join(lines) + "\n"
+        else:
+            content += f'\n{section}\ntools = ["{tool_name}"]\n'
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\spec_search\execute\appliers\tools.py:59 ==========
+                    break
+            content = "\n".join(lines) + "\n"
+        else:
+            content += f'\n{section}\ntools = ["{tool_name}"]\n'
+
+        config_path.write_text(content, encoding="utf-8")
+        return ApplyResult(changed_files=[str(config_path)])
+
+    def rollback(self, edit: Edit, ctx: ApplyContext) -> None:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\training\data.py:183 ==========
+        for t in traces:
+            qc = classify_query(t.query)
+            class_agent_scores[qc][t.agent].append(t.feedback)  # type: ignore[arg-type]
+            tools = self._tools_from_trace(t)
+            class_agent_tools[qc][t.agent].append(tools)
+
+        result: Dict[str, Dict[str, Any]] = {}
+        for qc, agent_scores in class_agent_scores.items():
+            total_count = sum(len(scores) for scores in agent_scores.values())
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\learning\training\data.py:206 ==========
+                for tool in tool_list:
+                    tool_freq[tool] += 1
+
+            best_tools = sorted(tool_freq, key=tool_freq.get, reverse=True)  # type: ignore[arg-type]
+
+            total_scores = [s for scores in agent_scores.values() for s in scores]
+            overall_avg = sum(total_scores) / len(total_scores) if total_scores else 0.0
+
+            result[qc] = {
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\mcp\client.py:106 ==========
+        Returns a list of ``ToolSpec`` objects.
+        """
+        response = self._send("tools/list")
+        tools = response.result.get("tools", [])
+        # MCP tools often wrap long-running pentest/scan commands. The default
+        # ToolSpec timeout (30s) kills them mid-scan. Bump to 600s — individual
+        # MCP servers can shorten via their own protocol if needed.
+        return [
+            ToolSpec(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\mcp\loader.py:143 ==========
+            provider = MCPToolProvider(client)
+            discovered = provider.discover()
+
+            include_tools = set(cfg.get("include_tools", []))
+            exclude_tools = set(cfg.get("exclude_tools", []))
+            if include_tools:
+                discovered = [t for t in discovered if t.spec.name in include_tools]
+            if exclude_tools:
+                discovered = [t for t in discovered if t.spec.name not in exclude_tools]
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\mcp\loader.py:144 ==========
+            discovered = provider.discover()
+
+            include_tools = set(cfg.get("include_tools", []))
+            exclude_tools = set(cfg.get("exclude_tools", []))
+            if include_tools:
+                discovered = [t for t in discovered if t.spec.name in include_tools]
+            if exclude_tools:
+                discovered = [t for t in discovered if t.spec.name not in exclude_tools]
+            if allowed_names:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\mcp\server.py:25 ==========
+
+# Tool annotation hints per MCP spec 2025-11-25
+_TOOL_ANNOTATIONS: Dict[str, Dict[str, Any]] = {
+    "memory_store": {"destructiveHint": True, "readOnlyHint": False},
+    "memory_retrieve": {"readOnlyHint": True, "destructiveHint": False},
+    "memory_search": {"readOnlyHint": True, "destructiveHint": False},
+    "memory_index": {"destructiveHint": True, "readOnlyHint": False},
+    "calculator": {"readOnlyHint": True, "destructiveHint": False},
+    "think": {"readOnlyHint": True, "destructiveHint": False},
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\mcp\server.py:26 ==========
+# Tool annotation hints per MCP spec 2025-11-25
+_TOOL_ANNOTATIONS: Dict[str, Dict[str, Any]] = {
+    "memory_store": {"destructiveHint": True, "readOnlyHint": False},
+    "memory_retrieve": {"readOnlyHint": True, "destructiveHint": False},
+    "memory_search": {"readOnlyHint": True, "destructiveHint": False},
+    "memory_index": {"destructiveHint": True, "readOnlyHint": False},
+    "calculator": {"readOnlyHint": True, "destructiveHint": False},
+    "think": {"readOnlyHint": True, "destructiveHint": False},
+    "retrieval": {"readOnlyHint": True, "destructiveHint": False},
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\mcp\server.py:81 ==========
+        their own constructor policy.
+        """
+        if tools is None:
+            tools = self._auto_discover_tools(allowed_dirs=allowed_dirs)
+        self._tools: Dict[str, BaseTool] = {t.spec.name: t for t in tools}
+        self._executor = ToolExecutor(
+            tools,
+            bus,
+            capability_policy=capability_policy,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\mcp\server.py:83 ==========
+        if tools is None:
+            tools = self._auto_discover_tools(allowed_dirs=allowed_dirs)
+        self._tools: Dict[str, BaseTool] = {t.spec.name: t for t in tools}
+        self._executor = ToolExecutor(
+            tools,
+            bus,
+            capability_policy=capability_policy,
+            rate_limiter=rate_limiter,
+            agent_id=agent_id or _MCP_AGENT_ID,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\operators\loader.py:34 ==========
+
+    # Resolve agent sub-table
+    agent_data = op_data.get("agent", {})
+    tools = agent_data.get("tools", op_data.get("tools", []))
+    max_turns = agent_data.get("max_turns", op_data.get("max_turns", 20))
+    temperature = agent_data.get("temperature", op_data.get("temperature", 0.3))
+    system_prompt = agent_data.get("system_prompt", op_data.get("system_prompt", ""))
+    system_prompt_path = agent_data.get(
+        "system_prompt_path",
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\sandbox\runner.py:288 ==========
+    """
+
+    agent_id = "sandboxed"
+    accepts_tools = False
+
+    def __init__(
+        self,
+        agent: BaseAgent,
+        runner: ContainerRunner,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\sandbox\runner.py:342 ==========
+        error = result.get("error", False)
+
+        # Parse tool results if present
+        raw_tools = result.get("tool_results", [])
+        tool_results = [
+            ToolResult(
+                tool_name=tr.get("tool_name", "unknown"),
+                content=tr.get("content", ""),
+                success=tr.get("success", True),
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\scheduler\scheduler.py:222 ==========
+
+        try:
+            if self._system is not None:
+                raw_tools = (
+                    task.tools
+                    if isinstance(task.tools, list)
+                    else task.tools.split(",")
+                )
+                tools_list = (
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\capabilities.py:287 ==========
+    "llm": [Capability.NETWORK_FETCH],
+    "memory_index": [Capability.MEMORY_WRITE],
+    "memory_manage": [Capability.MEMORY_READ, Capability.MEMORY_WRITE],
+    "memory_retrieve": [Capability.MEMORY_READ],
+    "memory_search": [Capability.MEMORY_READ],
+    "memory_store": [Capability.MEMORY_WRITE],
+    "pause_scheduled_task": [Capability.SCHEDULE_CREATE],
+    "pdf_extract": [Capability.FILE_READ],
+    "queue_action": [Capability.MEMORY_WRITE],
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\capabilities.py:289 ==========
+    "memory_manage": [Capability.MEMORY_READ, Capability.MEMORY_WRITE],
+    "memory_retrieve": [Capability.MEMORY_READ],
+    "memory_search": [Capability.MEMORY_READ],
+    "memory_store": [Capability.MEMORY_WRITE],
+    "pause_scheduled_task": [Capability.SCHEDULE_CREATE],
+    "pdf_extract": [Capability.FILE_READ],
+    "queue_action": [Capability.MEMORY_WRITE],
+    "record_decision": [Capability.SYSTEM_ADMIN, Capability.MEMORY_WRITE],
+    "repl": [Capability.CODE_EXECUTE],
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:217 ==========
+    "whatsapp",
+}
+
+WEB_SEARCH_TOOLS = {"web_search", "search", "tavily_search"}
+BROWSER_TOOLS = {
+    "browser",
+    "browser_axtree",
+    "browser_click",
+    "browser_extract",
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:218 ==========
+}
+
+WEB_SEARCH_TOOLS = {"web_search", "search", "tavily_search"}
+BROWSER_TOOLS = {
+    "browser",
+    "browser_axtree",
+    "browser_click",
+    "browser_extract",
+    "browser_navigate",
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:230 ==========
+    "browser_type",
+    "web_browser",
+}
+GENERIC_NETWORK_TOOLS = {"http_request"}
+WEATHER_TOOLS = {"get_weather"}
+MARKET_DATA_TOOLS = {"fx_macro_data"}
+CHANNEL_OUTBOUND_TOOLS = {"channel_send"}
+CONNECTOR_NETWORK_TOOLS = {"digest_collect", "execute_pending_actions"}
+CLOUD_MEDIA_TOOLS = {"audio_transcribe", "image_generate", "text_to_speech"}
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:231 ==========
+    "web_browser",
+}
+GENERIC_NETWORK_TOOLS = {"http_request"}
+WEATHER_TOOLS = {"get_weather"}
+MARKET_DATA_TOOLS = {"fx_macro_data"}
+CHANNEL_OUTBOUND_TOOLS = {"channel_send"}
+CONNECTOR_NETWORK_TOOLS = {"digest_collect", "execute_pending_actions"}
+CLOUD_MEDIA_TOOLS = {"audio_transcribe", "image_generate", "text_to_speech"}
+CLOUD_TTS_BACKENDS = {"cartesia", "elevenlabs", "openai", "openai_tts"}
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:232 ==========
+}
+GENERIC_NETWORK_TOOLS = {"http_request"}
+WEATHER_TOOLS = {"get_weather"}
+MARKET_DATA_TOOLS = {"fx_macro_data"}
+CHANNEL_OUTBOUND_TOOLS = {"channel_send"}
+CONNECTOR_NETWORK_TOOLS = {"digest_collect", "execute_pending_actions"}
+CLOUD_MEDIA_TOOLS = {"audio_transcribe", "image_generate", "text_to_speech"}
+CLOUD_TTS_BACKENDS = {"cartesia", "elevenlabs", "openai", "openai_tts"}
+# Local knowledge chunks scanned by an inference engine (Deep Research path).
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:233 ==========
+GENERIC_NETWORK_TOOLS = {"http_request"}
+WEATHER_TOOLS = {"get_weather"}
+MARKET_DATA_TOOLS = {"fx_macro_data"}
+CHANNEL_OUTBOUND_TOOLS = {"channel_send"}
+CONNECTOR_NETWORK_TOOLS = {"digest_collect", "execute_pending_actions"}
+CLOUD_MEDIA_TOOLS = {"audio_transcribe", "image_generate", "text_to_speech"}
+CLOUD_TTS_BACKENDS = {"cartesia", "elevenlabs", "openai", "openai_tts"}
+# Local knowledge chunks scanned by an inference engine (Deep Research path).
+KNOWLEDGE_ENGINE_TOOLS = {"scan_chunks"}
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:234 ==========
+WEATHER_TOOLS = {"get_weather"}
+MARKET_DATA_TOOLS = {"fx_macro_data"}
+CHANNEL_OUTBOUND_TOOLS = {"channel_send"}
+CONNECTOR_NETWORK_TOOLS = {"digest_collect", "execute_pending_actions"}
+CLOUD_MEDIA_TOOLS = {"audio_transcribe", "image_generate", "text_to_speech"}
+CLOUD_TTS_BACKENDS = {"cartesia", "elevenlabs", "openai", "openai_tts"}
+# Local knowledge chunks scanned by an inference engine (Deep Research path).
+KNOWLEDGE_ENGINE_TOOLS = {"scan_chunks"}
+# External egress surfaces (web, browser, HTTP, channels, media, knowledge LM).
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:235 ==========
+MARKET_DATA_TOOLS = {"fx_macro_data"}
+CHANNEL_OUTBOUND_TOOLS = {"channel_send"}
+CONNECTOR_NETWORK_TOOLS = {"digest_collect", "execute_pending_actions"}
+CLOUD_MEDIA_TOOLS = {"audio_transcribe", "image_generate", "text_to_speech"}
+CLOUD_TTS_BACKENDS = {"cartesia", "elevenlabs", "openai", "openai_tts"}
+# Local knowledge chunks scanned by an inference engine (Deep Research path).
+KNOWLEDGE_ENGINE_TOOLS = {"scan_chunks"}
+# External egress surfaces (web, browser, HTTP, channels, media, knowledge LM).
+EXTERNAL_TOOL_SURFACES = (
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:238 ==========
+CLOUD_MEDIA_TOOLS = {"audio_transcribe", "image_generate", "text_to_speech"}
+CLOUD_TTS_BACKENDS = {"cartesia", "elevenlabs", "openai", "openai_tts"}
+# Local knowledge chunks scanned by an inference engine (Deep Research path).
+KNOWLEDGE_ENGINE_TOOLS = {"scan_chunks"}
+# External egress surfaces (web, browser, HTTP, channels, media, knowledge LM).
+EXTERNAL_TOOL_SURFACES = (
+    WEB_SEARCH_TOOLS
+    | BROWSER_TOOLS
+    | GENERIC_NETWORK_TOOLS
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:256 ==========
+    CLOUD_MEDIA_TOOLS | WEB_SEARCH_TOOLS | WEATHER_TOOLS | MARKET_DATA_TOOLS
+)
+OUTBOUND_TOOL_SURFACES = EXTERNAL_TOOL_SURFACES
+LOCAL_ACCESS_TOOLS = {
+    "apply_patch",
+    "calendar_search",
+    "calendar_upcoming",
+    "channel_list",
+    "channel_status",
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:282 ==========
+    "knowledge_sql",
+    "memory_index",
+    "memory_manage",
+    "memory_retrieve",
+    "memory_search",
+    "memory_store",
+    "pdf_extract",
+    "queue_action",
+    "record_decision",
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:284 ==========
+    "memory_manage",
+    "memory_retrieve",
+    "memory_search",
+    "memory_store",
+    "pdf_extract",
+    "queue_action",
+    "record_decision",
+    "repl",
+    "retrieval",
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:482 ==========
+            ),
+        )
+
+    active_tools = (
+        _configured_tools(config) if config_loaded and not config_error else set()
+    )
+    active_config = config if config_loaded and not config_error else None
+    if active_config is not None:
+        _audit_security_settings(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:727 ==========
+    builder: _FindingBuilder,
+) -> None:
+    """Flag local knowledge chunks routed toward cloud Deep Research inference."""
+    tools = _configured_tools(config)
+    scan_active = _scan_chunks_surface_active(config, tools)
+    knowledge_exists = _knowledge_store_exists(root)
+    engine, model = _effective_deep_research_target(config)
+    cloud_target = _target_is_cloud(engine, model)
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:975 ==========
+
+
+def _audit_tool_surfaces(config: Any, builder: _FindingBuilder) -> None:
+    tools = _configured_tools(config)
+
+    if tools & WEB_SEARCH_TOOLS:
+        destination = _web_search_destination()
+        data = "user or agent search query"
+        if destination.startswith("Firecrawl"):
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\data_boundary_audit.py:1070 ==========
+            ),
+        )
+
+    connector_tools = tools & CONNECTOR_NETWORK_TOOLS
+    if connector_tools:
+        paths = []
+        if "digest_collect" in connector_tools:
+            paths.append("authenticated sync requests -> configured connector services")
+        if "execute_pending_actions" in connector_tools:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\security\runtime.py:148 ==========
+    from openjarvis.core.types import ToolCall
+    from openjarvis.tools._stubs import ToolExecutor
+
+    executor = ToolExecutor(
+        [tool],
+        bus=bus,
+        capability_policy=capability_policy,
+        rate_limiter=rate_limiter,
+        agent_id=agent_id,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\agent_manager_routes.py:245 ==========
+        self._runtime = runtime
+        self.capability_policy = getattr(runtime, "capability_policy", None)
+        self.rate_limiter = getattr(runtime, "rate_limiter", None)
+        # Wire the configured memory backend so an agent's memory_store /
+        # memory_retrieve tools work when the tick runs through the server.
+        # The executor injects system.memory_backend into those tools; this
+        # facade previously left it None, so they reported "No memory backend
+        # configured" even though the backend was configured and active.
+        self.memory_backend = _get_or_create_memory_backend(runtime, config)
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\agent_manager_routes.py:246 ==========
+        self.capability_policy = getattr(runtime, "capability_policy", None)
+        self.rate_limiter = getattr(runtime, "rate_limiter", None)
+        # Wire the configured memory backend so an agent's memory_store /
+        # memory_retrieve tools work when the tick runs through the server.
+        # The executor injects system.memory_backend into those tools; this
+        # facade previously left it None, so they reported "No memory backend
+        # configured" even though the backend was configured and active.
+        self.memory_backend = _get_or_create_memory_backend(runtime, config)
+        self.channel_backend = None
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\agent_manager_routes.py:269 ==========
+        if self._runtime is None:
+            return [], []
+
+        runtime_tools = list(getattr(self._runtime, "mcp_tools", []) or [])
+        if runtime_tools:
+            self.mcp_tools = runtime_tools
+        else:
+            _, adapters = _get_mcp_tools(self._runtime)
+            self.mcp_tools = list(adapters.values())
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\agent_manager_routes.py:271 ==========
+
+        runtime_tools = list(getattr(self._runtime, "mcp_tools", []) or [])
+        if runtime_tools:
+            self.mcp_tools = runtime_tools
+        else:
+            _, adapters = _get_mcp_tools(self._runtime)
+            self.mcp_tools = list(adapters.values())
+        self._mcp_clients = list(getattr(self._runtime, "_mcp_clients", []) or [])
+        return self.mcp_tools, self._mcp_clients
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\agent_manager_routes.py:274 ==========
+            self.mcp_tools = runtime_tools
+        else:
+            _, adapters = _get_mcp_tools(self._runtime)
+            self.mcp_tools = list(adapters.values())
+        self._mcp_clients = list(getattr(self._runtime, "_mcp_clients", []) or [])
+        return self.mcp_tools, self._mcp_clients
+
+
+def _make_lightweight_system(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\agent_manager_routes.py:690 ==========
+            spec = getattr(tool, "spec", None)
+            if spec is not None and spec.name not in adapters_by_name:
+                adapters_by_name[spec.name] = tool
+        openai_tools = [
+            {
+                "type": "function",
+                "function": {
+                    "name": tool.spec.name,
+                    "description": tool.spec.description,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\agent_manager_routes.py:764 ==========
+            discovered = provider.discover()
+
+            # Per-server tool filtering
+            include_tools = set(cfg.get("include_tools", []))
+            exclude_tools = set(cfg.get("exclude_tools", []))
+            if include_tools:
+                discovered = [t for t in discovered if t.spec.name in include_tools]
+            if exclude_tools:
+                discovered = [t for t in discovered if t.spec.name not in exclude_tools]
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\agent_manager_routes.py:765 ==========
+
+            # Per-server tool filtering
+            include_tools = set(cfg.get("include_tools", []))
+            exclude_tools = set(cfg.get("exclude_tools", []))
+            if include_tools:
+                discovered = [t for t in discovered if t.spec.name in include_tools]
+            if exclude_tools:
+                discovered = [t for t in discovered if t.spec.name not in exclude_tools]
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\agent_manager_routes.py:992 ==========
+
+    # For deep_research agents: run the full agent loop, not raw streaming
+    if agent_type == "deep_research":
+        dr_tools = resolved_toolkit.instances
+        if dr_tools:
+            worker_owns_tick = threading.Event()
+
+            def _complete_research_response() -> None:
+                # A disconnected/timed-out response cannot release a tick
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\agent_manager_routes.py:1327 ==========
+    # at all — this is the live SSE chat path for managed agents (what
+    # Tailscale/remote exposure actually hits), so tool calls made here ran
+    # with zero RBAC gating and zero rate limiting regardless of config.
+    stream_tool_executor = ToolExecutor(
+        tools=resolved_toolkit.instances,
+        bus=bus,
+        interactive=True,
+        confirm_callback=lambda _prompt: True,
+        capability_policy=getattr(app_state, "capability_policy", None),
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\agent_manager_routes.py:1881 ==========
+
+                        engine = getattr(request.app.state, "engine", None)
+                        if engine:
+                            tools = _build_deep_research_tools(engine=engine, model="")
+                            if tools:
+                                from openjarvis.agents.deep_research import (
+                                    DeepResearchAgent,
+                                )
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\agent_manager_routes.py:1959 ==========
+                        engine = getattr(request.app.state, "engine", None)
+                        dr_agent = None
+                        if engine:
+                            tools = _build_deep_research_tools(engine=engine, model="")
+                            if tools:
+                                from openjarvis.agents.deep_research import (
+                                    DeepResearchAgent,
+                                )
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\api_routes.py:237 ==========
+
+
+@memory_router.post("/store")
+def memory_store(req: MemoryStoreRequest, request: Request):
+    """Store content in memory."""
+    backend = _get_memory_backend(request)
+    if backend is None:
+        # Memory is intentionally disabled; report it honestly instead of a
+        # 200 that silently discards the write (#502).
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\app.py:88 ==========
+                            _build_deep_research_tools,
+                        )
+
+                        tools = _build_deep_research_tools(engine=engine, model="")
+                        if tools:
+                            from openjarvis.agents.deep_research import (
+                                DeepResearchAgent,
+                            )
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\app.py:309 ==========
+    app.state.capability_policy = capability_policy
+    app.state.rate_limiter = rate_limiter
+    app.state.audit_logger = audit_logger
+    app.state.mcp_tools = list(mcp_tools or [])
+    app.state._mcp_discovery_lock = threading.Lock()
+    app.state._mcp_clients_lock = threading.Lock()
+    app.state._mcp_clients = list(mcp_clients or [])
+    app.state._managed_worker_lock = threading.Lock()
+    app.state._managed_workers: set[threading.Thread] = set()
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\connectors_router.py:472 ==========
+            pass
+
+        # Serialise MCP tool names only (ToolSpec objects are not JSON-safe).
+        mcp_tools = []
+        try:
+            mcp_tools = [t.name for t in instance.mcp_tools()]
+        except Exception:
+            pass
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\connectors_router.py:474 ==========
+        # Serialise MCP tool names only (ToolSpec objects are not JSON-safe).
+        mcp_tools = []
+        try:
+            mcp_tools = [t.name for t in instance.mcp_tools()]
+        except Exception:
+            pass
+
+        # Include OAuth provider setup info if applicable
+        oauth_setup = None
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\server\webhook_routes.py:207 ==========
+                        None,
+                    )
+                    if engine:
+                        tools = _build_deep_research_tools(
+                            engine=engine,
+                            model="",
+                        )
+                        agent = DeepResearchAgent(
+                            engine=engine,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\skills\importer.py:187 ==========
+            return result
+
+        translated_body, untranslated = self._translator.translate_markdown(body)
+        result.untranslated_tools = untranslated
+        # Compute the list of translations actually applied
+        applied: List[str] = []
+        for ext, internal in self._translator._table.items():
+            if ext in body and ext not in translated_body:
+                applied.append(f"{ext}->{internal}")
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\skills\importer.py:193 ==========
+        for ext, internal in self._translator._table.items():
+            if ext in body and ext not in translated_body:
+                applied.append(f"{ext}->{internal}")
+        result.translated_tools = applied
+
+        # 3. Write the target directory
+        if target_dir.exists():
+            shutil.rmtree(target_dir)
+        target_dir.mkdir(parents=True)
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\skills\importer.py:337 ==========
+            f'commit = "{resolved.commit}"\n'
+            f'category = "{resolved.category}"\n'
+            f'installed_at = "{installed_at}"\n'
+            f"translated_tools = [{translated_str}]\n"
+            f"missing_tools = [{missing_str}]\n"
+            f"scripts_imported = {scripts_lower}\n"
+            f'trust_tier = "{result.trust_tier.value}"\n'
+            f"dangerous_capabilities = [{dangerous_str}]\n"
+        )
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\skills\importer.py:338 ==========
+            f'category = "{resolved.category}"\n'
+            f'installed_at = "{installed_at}"\n'
+            f"translated_tools = [{translated_str}]\n"
+            f"missing_tools = [{missing_str}]\n"
+            f"scripts_imported = {scripts_lower}\n"
+            f'trust_tier = "{result.trust_tier.value}"\n'
+            f"dangerous_capabilities = [{dangerous_str}]\n"
+        )
+        (target_dir / ".source").write_text(content, encoding="utf-8")
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\skills\manager.py:198 ==========
+        for manifest in self._skills.values():
+            if manifest.disable_model_invocation:
+                continue
+            real_executor = executor or _NullToolExecutor()
+            skill_exec = SkillExecutor(real_executor, bus=self._bus)
+
+            # Wire sub-skill resolver so nested skill_name steps can delegate back
+            skill_exec.set_skill_resolver(self._make_resolver())
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\skills\manager.py:215 ==========
+        def _resolver(name: str, context: Dict[str, Any]) -> SkillResult:
+            manifest = self.resolve(name)
+            skill_exec = SkillExecutor(
+                self._tool_executor or _NullToolExecutor(),
+                bus=self._bus,
+            )
+            skill_exec.set_skill_resolver(_resolver)
+            return skill_exec.run(manifest, initial_context=context)
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\skills\manager.py:386 ==========
+        """
+        manifest = self.resolve(name)
+        executor = SkillExecutor(
+            self._tool_executor or _NullToolExecutor(),
+            bus=self._bus,
+        )
+        executor.set_skill_resolver(self._make_resolver())
+        return executor.run(manifest, initial_context=context)
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\skills\manager.py:464 ==========
+# ---------------------------------------------------------------------------
+
+
+class _NullToolExecutor(ToolExecutor):
+    """A no-op ToolExecutor used when no real executor is available.
+
+    Allows SkillTool/SkillExecutor construction to succeed even before a
+    real tool executor is wired in; any actual tool call will produce an
+    error ToolResult rather than raising.
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\builder.py:140 ==========
+                except Exception:
+                    logger.debug("Error closing unowned MCP client", exc_info=True)
+        self._mcp_clients = []
+        self._mcp_tools = []
+
+    def _build(self) -> JarvisSystem:
+        """Build one system using fresh, build-local MCP discovery state."""
+        config = self._config
+        bus = self._bus or get_event_bus()
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\builder.py:219 ==========
+            rate_limiter=sec.rate_limiter,
+        )
+        tool_executor = (
+            ToolExecutor(
+                tool_list,
+                bus,
+                capability_policy=sec.capability_policy,
+                agent_id=agent_name,
+                rate_limiter=sec.rate_limiter,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\builder.py:248 ==========
+                skill_manager.discover(paths=skill_paths)
+                if tool_executor:
+                    skill_manager.set_tool_executor(tool_executor)
+                skill_tools = skill_manager.get_skill_tools(
+                    tool_executor=tool_executor,
+                )
+                tool_list.extend(skill_tools)
+                if tool_list:
+                    tool_executor = ToolExecutor(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\builder.py:253 ==========
+                )
+                tool_list.extend(skill_tools)
+                if tool_list:
+                    tool_executor = ToolExecutor(
+                        tool_list,
+                        bus,
+                        capability_policy=sec.capability_policy,
+                        agent_id=agent_name,
+                        rate_limiter=sec.rate_limiter,
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\builder.py:504 ==========
+                tool_names = []
+
+        if tool_names:
+            all_tools = {t.spec.name: t for t in internal_server.get_tools()}
+            tools = [all_tools[n] for n in tool_names if n in all_tools]
+        else:
+            tools = []
+
+        if config.tools.mcp.enabled and config.tools.mcp.servers:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\builder.py:505 ==========
+
+        if tool_names:
+            all_tools = {t.spec.name: t for t in internal_server.get_tools()}
+            tools = [all_tools[n] for n in tool_names if n in all_tools]
+        else:
+            tools = []
+
+        if config.tools.mcp.enabled and config.tools.mcp.servers:
+            try:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\builder.py:507 ==========
+            all_tools = {t.spec.name: t for t in internal_server.get_tools()}
+            tools = [all_tools[n] for n in tool_names if n in all_tools]
+        else:
+            tools = []
+
+        if config.tools.mcp.enabled and config.tools.mcp.servers:
+            try:
+                from openjarvis.core.config import resolve_mcp_servers
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\builder.py:519 ==========
+                )
+                for server_cfg in server_list:
+                    try:
+                        external_tools = self._discover_external_mcp(server_cfg)
+                        self._mcp_tools.extend(external_tools)
+                        if tool_names:
+                            external_tools = [
+                                t for t in external_tools if t.spec.name in tool_names
+                            ]
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\builder.py:522 ==========
+                        external_tools = self._discover_external_mcp(server_cfg)
+                        self._mcp_tools.extend(external_tools)
+                        if tool_names:
+                            external_tools = [
+                                t for t in external_tools if t.spec.name in tool_names
+                            ]
+                        tools.extend(external_tools)
+                    except Exception as exc:
+                        logger.warning(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\builder.py:741 ==========
+        provider = MCPToolProvider(client)
+        discovered = provider.discover()
+
+        include_tools = set(cfg.get("include_tools", []))
+        exclude_tools = set(cfg.get("exclude_tools", []))
+        if include_tools:
+            discovered = [t for t in discovered if t.spec.name in include_tools]
+        if exclude_tools:
+            discovered = [t for t in discovered if t.spec.name not in exclude_tools]
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\builder.py:742 ==========
+        discovered = provider.discover()
+
+        include_tools = set(cfg.get("include_tools", []))
+        exclude_tools = set(cfg.get("exclude_tools", []))
+        if include_tools:
+            discovered = [t for t in discovered if t.spec.name in include_tools]
+        if exclude_tools:
+            discovered = [t for t in discovered if t.spec.name not in exclude_tools]
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\orchestrator.py:139 ==========
+        except KeyError:
+            return {"content": f"Unknown agent: {agent_name}", "error": True}
+
+        agent_tools = s.tools
+        if tool_names:
+            agent_tools = self._build_tools(tool_names)
+
+        ctx = AgentContext()
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\orchestrator.py:141 ==========
+
+        agent_tools = s.tools
+        if tool_names:
+            agent_tools = self._build_tools(tool_names)
+
+        ctx = AgentContext()
+
+        if prior_messages:
+            for msg in prior_messages:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\system\orchestrator.py:212 ==========
+            from openjarvis.tools.digest_collect import DigestCollectTool
+            from openjarvis.tools.text_to_speech import TextToSpeechTool
+
+            digest_tools = [DigestCollectTool(), TextToSpeechTool()]
+            existing = agent_kwargs.get("tools", [])
+            agent_kwargs["tools"] = digest_tools + list(existing)
+
+        # Wire the SystemPromptBuilder so SOUL.md / MEMORY.md / USER.md reach the
+        # model on channel turns too, like cli/serve.py and sdk.py. Skipped when
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\templates\agent_templates.py:43 ==========
+        type = "native_react"
+        max_turns = 8
+        temperature = 0.3
+        tools = ["file_read", "think"]
+        system_prompt = \"\"\"You are a code reviewer...\"\"\"
+
+    Raises:
+        FileNotFoundError: If *path* does not exist.
+    """
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\agent_tools.py:93 ==========
+
+        agent_id = params.get("agent_id") or uuid.uuid4().hex[:12]
+        query = params.get("query", "")
+        tools = params.get("tools", "")
+
+        entry: Dict[str, Any] = {
+            "agent_id": agent_id,
+            "agent_type": agent_type,
+            "status": "running",
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:18 ==========
+from openjarvis.tools.storage._stubs import MemoryBackend
+
+
+@ToolRegistry.register("memory_store")
+class MemoryStoreTool(BaseTool):
+    """MCP-exposed tool: store content into memory backend."""
+
+    tool_id = "memory_store"
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:22 ==========
+class MemoryStoreTool(BaseTool):
+    """MCP-exposed tool: store content into memory backend."""
+
+    tool_id = "memory_store"
+
+    def __init__(self, backend: MemoryBackend | None = None) -> None:
+        self._backend = backend
+
+    @property
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:30 ==========
+    @property
+    def spec(self) -> ToolSpec:
+        return ToolSpec(
+            name="memory_store",
+            description="Store content in the memory backend for later retrieval.",
+            parameters={
+                "type": "object",
+                "properties": {
+                    "content": {
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:52 ==========
+    def execute(self, **params: Any) -> ToolResult:
+        if self._backend is None:
+            return ToolResult(
+                tool_name="memory_store",
+                content="No memory backend configured.",
+                success=False,
+            )
+        content = params.get("content", "")
+        if not content:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:59 ==========
+        content = params.get("content", "")
+        if not content:
+            return ToolResult(
+                tool_name="memory_store",
+                content="No content provided.",
+                success=False,
+            )
+        try:
+            doc_id = self._backend.store(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:69 ==========
+                source=params.get("source", ""),
+            )
+            return ToolResult(
+                tool_name="memory_store",
+                content=f"Stored as {doc_id}",
+                success=True,
+            )
+        except Exception as exc:
+            return ToolResult(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:75 ==========
+            )
+        except Exception as exc:
+            return ToolResult(
+                tool_name="memory_store",
+                content=f"Store error: {exc}",
+                success=False,
+            )
+
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:81 ==========
+            )
+
+
+@ToolRegistry.register("memory_retrieve")
+class MemoryRetrieveTool(BaseTool):
+    """MCP-exposed tool: retrieve from memory backend."""
+
+    tool_id = "memory_retrieve"
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:85 ==========
+class MemoryRetrieveTool(BaseTool):
+    """MCP-exposed tool: retrieve from memory backend."""
+
+    tool_id = "memory_retrieve"
+
+    def __init__(self, backend: MemoryBackend | None = None) -> None:
+        self._backend = backend
+
+    @property
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:93 ==========
+    @property
+    def spec(self) -> ToolSpec:
+        return ToolSpec(
+            name="memory_retrieve",
+            description="Retrieve relevant content from the memory backend.",
+            parameters={
+                "type": "object",
+                "properties": {
+                    "query": {
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:115 ==========
+    def execute(self, **params: Any) -> ToolResult:
+        if self._backend is None:
+            return ToolResult(
+                tool_name="memory_retrieve",
+                content="No memory backend configured.",
+                success=False,
+            )
+        query = params.get("query", "")
+        if not query:
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:122 ==========
+        query = params.get("query", "")
+        if not query:
+            return ToolResult(
+                tool_name="memory_retrieve",
+                content="No query provided.",
+                success=False,
+            )
+        try:
+            top_k = int(params.get("top_k", 5))
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:131 ==========
+            results = self._backend.retrieve(query, top_k=top_k)
+            if not results:
+                return ToolResult(
+                    tool_name="memory_retrieve",
+                    content="No results found.",
+                    success=True,
+                )
+            formatted = "\n---\n".join(f"[{r.score:.2f}] {r.content}" for r in results)
+            return ToolResult(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:137 ==========
+                )
+            formatted = "\n---\n".join(f"[{r.score:.2f}] {r.content}" for r in results)
+            return ToolResult(
+                tool_name="memory_retrieve",
+                content=formatted,
+                success=True,
+            )
+        except Exception as exc:
+            return ToolResult(
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage_tools.py:143 ==========
+            )
+        except Exception as exc:
+            return ToolResult(
+                tool_name="memory_retrieve",
+                content=f"Retrieve error: {exc}",
+                success=False,
+            )
+
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\bm25.py:50 ==========
+        doc_id = self._rust_impl.store(content, source, meta_json)
+        bus = get_event_bus()
+        bus.publish(
+            EventType.MEMORY_STORE,
+            {
+                "backend": self.backend_id,
+                "doc_id": doc_id,
+                "source": source,
+            },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\bm25.py:76 ==========
+        )
+        bus = get_event_bus()
+        bus.publish(
+            EventType.MEMORY_RETRIEVE,
+            {
+                "backend": self.backend_id,
+                "query": query,
+                "num_results": len(results),
+            },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\colbert_backend.py:170 ==========
+
+        bus = get_event_bus()
+        bus.publish(
+            EventType.MEMORY_STORE,
+            {
+                "backend": self.backend_id,
+                "doc_id": doc_id,
+                "source": source,
+            },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\colbert_backend.py:190 ==========
+        if not query.strip() or not self._documents:
+            bus = get_event_bus()
+            bus.publish(
+                EventType.MEMORY_RETRIEVE,
+                {
+                    "backend": self.backend_id,
+                    "query": query,
+                    "num_results": 0,
+                },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\colbert_backend.py:222 ==========
+
+        bus = get_event_bus()
+        bus.publish(
+            EventType.MEMORY_RETRIEVE,
+            {
+                "backend": self.backend_id,
+                "query": query,
+                "num_results": len(results),
+            },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\context.py:225 ==========
+    # Publish event
+    bus = get_event_bus()
+    bus.publish(
+        EventType.MEMORY_RETRIEVE,
+        {
+            "context_injection": True,
+            "query": query,
+            "num_results": len(truncated),
+            "num_facts": len(selected_facts),
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\faiss_backend.py:77 ==========
+
+        bus = get_event_bus()
+        bus.publish(
+            EventType.MEMORY_STORE,
+            {
+                "backend": self.backend_id,
+                "doc_id": doc_id,
+                "source": source,
+            },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\faiss_backend.py:97 ==========
+        if not query.strip() or self._index.ntotal == 0:
+            bus = get_event_bus()
+            bus.publish(
+                EventType.MEMORY_RETRIEVE,
+                {
+                    "backend": self.backend_id,
+                    "query": query,
+                    "num_results": 0,
+                },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\faiss_backend.py:137 ==========
+
+        bus = get_event_bus()
+        bus.publish(
+            EventType.MEMORY_RETRIEVE,
+            {
+                "backend": self.backend_id,
+                "query": query,
+                "num_results": len(results),
+            },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\hybrid.py:121 ==========
+
+        bus = get_event_bus()
+        bus.publish(
+            EventType.MEMORY_STORE,
+            {
+                "backend": self.backend_id,
+                "doc_id": sparse_id,
+                "source": source,
+            },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\hybrid.py:158 ==========
+
+        bus = get_event_bus()
+        bus.publish(
+            EventType.MEMORY_RETRIEVE,
+            {
+                "backend": self.backend_id,
+                "query": query,
+                "num_results": min(len(fused), top_k),
+            },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\sqlite.py:89 ==========
+        doc_id = self._rust_impl.store(content, source, meta_json)
+        bus = get_event_bus()
+        bus.publish(
+            EventType.MEMORY_STORE,
+            {
+                "backend": self.backend_id,
+                "doc_id": doc_id,
+                "source": source,
+            },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\sqlite.py:112 ==========
+        bus = get_event_bus()
+        for doc_id in doc_ids:
+            bus.publish(
+                EventType.MEMORY_STORE,
+                {
+                    "backend": self.backend_id,
+                    "doc_id": doc_id,
+                    "source": source,
+                },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\tools\storage\sqlite.py:139 ==========
+        )
+        bus = get_event_bus()
+        bus.publish(
+            EventType.MEMORY_RETRIEVE,
+            {
+                "backend": self.backend_id,
+                "query": query,
+                "num_results": len(results),
+            },
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\traces\collector.py:125 ==========
+            (EventType.INFERENCE_END, self._on_inference_end),
+            (EventType.TOOL_CALL_START, self._on_tool_start),
+            (EventType.TOOL_CALL_END, self._on_tool_end),
+            (EventType.MEMORY_RETRIEVE, self._on_memory_retrieve),
+        ]
+        for evt_type, handler in handlers:
+            self._bus.subscribe(evt_type, handler)
+        return handlers
+
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\traces\collector.py:214 ==========
+            )
+        )
+
+    def _on_memory_retrieve(self, event: Any) -> None:
+        self._current_steps.append(
+            TraceStep(
+                step_type=StepType.RETRIEVE,
+                timestamp=event.timestamp,
+                duration_seconds=event.data.get("latency", 0.0),
+
+========== C:\Users\Михаил\OpenJarvis\src\openjarvis\workflow\loader.py:29 ==========
+    id = "researcher"
+    type = "agent"
+    agent = "orchestrator"
+    tools = ["web_search"]
+
+    [[workflow.nodes]]
+    id = "summarizer"
+    type = "agent"
+    agent = "simple"
