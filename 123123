@@ -1,115 +1,5 @@
 
-========== cobaremote_test_report.txt ==========
-COBAREMOTE TEST REPORT
-Date: 2026-11-22 16:24:42
-Python: Python 3.13.7
-Cryptography: 46.0.7
-Exit code: 0
-
-===== TEST OUTPUT =====
-test_attempt_limit (test_auth.PairingTests.test_attempt_limit) ... ok
-test_code_is_single_use (test_auth.PairingTests.test_code_is_single_use) ... ok
-test_expired_code (test_auth.PairingTests.test_expired_code) ... ok
-test_invalid_code_format (test_auth.PairingTests.test_invalid_code_format) ... ok
-test_invalid_secret (test_auth.PairingTests.test_invalid_secret) ... ok
-test_issue_code (test_auth.PairingTests.test_issue_code) ... ok
-test_revoke (test_auth.PairingTests.test_revoke) ... ok
-test_valid_code (test_auth.PairingTests.test_valid_code) ... ok
-test_verify_code_is_single_use (test_auth.PairingTests.test_verify_code_is_single_use) ... ok
-test_verify_code_rejects_expired_code (test_auth.PairingTests.test_verify_code_rejects_expired_code) ... ok
-test_verify_code_rejects_wrong_code (test_auth.PairingTests.test_verify_code_rejects_wrong_code) ... ok
-test_verify_code_returns_session_id (test_auth.PairingTests.test_verify_code_returns_session_id) ... ok
-test_wrong_code (test_auth.PairingTests.test_wrong_code) ... ok
-test_corrupt_file_is_rejected (test_device_identity.DeviceIdentityTests.test_corrupt_file_is_rejected) ... ok
-test_creates_identity_file (test_device_identity.DeviceIdentityTests.test_creates_identity_file) ... ok
-test_identity_persists_after_reload (test_device_identity.DeviceIdentityTests.test_identity_persists_after_reload) ... ok
-test_invalid_public_key_is_rejected (test_device_identity.DeviceIdentityTests.test_invalid_public_key_is_rejected) ... ok
-test_short_challenge_is_rejected (test_device_identity.DeviceIdentityTests.test_short_challenge_is_rejected) ... ok
-test_signature_verifies (test_device_identity.DeviceIdentityTests.test_signature_verifies) ... ok
-test_wrong_challenge_is_rejected (test_device_identity.DeviceIdentityTests.test_wrong_challenge_is_rejected) ... ok
-test_wrong_public_key_is_rejected (test_device_identity.DeviceIdentityTests.test_wrong_public_key_is_rejected) ... ok
-test_corrupt_file_rejected (test_device_registry.DeviceRegistryTests.test_corrupt_file_rejected) ... ok
-test_empty_name_rejected (test_device_registry.DeviceRegistryTests.test_empty_name_rejected) ... ok
-test_long_name_rejected (test_device_registry.DeviceRegistryTests.test_long_name_rejected) ... ok
-test_persistence (test_device_registry.DeviceRegistryTests.test_persistence) ... ok
-test_register_and_list (test_device_registry.DeviceRegistryTests.test_register_and_list) ... ok
-test_remove (test_device_registry.DeviceRegistryTests.test_remove) ... ok
-test_revoke (test_device_registry.DeviceRegistryTests.test_revoke) ... ok
-test_unique_ids (test_device_registry.DeviceRegistryTests.test_unique_ids) ... ok
-test_unknown_remove (test_device_registry.DeviceRegistryTests.test_unknown_remove) ... ok
-test_duplicate_json_keys (test_protocol.ProtocolTests.test_duplicate_json_keys) ... ok
-test_invalid_json (test_protocol.ProtocolTests.test_invalid_json) ... ok
-test_oversized_message (test_protocol.ProtocolTests.test_oversized_message) ... ok
-test_payload_must_be_object (test_protocol.ProtocolTests.test_payload_must_be_object) ... ok
-test_ping_roundtrip (test_protocol.ProtocolTests.test_ping_roundtrip) ... ok
-test_unknown_message_type (test_protocol.ProtocolTests.test_unknown_message_type) ... ok
-test_uuid_is_valid (test_protocol.ProtocolTests.test_uuid_is_valid) ... ok
-test_wrong_version (test_protocol.ProtocolTests.test_wrong_version) ... ok
-test_agent_can_deny_pairing_and_retry (test_relay.RelayIntegrationTests.test_agent_can_deny_pairing_and_retry) ... ok
-test_agent_controller_ping_pong (test_relay.RelayIntegrationTests.test_agent_controller_ping_pong) ... ok
-test_attempt_limit_survives_reconnection (test_relay.RelayIntegrationTests.test_attempt_limit_survives_reconnection) ... ok
-test_consent_timeout_releases_controller (test_relay.RelayIntegrationTests.test_consent_timeout_releases_controller) ... ok
-test_controller_cannot_choose_session_id (test_relay.RelayIntegrationTests.test_controller_cannot_choose_session_id) ... WARNING:root:Relay rejected client: Controller must submit a pairing code first
-ok
-test_expired_code_is_replaced (test_relay.RelayIntegrationTests.test_expired_code_is_replaced) ... ok
-test_invalid_pairing_code_attempt_limit (test_relay.RelayIntegrationTests.test_invalid_pairing_code_attempt_limit) ... ok
-test_messages_blocked_before_consent (test_relay.RelayIntegrationTests.test_messages_blocked_before_consent) ... ok
-test_session_cleanup_after_agent_disconnect (test_relay.RelayIntegrationTests.test_session_cleanup_after_agent_disconnect) ... ok
-test_allowlisted_fields_only (test_system_info.SystemInfoTests.test_allowlisted_fields_only) ... ok
-System.Management.Automation.RemoteException
-----------------------------------------------------------------------
-Ran 48 tests in 1.532s
-System.Management.Automation.RemoteException
-OK
-
-
-========== README.md ==========
-
-
-========== README_CLIENT_PACK.md ==========
-# CobaRemote — клиентский пакет (этапы 5–8)
-
-## Установка
-Скопируйте папки `client`, `controller`, `common` и `tests` в корень существующего проекта, согласившись на добавление новых файлов. Существующие `common/protocol.py`, `common/ws_websockets.py`, `server/relay.py` и существующие тесты не заменяйте.
-
-Требуется активированное виртуальное окружение и установленные зависимости из `requirements.txt`.
-
-## Запуск
-Терминал 1:
-```powershell
-python -m server.relay
-```
-Терминал 2:
-```powershell
-python -m client.agent
-```
-Терминал 3:
-```powershell
-python -m controller.controller
-```
-
-В Agent нажмите «Запустить Agent» и передайте показанный код владельцу Controller. В Controller нажмите «Запустить Controller», введите код и запросите подключение. Владелец устройства должен вручную разрешить запрос в окне Agent.
-
-## Проверка
-```powershell
-python -m compileall common client controller server security tests
-python -m unittest discover -s tests -v
-```
-
-## Ограничения
-- По умолчанию подключение только к `127.0.0.1`.
-- Передача системной информации ограничена ОС, версией ОС, архитектурой, версией Python, количеством логических CPU и общим объемом RAM.
-- Не передаются имя пользователя, имя компьютера, IP-адреса, список процессов, файлы, пароли или токены.
-- Нет удаленного выполнения команд, скрытого доступа или автозапуска.
-- Не выставляйте Relay в интернет. Для удаленной работы сначала необходимы TLS, аутентификация Relay, строгие схемы payload, аудит безопасности и дополнительные тесты.
-
-
-========== requirements.txt ==========
-websockets==15.0.1
-cryptography>=44,<47
-
-
-========== client\agent.py ==========
+========== agent.py ==========
 """Visible, consent-based CobaRemote Agent GUI."""
 from common.gui_client import AgentWindow
 
@@ -120,906 +10,513 @@ if __name__ == "__main__":
     main()
 
 
-========== client\__init__.py ==========
+========== apply_stage9.py ==========
+from pathlib import Path
 
+def patch(path, replacements):
+    p = Path(path)
+    text = p.read_text(encoding="utf-8")
+    for old, new in replacements:
+        if old not in text:
+            raise RuntimeError(f"Не найден фрагмент в {path}:\n{old[:180]}")
+        text = text.replace(old, new, 1)
+    p.write_text(text, encoding="utf-8", newline="\n")
+    print("Изменен:", path)
 
-========== common\errors.py ==========
-class CobaRemoteError(Exception):
-    """Base exception for CobaRemote."""
+patch("common/protocol.py", [
+('''    "sysinfo_response",
+    "ping",''', '''    "sysinfo_response",
+    "screen_consent_request",
+    "screen_consent_response",
+    "screen_consent_result",
+    "screen_frame",
+    "screen_stop",
+    "ping",''')
+])
 
+patch("server/relay.py", [
+('''    "sysinfo_response",
+    "ping",''', '''    "sysinfo_response",
+    "screen_consent_request",
+    "screen_consent_response",
+    "screen_consent_result",
+    "screen_frame",
+    "screen_stop",
+    "ping",'''),
 
-class TransportError(CobaRemoteError):
-    """Transport-level error."""
+('''    consent_deadline: float = 0.0
+    lock: asyncio.Lock''', '''    consent_deadline: float = 0.0
+    screen_view_allowed: bool = False
+    screen_consent_pending: bool = False
+    screen_consent_deadline: float = 0.0
+    lock: asyncio.Lock'''),
 
+('''        if message_type not in ALLOWED_MESSAGES:
+            await self._send_error(
+                websocket,
+                "Message type is not allowed by relay",
+            )
+            return True
 
-class ConnectionClosed(TransportError):
-    """Connection was closed."""
+        async with session.lock:
+            if not session.paired or session.agent is not websocket:''', '''        if message_type == "screen_consent_response":
+            accepted = message["payload"].get("accepted")
+            if type(accepted) is not bool:
+                await self._send_error(websocket, "Invalid screen consent response")
+                return True
 
+            async with session.lock:
+                if (
+                    session.agent is not websocket
+                    or not session.paired
+                    or not session.screen_consent_pending
+                    or session.controller is None
+                ):
+                    await self._send_error(websocket, "No pending screen consent")
+                    return True
 
-class RelayError(CobaRemoteError):
-    """Relay server error."""
+                controller = session.controller
+                session.screen_consent_pending = False
+                session.screen_consent_deadline = 0.0
+                session.screen_view_allowed = accepted
 
+            await self._send(controller, "screen_consent_result", {"accepted": accepted})
+            await self._send(websocket, "screen_consent_result", {"accepted": accepted})
+            return True
 
-class ProtocolTransportError(TransportError):
-    """Invalid or unsupported protocol data."""
+        if message_type == "screen_frame":
+            frame = message["payload"].get("jpeg")
+            async with session.lock:
+                allowed = (
+                    session.agent is websocket
+                    and session.paired
+                    and session.screen_view_allowed
+                    and isinstance(frame, str)
+                    and len(frame) <= 48 * 1024
+                )
+                target = session.controller
 
+            if not allowed or target is None:
+                await self._send_error(websocket, "Screen streaming is not permitted")
+                return True
 
-========== common\gui_client.py ==========
-"""Tkinter front ends with network I/O isolated in a background asyncio thread."""
-from __future__ import annotations
+            await target.send(encode_message(message))
+            return True
 
-import asyncio
+        if message_type == "screen_stop":
+            async with session.lock:
+                if session.agent is not websocket or not session.paired:
+                    await self._send_error(websocket, "Session is not paired")
+                    return True
+                session.screen_view_allowed = False
+                session.screen_consent_pending = False
+                session.screen_consent_deadline = 0.0
+                target = session.controller
+
+            if target is not None:
+                await target.send(encode_message(message))
+            return True
+
+        if message_type not in ALLOWED_MESSAGES:
+            await self._send_error(
+                websocket,
+                "Message type is not allowed by relay",
+            )
+            return True
+
+        async with session.lock:
+            if not session.paired or session.agent is not websocket:'''),
+
+('''        if message_type not in ALLOWED_MESSAGES:
+            await self._send_error(
+                websocket,
+                "Message type is not allowed by relay",
+            )
+            return True
+
+        async with session.lock:
+            if not session.paired or session.controller is not websocket:''', '''        if message_type == "screen_consent_request":
+            async with session.lock:
+                if (
+                    not session.paired
+                    or session.controller is not websocket
+                    or session.agent is None
+                ):
+                    await self._send_error(websocket, "Session is not paired")
+                    return True
+                if session.screen_view_allowed or session.screen_consent_pending:
+                    await self._send_error(websocket, "Screen consent is already active or pending")
+                    return True
+
+                session.screen_consent_pending = True
+                session.screen_consent_deadline = time.monotonic() + self.consent_timeout
+                target = session.agent
+
+            await self._send(target, "screen_consent_request", {"requested": True})
+            return True
+
+        if message_type == "screen_stop":
+            async with session.lock:
+                if not session.paired or session.controller is not websocket:
+                    await self._send_error(websocket, "Session is not paired")
+                    return True
+                session.screen_view_allowed = False
+                session.screen_consent_pending = False
+                session.screen_consent_deadline = 0.0
+                target = session.agent
+
+            if target is not None:
+                await target.send(encode_message(message))
+            return True
+
+        if message_type not in ALLOWED_MESSAGES:
+            await self._send_error(
+                websocket,
+                "Message type is not allowed by relay",
+            )
+            return True
+
+        async with session.lock:
+            if not session.paired or session.controller is not websocket:'''),
+
+('''                session.consent_pending = False
+                session.consent_deadline = 0.0
+
+                self.authority.revoke(session_id)''', '''                session.consent_pending = False
+                session.consent_deadline = 0.0
+                session.screen_view_allowed = False
+                session.screen_consent_pending = False
+                session.screen_consent_deadline = 0.0
+
+                self.authority.revoke(session_id)'''),
+
+('''                session.consent_pending = False
+                session.consent_deadline = 0.0
+
+                if session.agent is not None:''', '''                session.consent_pending = False
+                session.consent_deadline = 0.0
+                session.screen_view_allowed = False
+                session.screen_consent_pending = False
+                session.screen_consent_deadline = 0.0
+
+                if session.agent is not None:'''),
+
+('''                    elif (
+                        not session.paired
+                        and not session.consent_pending
+                        and now >= session.code_expires_at
+                    ):''', '''                    elif session.screen_consent_pending and now >= session.screen_consent_deadline:
+                        session.screen_consent_pending = False
+                        session.screen_consent_deadline = 0.0
+                        replacement_agent = session.agent
+                        expired_controller = session.controller
+                        timed_out = True
+
+                    elif (
+                        not session.paired
+                        and not session.consent_pending
+                        and now >= session.code_expires_at
+                    ):'''),
+
+('''                if timed_out:
+                    if expired_controller is not None:
+                        try:
+                            await self._send(
+                                expired_controller,
+                                "pairing_result",
+                                {"accepted": False},
+                            )
+                        except Exception:
+                            pass
+
+                    if replacement_agent is not None:
+                        try:
+                            await self._send(
+                                replacement_agent,
+                                "pairing_result",
+                                {"accepted": False},
+                            )
+                        except Exception:
+                            pass''', '''                if timed_out:
+                    if expired_controller is not None:
+                        try:
+                            await self._send(
+                                expired_controller,
+                                "screen_consent_result",
+                                {"accepted": False},
+                            )
+                        except Exception:
+                            pass''')
+])
+
+patch("common/gui_client.py", [
+('''import asyncio
+import queue
+import threading
+import tkinter as tk
+from tkinter import messagebox, ttk
+''', '''import asyncio
+import base64
+import io
 import queue
 import threading
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from common.protocol import create_message
-from common.ws_websockets import WebSocketTransport
-from common.errors import ConnectionClosed, TransportError
-from common.system_info import collect_system_info
+from PIL import Image, ImageTk
+from common.screen import ScreenCapture
+'''),
 
-DEFAULT_URI = "ws://127.0.0.1:8765"
-
-
-class _Worker:
-    def __init__(self, events: queue.Queue):
-        self.events = events
-        self.commands: queue.Queue = queue.Queue()
-        self.thread = threading.Thread(target=self._thread_main, daemon=True)
-        self.thread.start()
-
-    def _thread_main(self):
-        asyncio.run(self._run())
-
-    def command(self, name, value=None):
-        self.commands.put((name, value))
-
-    async def _run(self):
-        raise NotImplementedError
-
-    def emit(self, kind, value=None):
-        self.events.put((kind, value))
-
-
-class AgentWorker(_Worker):
-    async def _run(self):
-        transport = None
+('''        transport = None
         consent_pending = False
 
-        try:
-            self.emit("status", "Подключение к локальному Relay...")
-            transport = await WebSocketTransport.open(DEFAULT_URI)
-            await transport.send(create_message("hello", {"role": "agent"}))
+        try:''', '''        transport = None
+        consent_pending = False
+        screen_allowed = False
+        screen_capture = ScreenCapture()
 
-            self.emit(
-                "status",
-                "Ожидание оператора. Окно Agent должно оставаться открытым."
-            )
+        try:'''),
 
-            while True:
-                try:
-                    command, value = self.commands.get_nowait()
-
-                    if command == "consent" and consent_pending:
+('''                    elif command == "disconnect":
+                        await transport.close()''', '''                    elif command == "screen_consent":
                         await transport.send(
+                            create_message(
+                                "screen_consent_response",
+                                {"accepted": bool(value)}
+                            )
+                        )
+
+                    elif command == "screen_stop":
+                        screen_allowed = False
+                        await transport.send(create_message("screen_stop", {}))
+
+                    elif command == "disconnect":
+                        await transport.close()'''),
+
+('''                        await transport.send(
                             create_message(
                                 "consent_response",
                                 {"accepted": bool(value)}
                             )
                         )
-                        consent_pending = False
-                        self.emit(
-                            "status",
-                            "Согласие предоставлено."
-                            if value
-                            else "Запрос отклонен."
+                        consent_pending = False''', '''                        await transport.send(
+                            create_message(
+                                "consent_response",
+                                {"accepted": bool(value)}
+                            )
                         )
+                        consent_pending = False'''),
 
-                    elif command == "disconnect":
-                        await transport.close()
-                        self.emit("status", "Отключено владельцем устройства.")
-                        return
-
-                except queue.Empty:
-                    pass
+('''                try:
+                    message = await asyncio.wait_for(
+                        transport.receive(),
+                        timeout=0.15
+                    )''', '''                if screen_allowed:
+                    try:
+                        frame = await asyncio.to_thread(screen_capture.capture)
+                        if frame:
+                            await transport.send(
+                                create_message("screen_frame", {"jpeg": frame})
+                            )
+                    except Exception as exc:
+                        self.emit("status", f"Ошибка захвата экрана: {exc}")
+                        screen_allowed = False
 
                 try:
                     message = await asyncio.wait_for(
                         transport.receive(),
-                        timeout=0.15
+                        timeout=0.12
+                    )'''),
+
+('''                elif kind == "pairing_result":
+                    accepted = bool(payload.get("accepted"))''', '''                elif kind == "screen_consent_request":
+                    self.emit(
+                        "screen_consent",
+                        "Оператор запрашивает просмотр экрана. Разрешить трансляцию?"
                     )
-                except asyncio.TimeoutError:
-                    continue
 
-                kind = message["type"]
-                payload = message["payload"]
+                elif kind == "screen_consent_result":
+                    screen_allowed = bool(payload.get("accepted"))
+                    self.emit(
+                        "status",
+                        "Трансляция экрана включена."
+                        if screen_allowed else "Просмотр экрана не разрешен."
+                    )
 
-                if kind == "pairing_code":
-                    self.emit("code", payload.get("code", ""))
-
-                elif kind == "consent_request":
-                    if not consent_pending:
-                        consent_pending = True
-                        self.emit(
-                            "consent",
-                            "Оператор запрашивает подключение и просмотр "
-                            "базовой системной информации."
-                        )
+                elif kind == "screen_stop":
+                    screen_allowed = False
+                    self.emit("status", "Просмотр экрана остановлен.")
 
                 elif kind == "pairing_result":
-                    accepted = bool(payload.get("accepted"))
-                    self.emit(
-                        "status",
-                        "Подключение разрешено."
-                        if accepted
-                        else "Подключение не состоялось."
+                    accepted = bool(payload.get("accepted"))'''),
+
+('''                elif kind == "consent":
+                    accepted = messagebox.askyesno(''', '''                elif kind == "screen_consent":
+                    accepted = messagebox.askyesno(
+                        "Разрешение на просмотр экрана",
+                        value + "\\n\\nРазрешить просмотр? Вы сможете остановить его кнопкой в Agent.",
+                        parent=self.root
                     )
+                    self.worker.command("screen_consent", accepted)
 
-                elif kind == "sysinfo_request":
-                    await transport.send(
-                        create_message(
-                            "sysinfo_response",
-                            {"system": collect_system_info()}
-                        )
-                    )
-                    self.emit(
-                        "status",
-                        "Передана базовая системная информация."
-                    )
+                elif kind == "consent":
+                    accepted = messagebox.askyesno('''),
 
-                elif kind == "ping":
-                    await transport.send(
-                        create_message(
-                            "pong",
-                            {"nonce": payload.get("nonce", "")}
-                        )
-                    )
-
-                elif kind == "close":
-                    self.emit("status", "Оператор завершил соединение.")
-                    return
-
-                elif kind == "error":
-                    self.emit(
-                        "status",
-                        f"Relay: {payload.get('message', 'ошибка')}"
-                    )
-
-        except (ConnectionClosed, TransportError, OSError) as exc:
-            self.emit("status", f"Соединение завершено: {exc}")
-
-        except Exception as exc:
-            self.emit("status", f"Ошибка Agent: {exc}")
-
-        finally:
-            if transport:
-                try:
-                    await transport.close()
-                except Exception:
-                    pass
-
-
-class ControllerWorker(_Worker):
-    async def _run(self):
-        transport = None
+('''        transport = None
         paired = False
 
-        try:
-            self.emit("status", "Подключение к локальному Relay...")
-            transport = await WebSocketTransport.open(DEFAULT_URI)
-            await transport.send(create_message("hello", {"role": "controller"}))
-            self.emit("status", "Введите код, показанный в окне Agent.")
+        try:''', '''        transport = None
+        paired = False
 
-            while True:
-                try:
-                    command, value = self.commands.get_nowait()
-                except queue.Empty:
-                    command = None
-                    value = None
+        try:'''),
 
-                if command == "pair":
-                    await transport.send(
-                        create_message(
-                            "pair_request",
-                            {"code": str(value).strip()}
-                        )
-                    )
-                    self.emit(
-                        "status",
-                        "Код отправлен. Ожидание согласия владельца..."
-                    )
-
-                elif command == "sysinfo" and paired:
+('''                elif command == "sysinfo" and paired:
                     await transport.send(
                         create_message("sysinfo_request", {})
                     )
                     self.emit("status", "Запрошена системная информация...")
 
-                elif command == "disconnect":
-                    await transport.close()
-                    self.emit("status", "Отключено.")
-                    return
-
-                try:
-                    message = await asyncio.wait_for(
-                        transport.receive(),
-                        timeout=0.15
+                elif command == "disconnect":''', '''                elif command == "sysinfo" and paired:
+                    await transport.send(
+                        create_message("sysinfo_request", {})
                     )
-                except asyncio.TimeoutError:
-                    continue
+                    self.emit("status", "Запрошена системная информация...")
 
-                kind = message["type"]
-                payload = message["payload"]
+                elif command == "screen_view" and paired:
+                    await transport.send(create_message("screen_consent_request", {}))
+                    self.emit("status", "Запрос просмотра отправлен владельцу...")
 
-                if kind == "pairing_result":
-                    paired = bool(payload.get("accepted"))
-                    self.emit("paired", paired)
+                elif command == "screen_stop" and paired:
+                    await transport.send(create_message("screen_stop", {}))
+                    self.emit("screen_stopped", True)
+
+                elif command == "disconnect":'''),
+
+('''                elif kind == "sysinfo_response":
+                    system = payload.get("system")''', '''                elif kind == "screen_frame":
+                    frame = payload.get("jpeg")
+                    if isinstance(frame, str) and len(frame) <= 48 * 1024:
+                        self.emit("screen_frame", frame)
+
+                elif kind == "screen_consent_result":
+                    accepted = bool(payload.get("accepted"))
+                    self.emit("screen_allowed", accepted)
                     self.emit(
                         "status",
-                        "Подключение разрешено."
-                        if paired
-                        else "Владелец отклонил запрос."
+                        "Владелец разрешил просмотр."
+                        if accepted else "Владелец отклонил просмотр."
                     )
+
+                elif kind == "screen_stop":
+                    self.emit("screen_allowed", False)
+                    self.emit("screen_stopped", True)
 
                 elif kind == "sysinfo_response":
-                    system = payload.get("system")
-                    if isinstance(system, dict):
-                        self.emit("sysinfo", system)
-                    else:
-                        self.emit(
-                            "status",
-                            "Получен некорректный ответ sysinfo."
-                        )
+                    system = payload.get("system")'''),
 
-                elif kind == "error":
-                    self.emit(
-                        "status",
-                        f"Relay: {payload.get('message', 'ошибка')}"
-                    )
+('''        self.disconnect_btn.pack(fill="x", pady=4)
 
-                elif kind == "ping":
-                    await transport.send(
-                        create_message(
-                            "pong",
-                            {"nonce": payload.get("nonce", "")}
-                        )
-                    )
+    def _start(self):''', '''        self.disconnect_btn.pack(fill="x", pady=4)
 
-                elif kind == "close":
-                    self.emit("status", "Agent завершил соединение.")
-                    return
-
-        except (ConnectionClosed, TransportError, OSError) as exc:
-            self.emit("status", f"Соединение завершено: {exc}")
-
-        except Exception as exc:
-            self.emit("status", f"Ошибка Controller: {exc}")
-
-        finally:
-            if transport:
-                try:
-                    await transport.close()
-                except Exception:
-                    pass
-
-
-class AgentWindow:
-    def __init__(self):
-        self.root = tk.Tk()
-        self.root.title("CobaRemote — Agent")
-        self.root.geometry("470x330")
-        self.events = queue.Queue()
-        self.worker = None
-        self._build()
-        self.root.protocol("WM_DELETE_WINDOW", self._close)
-        self.root.after(100, self._poll)
-
-    def _build(self):
-        frame = ttk.Frame(self.root, padding=16)
-        frame.pack(fill="both", expand=True)
-
-        ttk.Label(
-            frame,
-            text="CobaRemote Agent",
-            font=("Segoe UI", 16, "bold")
-        ).pack(anchor="w")
-
-        ttk.Label(
-            frame,
-            text="Это устройство предоставляет доступ только после вашего согласия."
-        ).pack(anchor="w", pady=(4, 12))
-
-        self.code = tk.StringVar(value="Код появится после подключения")
-        ttk.Label(
-            frame,
-            textvariable=self.code,
-            font=("Consolas", 19, "bold")
-        ).pack(pady=8)
-
-        self.status = tk.StringVar(value="Нажмите «Запустить Agent».")
-        ttk.Label(
-            frame,
-            textvariable=self.status,
-            wraplength=420
-        ).pack(fill="x", pady=8)
-
-        self.start_btn = ttk.Button(
-            frame,
-            text="Запустить Agent",
-            command=self._start
+        self.screen_stop_btn = ttk.Button(
+            frame, text="Остановить просмотр экрана",
+            command=lambda: self.worker.command("screen_stop") if self.worker else None
         )
-        self.start_btn.pack(fill="x", pady=4)
+        self.screen_stop_btn.pack(fill="x", pady=4)
 
-        self.disconnect_btn = ttk.Button(
+    def _start(self):'''),
+
+('''        self.info_btn.pack(fill="x", pady=3)
+
+        self.disconnect_btn = ttk.Button(''', '''        self.info_btn.pack(fill="x", pady=3)
+
+        self.screen_btn = ttk.Button(
             frame,
-            text="Отключить",
-            command=self._disconnect,
+            text="Запросить просмотр экрана",
+            command=self._screen_view,
             state="disabled"
         )
-        self.disconnect_btn.pack(fill="x", pady=4)
+        self.screen_btn.pack(fill="x", pady=3)
 
-    def _start(self):
-        self.worker = AgentWorker(self.events)
-        self.start_btn.configure(state="disabled")
-        self.disconnect_btn.configure(state="normal")
-
-    def _disconnect(self):
-        if self.worker:
-            self.worker.command("disconnect")
-
-    def _poll(self):
-        try:
-            while True:
-                kind, value = self.events.get_nowait()
-
-                if kind == "status":
-                    self.status.set(value)
-
-                elif kind == "code":
-                    self.code.set(f"КОД: {value}")
-
-                elif kind == "consent":
-                    accepted = messagebox.askyesno(
-                        "Запрос подключения",
-                        value
-                        + "\n\nРазрешить подключение? Согласие действует "
-                        "только для просмотра указанной базовой информации.",
-                        parent=self.root
-                    )
-                    self.worker.command("consent", accepted)
-
-        except queue.Empty:
-            pass
-
-        self.root.after(100, self._poll)
-
-    def _close(self):
-        self._disconnect()
-        self.root.destroy()
-
-    def run(self):
-        self.root.mainloop()
-
-
-class ControllerWindow:
-    def __init__(self):
-        self.root = tk.Tk()
-        self.root.title("CobaRemote — Controller")
-        self.root.geometry("520x430")
-        self.events = queue.Queue()
-        self.worker = None
-        self.paired = False
-        self._build()
-        self.root.protocol("WM_DELETE_WINDOW", self._close)
-        self.root.after(100, self._poll)
-
-    def _build(self):
-        frame = ttk.Frame(self.root, padding=16)
-        frame.pack(fill="both", expand=True)
-
-        ttk.Label(
+        self.screen_stop_btn = ttk.Button(
             frame,
-            text="CobaRemote Controller",
-            font=("Segoe UI", 16, "bold")
-        ).pack(anchor="w")
-
-        ttk.Label(
-            frame,
-            text="Подключайтесь только к устройству, владелец которого сообщил вам код."
-        ).pack(anchor="w", pady=(4, 12))
-
-        self.code = tk.StringVar()
-        row = ttk.Frame(frame)
-        row.pack(fill="x", pady=4)
-
-        ttk.Entry(
-            row,
-            textvariable=self.code,
-            font=("Consolas", 14)
-        ).pack(side="left", fill="x", expand=True)
-
-        self.pair_btn = ttk.Button(
-            row,
-            text="Подключиться",
-            command=self._pair,
+            text="Остановить просмотр",
+            command=self._screen_stop,
             state="disabled"
         )
-        self.pair_btn.pack(side="left", padx=(8, 0))
+        self.screen_stop_btn.pack(fill="x", pady=3)
 
-        self.status = tk.StringVar(
-            value="Нажмите «Запустить Controller»."
-        )
-        ttk.Label(
-            frame,
-            textvariable=self.status,
-            wraplength=470
-        ).pack(anchor="w", pady=8)
+        self.screen_label = ttk.Label(frame, text="Трансляция экрана не запущена.")
+        self.screen_label.pack(fill="both", expand=True, pady=5)
 
-        self.info = tk.Text(
-            frame,
-            height=10,
-            wrap="word",
-            state="disabled"
-        )
-        self.info.pack(fill="both", expand=True, pady=6)
+        self._screen_photo = None
 
-        self.start_btn = ttk.Button(
-            frame,
-            text="Запустить Controller",
-            command=self._start
-        )
-        self.start_btn.pack(fill="x", pady=3)
+        self.disconnect_btn = ttk.Button('''),
 
-        self.info_btn = ttk.Button(
-            frame,
-            text="Запросить системную информацию",
-            command=self._sysinfo,
-            state="disabled"
-        )
-        self.info_btn.pack(fill="x", pady=3)
-
-        self.disconnect_btn = ttk.Button(
-            frame,
-            text="Отключиться",
-            command=self._disconnect,
-            state="disabled"
-        )
-        self.disconnect_btn.pack(fill="x", pady=3)
-
-    def _start(self):
-        self.worker = ControllerWorker(self.events)
-        self.start_btn.configure(state="disabled")
-        self.pair_btn.configure(state="normal")
-        self.disconnect_btn.configure(state="normal")
-
-    def _pair(self):
-        code = self.code.get().strip()
-
-        if len(code) != 8 or not code.isdigit():
-            messagebox.showerror(
-                "Неверный код",
-                "Введите 8 цифр из окна Agent.",
-                parent=self.root
-            )
-            return
-
-        self.worker.command("pair", code)
-
-    def _sysinfo(self):
+('''    def _sysinfo(self):
         if self.worker and self.paired:
             self.worker.command("sysinfo")
 
-    def _disconnect(self):
-        if self.worker:
-            self.worker.command("disconnect")
+    def _disconnect(self):''', '''    def _sysinfo(self):
+        if self.worker and self.paired:
+            self.worker.command("sysinfo")
 
-    def _append_info(self, data):
-        labels = {
-            "os": "Операционная система",
-            "os_release": "Версия ОС",
-            "architecture": "Архитектура",
-            "python": "Версия Python",
-            "cpu_count": "Логических CPU",
-            "memory_total_mb": "ОЗУ, всего (МБ)",
-        }
+    def _screen_view(self):
+        if self.worker and self.paired:
+            self.worker.command("screen_view")
 
-        self.info.configure(state="normal")
-        self.info.delete("1.0", "end")
+    def _screen_stop(self):
+        if self.worker and self.paired:
+            self.worker.command("screen_stop")
 
-        for key, label in labels.items():
-            if key in data:
-                self.info.insert(
-                    "end",
-                    f"{label}: {data[key]}\n"
-                )
-
-        self.info.configure(state="disabled")
-
-    def _poll(self):
+    def _show_frame(self, encoded):
         try:
-            while True:
-                kind, value = self.events.get_nowait()
+            raw = base64.b64decode(encoded, validate=True)
+            image = Image.open(io.BytesIO(raw)).convert("RGB")
+            image.thumbnail((460, 260))
+            self._screen_photo = ImageTk.PhotoImage(image)
+            self.screen_label.configure(image=self._screen_photo, text="")
+        except Exception:
+            self.screen_label.configure(text="Не удалось отобразить кадр.")
 
-                if kind == "status":
-                    self.status.set(value)
+    def _disconnect(self):'''),
 
-                elif kind == "paired":
-                    self.paired = bool(value)
-                    self.info_btn.configure(
+('''                    self.info_btn.configure(
                         state="normal" if self.paired else "disabled"
                     )
 
                 elif kind == "sysinfo":
-                    self._append_info(value)
+                    self._append_info(value)''', '''                    self.info_btn.configure(
+                        state="normal" if self.paired else "disabled"
+                    )
+                    self.screen_btn.configure(
+                        state="normal" if self.paired else "disabled"
+                    )
 
-        except queue.Empty:
-            pass
+                elif kind == "screen_frame":
+                    self._show_frame(value)
 
-        self.root.after(100, self._poll)
+                elif kind == "screen_allowed":
+                    self.screen_stop_btn.configure(
+                        state="normal" if value else "disabled"
+                    )
 
-    def _close(self):
-        self._disconnect()
-        self.root.destroy()
+                elif kind == "screen_stopped":
+                    self.screen_label.configure(
+                        image="", text="Трансляция экрана остановлена."
+                    )
+                    self._screen_photo = None
+                    self.screen_stop_btn.configure(state="disabled")
 
-    def run(self):
-        self.root.mainloop()
+                elif kind == "sysinfo":
+                    self._append_info(value)''')
+])
 
+print("Патч применен.")
 
-========== common\protocol.py ==========
-"""Validated JSON message protocol for CobaRemote."""
 
-from __future__ import annotations
 
-import json
-import uuid
-from typing import Any
-
-
-PROTOCOL_VERSION = 1
-MAX_MESSAGE_SIZE = 64 * 1024  # 64 KiB
-
-MESSAGE_TYPES = {
-    "hello",
-    "pair_request",
-    "pairing_code",
-    "consent_request",
-    "pairing_result",
-    "consent_response",
-    "sysinfo_request",
-    "sysinfo_response",
-    "ping",
-    "pong",
-    "close",
-    "error",
-}
-
-
-class ProtocolError(ValueError):
-    """Raised when a protocol message is invalid."""
-
-
-def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    result = {}
-
-    for key, value in pairs:
-        if key in result:
-            raise ProtocolError(f"Duplicate JSON key: {key}")
-        result[key] = value
-
-    return result
-
-
-def create_message(
-    message_type: str,
-    payload: dict[str, Any] | None = None,
-) -> dict[str, Any]:
-    """Create a new protocol message."""
-
-    if message_type not in MESSAGE_TYPES:
-        raise ProtocolError(f"Unsupported message type: {message_type}")
-
-    if payload is None:
-        payload = {}
-
-    if not isinstance(payload, dict):
-        raise ProtocolError("Payload must be a JSON object")
-
-    message = {
-        "version": PROTOCOL_VERSION,
-        "type": message_type,
-        "id": str(uuid.uuid4()),
-        "payload": payload,
-    }
-
-    # Validate serializability and size before returning.
-    encode_message(message)
-
-    return message
-
-
-def encode_message(message: dict[str, Any]) -> bytes:
-    """Validate and encode a message as UTF-8 JSON."""
-
-    _validate_message(message)
-
-    try:
-        encoded = json.dumps(
-            message,
-            ensure_ascii=False,
-            separators=(",", ":"),
-            allow_nan=False,
-        ).encode("utf-8")
-    except (TypeError, ValueError, UnicodeError) as exc:
-        raise ProtocolError(f"Cannot encode message: {exc}") from exc
-
-    if len(encoded) > MAX_MESSAGE_SIZE:
-        raise ProtocolError("Message exceeds maximum allowed size")
-
-    return encoded
-
-
-def decode_message(data: bytes | str) -> dict[str, Any]:
-    """Decode and validate an incoming UTF-8 JSON message."""
-
-    if isinstance(data, str):
-        try:
-            raw = data.encode("utf-8")
-        except UnicodeError as exc:
-            raise ProtocolError("Invalid text encoding") from exc
-    elif isinstance(data, bytes):
-        raw = data
-    else:
-        raise ProtocolError("Message must be bytes or string")
-
-    if len(raw) > MAX_MESSAGE_SIZE:
-        raise ProtocolError("Message exceeds maximum allowed size")
-
-    try:
-        text = raw.decode("utf-8")
-        message = json.loads(
-            text,
-            object_pairs_hook=_reject_duplicate_keys,
-            parse_constant=lambda value: (_ for _ in ()).throw(
-                ProtocolError(f"Invalid JSON constant: {value}")
-            ),
-        )
-    except ProtocolError:
-        raise
-    except (UnicodeError, json.JSONDecodeError) as exc:
-        raise ProtocolError(f"Invalid JSON message: {exc}") from exc
-
-    _validate_message(message)
-    return message
-
-
-def _validate_message(message: Any) -> None:
-    """Check the structure and basic types of a message."""
-
-    if not isinstance(message, dict):
-        raise ProtocolError("Message must be a JSON object")
-
-    expected_keys = {"version", "type", "id", "payload"}
-
-    if set(message.keys()) != expected_keys:
-        raise ProtocolError("Message has missing or unexpected fields")
-
-    version = message["version"]
-
-    if type(version) is not int or version != PROTOCOL_VERSION:
-        raise ProtocolError("Unsupported protocol version")
-
-    message_type = message["type"]
-
-    if not isinstance(message_type, str) or message_type not in MESSAGE_TYPES:
-        raise ProtocolError("Unsupported message type")
-
-    message_id = message["id"]
-
-    if not isinstance(message_id, str) or len(message_id) != 36:
-        raise ProtocolError("Invalid message ID")
-
-    try:
-        uuid.UUID(message_id)
-    except ValueError as exc:
-        raise ProtocolError("Invalid message ID") from exc
-
-    if not isinstance(message["payload"], dict):
-        raise ProtocolError("Payload must be a JSON object")
-
-
-
-========== common\system_info.py ==========
-"""Small allow-listed system information payload; deliberately excludes secrets."""
-from __future__ import annotations
-import os
-import platform
-import sys
-
-def collect_system_info() -> dict:
-    info = {
-        "os": platform.system(),
-        "os_release": platform.release(),
-        "architecture": platform.machine(),
-        "python": platform.python_version(),
-        "cpu_count": os.cpu_count() or 0,
-    }
-    # Optional RAM total. Do not collect usernames, hostnames, IPs, files or processes.
-    if platform.system() == "Windows":
-        try:
-            import ctypes
-            class MEMORYSTATUSEX(ctypes.Structure):
-                _fields_ = [
-                    ("dwLength", ctypes.c_ulong),
-                    ("dwMemoryLoad", ctypes.c_ulong),
-                    ("ullTotalPhys", ctypes.c_ulonglong),
-                    ("ullAvailPhys", ctypes.c_ulonglong),
-                    ("ullTotalPageFile", ctypes.c_ulonglong),
-                    ("ullAvailPageFile", ctypes.c_ulonglong),
-                    ("ullTotalVirtual", ctypes.c_ulonglong),
-                    ("ullAvailVirtual", ctypes.c_ulonglong),
-                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
-                ]
-            status = MEMORYSTATUSEX()
-            status.dwLength = ctypes.sizeof(status)
-            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
-                info["memory_total_mb"] = int(status.ullTotalPhys // (1024 * 1024))
-        except Exception:
-            pass
-    return info
-
-
-========== common\transport.py ==========
-from abc import ABC, abstractmethod
-from typing import Any
-
-
-class Transport(ABC):
-    """Common asynchronous transport interface."""
-
-    @abstractmethod
-    async def send(self, message: dict[str, Any]) -> None:
-        raise NotImplementedError
-
-    @abstractmethod
-    async def receive(self) -> dict[str, Any]:
-        raise NotImplementedError
-
-    @abstractmethod
-    async def close(self) -> None:
-        raise NotImplementedError
-
-
-========== common\ws_websockets.py ==========
-from typing import Any
-
-from websockets.asyncio.client import connect, ClientConnection
-from websockets.exceptions import ConnectionClosed as WebSocketConnectionClosed
-
-from common.errors import (
-    ConnectionClosed,
-    ProtocolTransportError,
-    TransportError,
-)
-from common.protocol import ProtocolError, encode_message, decode_message
-from common.transport import Transport
-
-
-class WebSocketTransport(Transport):
-    """WebSocket transport using the websockets package."""
-
-    def __init__(self, connection: ClientConnection):
-        self._connection = connection
-        self._closed = False
-
-    @classmethod
-    async def open(cls, uri: str) -> "WebSocketTransport":
-        try:
-            connection = await connect(
-                uri,
-                open_timeout=10,
-                close_timeout=5,
-                max_size=64 * 1024,
-                ping_interval=20,
-                ping_timeout=20,
-            )
-            return cls(connection)
-
-        except Exception as exc:
-            raise TransportError(
-                f"Could not connect: {exc}"
-            ) from exc
-
-    async def send(self, message: dict[str, Any]) -> None:
-        if self._closed:
-            raise ConnectionClosed("Transport is closed")
-
-        try:
-            encoded = encode_message(message)
-        except ProtocolError as exc:
-            raise ProtocolTransportError(
-                f"Could not encode message: {exc}"
-            ) from exc
-
-        try:
-            await self._connection.send(encoded)
-
-        except WebSocketConnectionClosed as exc:
-            self._closed = True
-            raise ConnectionClosed(
-                "Remote connection closed during send"
-            ) from exc
-
-        except Exception as exc:
-            raise TransportError(
-                f"Send failed: {exc}"
-            ) from exc
-
-    async def receive(self) -> dict[str, Any]:
-        if self._closed:
-            raise ConnectionClosed("Transport is closed")
-
-        try:
-            raw = await self._connection.recv()
-
-        except WebSocketConnectionClosed as exc:
-            self._closed = True
-            raise ConnectionClosed(
-                "Remote connection closed"
-            ) from exc
-
-        except Exception as exc:
-            raise TransportError(
-                f"Receive failed: {exc}"
-            ) from exc
-
-        if isinstance(raw, str):
-            raw = raw.encode("utf-8")
-
-        try:
-            return decode_message(raw)
-
-        except ProtocolError as exc:
-            raise ProtocolTransportError(
-                f"Received invalid protocol message: {exc}"
-            ) from exc
-
-    async def close(self) -> None:
-        if self._closed:
-            return
-
-        self._closed = True
-
-        try:
-            await self._connection.close()
-
-        except Exception as exc:
-            raise TransportError(
-                f"Close failed: {exc}"
-            ) from exc
-
-
-========== common\__init__.py ==========
-
-
-========== config\__init__.py ==========
-
-
-========== controller\controller.py ==========
-"""CobaRemote Controller GUI."""
-from common.gui_client import ControllerWindow
-
-def main():
-    ControllerWindow().run()
-
-if __name__ == "__main__":
-    main()
-
-
-========== controller\__init__.py ==========
-
-
-========== security\auth.py ==========
+========== auth.py ==========
 """One-time pairing code authentication for CobaRemote."""
 
 from __future__ import annotations
@@ -1187,142 +684,82 @@ class PairingAuthority:
 
 
 
-========== security\device_identity.py ==========
-"""Persistent Ed25519 identity for a CobaRemote device."""
-from __future__ import annotations
+========== cobaremote_test_report.txt ==========
+COBAREMOTE TEST REPORT
+Date: 2026-11-22 16:24:42
+Python: Python 3.13.7
+Cryptography: 46.0.7
+Exit code: 0
 
-import base64
-import hashlib
-import json
-import os
-import tempfile
-from pathlib import Path
-
-from cryptography.exceptions import InvalidSignature
-from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric.ed25519 import (
-    Ed25519PrivateKey,
-    Ed25519PublicKey,
-)
-
-
-class DeviceIdentityError(Exception):
-    """Raised when a device identity cannot be loaded or used."""
-
-
-class DeviceIdentity:
-    FORMAT_VERSION = 1
-
-    def __init__(self, private_key: Ed25519PrivateKey):
-        self._private_key = private_key
-
-    @classmethod
-    def load_or_create(cls, path: str | Path | None = None) -> "DeviceIdentity":
-        if path is None:
-            path = Path.home() / ".cobaremote" / "device_identity.json"
-        path = Path(path)
-
-        if path.exists():
-            try:
-                data = json.loads(path.read_text(encoding="utf-8"))
-                if data.get("version") != cls.FORMAT_VERSION:
-                    raise DeviceIdentityError("Unsupported identity file version")
-
-                raw = base64.b64decode(data["private_key"], validate=True)
-                if len(raw) != 32:
-                    raise DeviceIdentityError("Invalid private key length")
-
-                return cls(Ed25519PrivateKey.from_private_bytes(raw))
-            except DeviceIdentityError:
-                raise
-            except Exception as exc:
-                raise DeviceIdentityError(
-                    f"Cannot load device identity: {exc}"
-                ) from exc
-
-        identity = cls(Ed25519PrivateKey.generate())
-        identity.save(path)
-        return identity
-
-    @property
-    def public_key_bytes(self) -> bytes:
-        return self._private_key.public_key().public_bytes(
-            encoding=serialization.Encoding.Raw,
-            format=serialization.PublicFormat.Raw,
-        )
-
-    @property
-    def public_key_b64(self) -> str:
-        return base64.b64encode(self.public_key_bytes).decode("ascii")
-
-    @property
-    def device_id(self) -> str:
-        """Stable identifier derived from the public key; not a secret."""
-        return hashlib.sha256(self.public_key_bytes).hexdigest()
-
-    def sign(self, challenge: bytes) -> bytes:
-        if not isinstance(challenge, bytes) or not 16 <= len(challenge) <= 4096:
-            raise DeviceIdentityError("Challenge must contain 16..4096 bytes")
-        return self._private_key.sign(challenge)
-
-    def save(self, path: str | Path) -> None:
-        path = Path(path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-
-        raw = self._private_key.private_bytes(
-            encoding=serialization.Encoding.Raw,
-            format=serialization.PrivateFormat.Raw,
-            encryption_algorithm=serialization.NoEncryption(),
-        )
-        document = {
-            "version": self.FORMAT_VERSION,
-            "private_key": base64.b64encode(raw).decode("ascii"),
-        }
-
-        temp_name = None
-        try:
-            with tempfile.NamedTemporaryFile(
-                mode="w",
-                encoding="utf-8",
-                dir=path.parent,
-                prefix=".identity-",
-                suffix=".tmp",
-                delete=False,
-            ) as temp:
-                temp_name = temp.name
-                json.dump(document, temp)
-                temp.flush()
-                os.fsync(temp.fileno())
-
-            os.replace(temp_name, path)
-        finally:
-            if temp_name and os.path.exists(temp_name):
-                os.unlink(temp_name)
-
-    @staticmethod
-    def verify(
-        public_key_b64: str,
-        challenge: bytes,
-        signature: bytes,
-    ) -> bool:
-        if not isinstance(challenge, bytes) or not 16 <= len(challenge) <= 4096:
-            return False
-
-        try:
-            public_bytes = base64.b64decode(public_key_b64, validate=True)
-            if len(public_bytes) != 32:
-                return False
-
-            public_key = Ed25519PublicKey.from_public_bytes(public_bytes)
-            public_key.verify(signature, challenge)
-            return True
-        except (ValueError, TypeError, InvalidSignature):
-            return False
-        except Exception:
-            return False
+===== TEST OUTPUT =====
+test_attempt_limit (test_auth.PairingTests.test_attempt_limit) ... ok
+test_code_is_single_use (test_auth.PairingTests.test_code_is_single_use) ... ok
+test_expired_code (test_auth.PairingTests.test_expired_code) ... ok
+test_invalid_code_format (test_auth.PairingTests.test_invalid_code_format) ... ok
+test_invalid_secret (test_auth.PairingTests.test_invalid_secret) ... ok
+test_issue_code (test_auth.PairingTests.test_issue_code) ... ok
+test_revoke (test_auth.PairingTests.test_revoke) ... ok
+test_valid_code (test_auth.PairingTests.test_valid_code) ... ok
+test_verify_code_is_single_use (test_auth.PairingTests.test_verify_code_is_single_use) ... ok
+test_verify_code_rejects_expired_code (test_auth.PairingTests.test_verify_code_rejects_expired_code) ... ok
+test_verify_code_rejects_wrong_code (test_auth.PairingTests.test_verify_code_rejects_wrong_code) ... ok
+test_verify_code_returns_session_id (test_auth.PairingTests.test_verify_code_returns_session_id) ... ok
+test_wrong_code (test_auth.PairingTests.test_wrong_code) ... ok
+test_corrupt_file_is_rejected (test_device_identity.DeviceIdentityTests.test_corrupt_file_is_rejected) ... ok
+test_creates_identity_file (test_device_identity.DeviceIdentityTests.test_creates_identity_file) ... ok
+test_identity_persists_after_reload (test_device_identity.DeviceIdentityTests.test_identity_persists_after_reload) ... ok
+test_invalid_public_key_is_rejected (test_device_identity.DeviceIdentityTests.test_invalid_public_key_is_rejected) ... ok
+test_short_challenge_is_rejected (test_device_identity.DeviceIdentityTests.test_short_challenge_is_rejected) ... ok
+test_signature_verifies (test_device_identity.DeviceIdentityTests.test_signature_verifies) ... ok
+test_wrong_challenge_is_rejected (test_device_identity.DeviceIdentityTests.test_wrong_challenge_is_rejected) ... ok
+test_wrong_public_key_is_rejected (test_device_identity.DeviceIdentityTests.test_wrong_public_key_is_rejected) ... ok
+test_corrupt_file_rejected (test_device_registry.DeviceRegistryTests.test_corrupt_file_rejected) ... ok
+test_empty_name_rejected (test_device_registry.DeviceRegistryTests.test_empty_name_rejected) ... ok
+test_long_name_rejected (test_device_registry.DeviceRegistryTests.test_long_name_rejected) ... ok
+test_persistence (test_device_registry.DeviceRegistryTests.test_persistence) ... ok
+test_register_and_list (test_device_registry.DeviceRegistryTests.test_register_and_list) ... ok
+test_remove (test_device_registry.DeviceRegistryTests.test_remove) ... ok
+test_revoke (test_device_registry.DeviceRegistryTests.test_revoke) ... ok
+test_unique_ids (test_device_registry.DeviceRegistryTests.test_unique_ids) ... ok
+test_unknown_remove (test_device_registry.DeviceRegistryTests.test_unknown_remove) ... ok
+test_duplicate_json_keys (test_protocol.ProtocolTests.test_duplicate_json_keys) ... ok
+test_invalid_json (test_protocol.ProtocolTests.test_invalid_json) ... ok
+test_oversized_message (test_protocol.ProtocolTests.test_oversized_message) ... ok
+test_payload_must_be_object (test_protocol.ProtocolTests.test_payload_must_be_object) ... ok
+test_ping_roundtrip (test_protocol.ProtocolTests.test_ping_roundtrip) ... ok
+test_unknown_message_type (test_protocol.ProtocolTests.test_unknown_message_type) ... ok
+test_uuid_is_valid (test_protocol.ProtocolTests.test_uuid_is_valid) ... ok
+test_wrong_version (test_protocol.ProtocolTests.test_wrong_version) ... ok
+test_agent_can_deny_pairing_and_retry (test_relay.RelayIntegrationTests.test_agent_can_deny_pairing_and_retry) ... ok
+test_agent_controller_ping_pong (test_relay.RelayIntegrationTests.test_agent_controller_ping_pong) ... ok
+test_attempt_limit_survives_reconnection (test_relay.RelayIntegrationTests.test_attempt_limit_survives_reconnection) ... ok
+test_consent_timeout_releases_controller (test_relay.RelayIntegrationTests.test_consent_timeout_releases_controller) ... ok
+test_controller_cannot_choose_session_id (test_relay.RelayIntegrationTests.test_controller_cannot_choose_session_id) ... WARNING:root:Relay rejected client: Controller must submit a pairing code first
+ok
+test_expired_code_is_replaced (test_relay.RelayIntegrationTests.test_expired_code_is_replaced) ... ok
+test_invalid_pairing_code_attempt_limit (test_relay.RelayIntegrationTests.test_invalid_pairing_code_attempt_limit) ... ok
+test_messages_blocked_before_consent (test_relay.RelayIntegrationTests.test_messages_blocked_before_consent) ... ok
+test_session_cleanup_after_agent_disconnect (test_relay.RelayIntegrationTests.test_session_cleanup_after_agent_disconnect) ... ok
+test_allowlisted_fields_only (test_system_info.SystemInfoTests.test_allowlisted_fields_only) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 48 tests in 1.532s
+System.Management.Automation.RemoteException
+OK
 
 
-========== security\device_registry.py ==========
+========== controller.py ==========
+"""CobaRemote Controller GUI."""
+from common.gui_client import ControllerWindow
+
+def main():
+    ControllerWindow().run()
+
+if __name__ == "__main__":
+    main()
+
+
+========== device_registry.py ==========
 """Local device inventory. This module does not grant remote access."""
 from __future__ import annotations
 
@@ -1440,10 +877,1094 @@ class DeviceRegistry:
             return True
 
 
-========== security\__init__.py ==========
+========== errors.py ==========
+class CobaRemoteError(Exception):
+    """Base exception for CobaRemote."""
 
 
-========== server\relay.py ==========
+class TransportError(CobaRemoteError):
+    """Transport-level error."""
+
+
+class ConnectionClosed(TransportError):
+    """Connection was closed."""
+
+
+class RelayError(CobaRemoteError):
+    """Relay server error."""
+
+
+class ProtocolTransportError(TransportError):
+    """Invalid or unsupported protocol data."""
+
+
+========== fix_relay_timeout.py ==========
+from pathlib import Path
+import shutil
+from datetime import datetime
+
+path = Path("server/relay.py")
+source = path.read_text(encoding="utf-8")
+
+start = source.index("            for session_id, session in snapshot:\n")
+end = source.index("            for ip in list(self.failed_attempts):", start)
+
+backup = path.with_name(
+    f"relay.py.bak_timeout_{datetime.now():%Y%m%d_%H%M%S}"
+)
+shutil.copy2(path, backup)
+
+replacement = '''            for session_id, session in snapshot:
+                expired_controller = None
+                replacement_agent = None
+                replacement_code = None
+                timeout_message = None
+                close_controller = False
+
+                async with session.lock:
+                    if session.agent is None:
+                        continue
+
+                    # Тайм-аут первоначального подключения.
+                    if (
+                        session.consent_pending
+                        and now >= session.consent_deadline
+                    ):
+                        expired_controller = session.controller
+                        session.controller = None
+                        session.consent_pending = False
+                        session.paired = False
+                        session.consent_deadline = 0.0
+
+                        replacement_agent = session.agent
+                        replacement_code = self._issue_code(
+                            session_id,
+                            session,
+                        )
+                        timeout_message = "pairing_result"
+                        close_controller = True
+
+                    # Тайм-аут отдельного разрешения на просмотр экрана.
+                    elif (
+                        session.screen_consent_pending
+                        and now >= session.screen_consent_deadline
+                    ):
+                        session.screen_consent_pending = False
+                        session.screen_consent_deadline = 0.0
+                        timeout_message = "screen_consent_result"
+                        expired_controller = session.controller
+
+                    elif (
+                        not session.paired
+                        and not session.consent_pending
+                        and now >= session.code_expires_at
+                    ):
+                        replacement_agent = session.agent
+                        replacement_code = self._issue_code(
+                            session_id,
+                            session,
+                        )
+
+                if timeout_message and expired_controller is not None:
+                    try:
+                        await self._send(
+                            expired_controller,
+                            timeout_message,
+                            {"accepted": False},
+                        )
+                    except Exception:
+                        pass
+
+                if replacement_code is not None and replacement_agent is not None:
+                    try:
+                        await self._send_pairing_code(
+                            replacement_agent,
+                            replacement_code,
+                        )
+                    except Exception:
+                        pass
+
+                if close_controller and expired_controller is not None:
+                    try:
+                        await expired_controller.close()
+                    except Exception:
+                        pass
+
+'''
+
+path.write_text(
+    source[:start] + replacement + source[end:],
+    encoding="utf-8",
+    newline="\n",
+)
+print(f"Исправлено. Резервная копия: {backup}")
+
+
+========== fix_relay_timeout2.py ==========
+from pathlib import Path
+import shutil
+from datetime import datetime
+
+path = Path("server/relay.py")
+source = path.read_text(encoding="utf-8")
+
+old = '''                if timeout_message and expired_controller is not None:
+                    try:
+                        await self._send(
+                            expired_controller,
+                            timeout_message,
+                            {"accepted": False},
+                        )
+                    except Exception:
+                        pass
+'''
+
+new = '''                if timeout_message:
+                    if expired_controller is not None:
+                        try:
+                            await self._send(
+                                expired_controller,
+                                timeout_message,
+                                {"accepted": False},
+                            )
+                        except Exception:
+                            pass
+
+                    if replacement_agent is not None:
+                        try:
+                            await self._send(
+                                replacement_agent,
+                                timeout_message,
+                                {"accepted": False},
+                            )
+                        except Exception:
+                            pass
+'''
+
+if source.count(old) != 1:
+    raise RuntimeError("Не найден единственный ожидаемый участок. Файл не изменен.")
+
+backup = path.with_name(
+    f"relay.py.bak_timeout2_{datetime.now():%Y%m%d_%H%M%S}"
+)
+shutil.copy2(path, backup)
+
+path.write_text(source.replace(old, new), encoding="utf-8", newline="\n")
+print(f"Исправлено. Резервная копия: {backup}")
+
+
+========== fix_stage9.py ==========
+from pathlib import Path
+import re
+
+p = Path("apply_stage9.py")
+s = p.read_text(encoding="utf-8")
+
+pattern = r'''elif command == "screen_consent" and consent_pending:\s*
+\s*await transport\.send\(\s*
+\s*create_message\("consent_response", \{"accepted": bool\(value\)\}\)\s*
+\s*\)\s*
+\s*consent_pending = False'''
+
+replacement = '''elif command == "screen_consent":
+                        await transport.send(
+                            create_message(
+                                "screen_consent_response",
+                                {"accepted": bool(value)}
+                            )
+                        )'''
+
+s, count = re.subn(pattern, replacement, s, count=1)
+if count != 1:
+    raise RuntimeError(f"Не удалось исправить обработчик: найдено совпадений {count}")
+
+p.write_text(s, encoding="utf-8", newline="\n")
+
+screen = Path("common/screen.py")
+t = screen.read_text(encoding="utf-8")
+t = t.replace("48 * 1024", "36 * 1024")
+screen.write_text(t, encoding="utf-8", newline="\n")
+
+print("Исправление обработчика согласия применено.")
+
+
+========== gui_client.py ==========
+"""Tkinter front ends with network I/O isolated in a background asyncio thread."""
+from __future__ import annotations
+
+import asyncio
+import base64
+import io
+import queue
+import threading
+import tkinter as tk
+from tkinter import messagebox, ttk
+
+from PIL import Image, ImageTk
+from common.screen import ScreenCapture
+
+from common.protocol import create_message
+from common.ws_websockets import WebSocketTransport
+from common.errors import ConnectionClosed, TransportError
+from common.system_info import collect_system_info
+
+DEFAULT_URI = "ws://127.0.0.1:8765"
+
+
+class _Worker:
+    def __init__(self, events: queue.Queue):
+        self.events = events
+        self.commands: queue.Queue = queue.Queue()
+        self.thread = threading.Thread(target=self._thread_main, daemon=True)
+        self.thread.start()
+
+    def _thread_main(self):
+        asyncio.run(self._run())
+
+    def command(self, name, value=None):
+        self.commands.put((name, value))
+
+    async def _run(self):
+        raise NotImplementedError
+
+    def emit(self, kind, value=None):
+        self.events.put((kind, value))
+
+
+class AgentWorker(_Worker):
+    async def _run(self):
+        transport = None
+        consent_pending = False
+        screen_allowed = False
+        screen_capture = ScreenCapture()
+
+        try:
+            self.emit("status", "Подключение к локальному Relay...")
+            transport = await WebSocketTransport.open(DEFAULT_URI)
+            await transport.send(create_message("hello", {"role": "agent"}))
+
+            self.emit(
+                "status",
+                "Ожидание оператора. Окно Agent должно оставаться открытым."
+            )
+
+            while True:
+                try:
+                    command, value = self.commands.get_nowait()
+
+                    if command == "consent" and consent_pending:
+                        await transport.send(
+                            create_message(
+                                "consent_response",
+                                {"accepted": bool(value)}
+                            )
+                        )
+                        consent_pending = False
+                        self.emit(
+                            "status",
+                            "Согласие предоставлено."
+                            if value
+                            else "Запрос отклонен."
+                        )
+
+                    elif command == "screen_consent":
+                        await transport.send(
+                            create_message(
+                                "screen_consent_response",
+                                {"accepted": bool(value)}
+                            )
+                        )
+
+                    elif command == "screen_stop":
+                        screen_allowed = False
+                        await transport.send(create_message("screen_stop", {}))
+
+                    elif command == "disconnect":
+                        await transport.close()
+                        self.emit("status", "Отключено владельцем устройства.")
+                        return
+
+                except queue.Empty:
+                    pass
+
+                if screen_allowed:
+                    try:
+                        frame = await asyncio.to_thread(screen_capture.capture)
+                        if frame:
+                            await transport.send(
+                                create_message("screen_frame", {"jpeg": frame})
+                            )
+                    except Exception as exc:
+                        self.emit("status", f"Ошибка захвата экрана: {exc}")
+                        screen_allowed = False
+
+                try:
+                    message = await asyncio.wait_for(
+                        transport.receive(),
+                        timeout=0.12
+                    )
+                except asyncio.TimeoutError:
+                    continue
+
+                kind = message["type"]
+                payload = message["payload"]
+
+                if kind == "pairing_code":
+                    self.emit("code", payload.get("code", ""))
+
+                elif kind == "consent_request":
+                    if not consent_pending:
+                        consent_pending = True
+                        self.emit(
+                            "consent",
+                            "Оператор запрашивает подключение и просмотр "
+                            "базовой системной информации."
+                        )
+
+                elif kind == "screen_consent_request":
+                    self.emit(
+                        "screen_consent",
+                        "Оператор запрашивает просмотр экрана. Разрешить трансляцию?"
+                    )
+
+                elif kind == "screen_consent_result":
+                    screen_allowed = bool(payload.get("accepted"))
+                    self.emit(
+                        "status",
+                        "Трансляция экрана включена."
+                        if screen_allowed else "Просмотр экрана не разрешен."
+                    )
+
+                elif kind == "screen_stop":
+                    screen_allowed = False
+                    self.emit("status", "Просмотр экрана остановлен.")
+
+                elif kind == "pairing_result":
+                    accepted = bool(payload.get("accepted"))
+                    self.emit(
+                        "status",
+                        "Подключение разрешено."
+                        if accepted
+                        else "Подключение не состоялось."
+                    )
+
+                elif kind == "sysinfo_request":
+                    await transport.send(
+                        create_message(
+                            "sysinfo_response",
+                            {"system": collect_system_info()}
+                        )
+                    )
+                    self.emit(
+                        "status",
+                        "Передана базовая системная информация."
+                    )
+
+                elif kind == "ping":
+                    await transport.send(
+                        create_message(
+                            "pong",
+                            {"nonce": payload.get("nonce", "")}
+                        )
+                    )
+
+                elif kind == "close":
+                    self.emit("status", "Оператор завершил соединение.")
+                    return
+
+                elif kind == "error":
+                    self.emit(
+                        "status",
+                        f"Relay: {payload.get('message', 'ошибка')}"
+                    )
+
+        except (ConnectionClosed, TransportError, OSError) as exc:
+            self.emit("status", f"Соединение завершено: {exc}")
+
+        except Exception as exc:
+            self.emit("status", f"Ошибка Agent: {exc}")
+
+        finally:
+            if transport:
+                try:
+                    await transport.close()
+                except Exception:
+                    pass
+
+
+class ControllerWorker(_Worker):
+    async def _run(self):
+        transport = None
+        paired = False
+
+        try:
+            self.emit("status", "Подключение к локальному Relay...")
+            transport = await WebSocketTransport.open(DEFAULT_URI)
+            await transport.send(create_message("hello", {"role": "controller"}))
+            self.emit("status", "Введите код, показанный в окне Agent.")
+
+            while True:
+                try:
+                    command, value = self.commands.get_nowait()
+                except queue.Empty:
+                    command = None
+                    value = None
+
+                if command == "pair":
+                    await transport.send(
+                        create_message(
+                            "pair_request",
+                            {"code": str(value).strip()}
+                        )
+                    )
+                    self.emit(
+                        "status",
+                        "Код отправлен. Ожидание согласия владельца..."
+                    )
+
+                elif command == "sysinfo" and paired:
+                    await transport.send(
+                        create_message("sysinfo_request", {})
+                    )
+                    self.emit("status", "Запрошена системная информация...")
+
+                elif command == "screen_view" and paired:
+                    await transport.send(create_message("screen_consent_request", {}))
+                    self.emit("status", "Запрос просмотра отправлен владельцу...")
+
+                elif command == "screen_stop" and paired:
+                    await transport.send(create_message("screen_stop", {}))
+                    self.emit("screen_stopped", True)
+
+                elif command == "disconnect":
+                    await transport.close()
+                    self.emit("status", "Отключено.")
+                    return
+
+                try:
+                    message = await asyncio.wait_for(
+                        transport.receive(),
+                        timeout=0.15
+                    )
+                except asyncio.TimeoutError:
+                    continue
+
+                kind = message["type"]
+                payload = message["payload"]
+
+                if kind == "pairing_result":
+                    paired = bool(payload.get("accepted"))
+                    self.emit("paired", paired)
+                    self.emit(
+                        "status",
+                        "Подключение разрешено."
+                        if paired
+                        else "Владелец отклонил запрос."
+                    )
+
+                elif kind == "screen_frame":
+                    frame = payload.get("jpeg")
+                    if isinstance(frame, str) and len(frame) <= 48 * 1024:
+                        self.emit("screen_frame", frame)
+
+                elif kind == "screen_consent_result":
+                    accepted = bool(payload.get("accepted"))
+                    self.emit("screen_allowed", accepted)
+                    self.emit(
+                        "status",
+                        "Владелец разрешил просмотр."
+                        if accepted else "Владелец отклонил просмотр."
+                    )
+
+                elif kind == "screen_stop":
+                    self.emit("screen_allowed", False)
+                    self.emit("screen_stopped", True)
+
+                elif kind == "sysinfo_response":
+                    system = payload.get("system")
+                    if isinstance(system, dict):
+                        self.emit("sysinfo", system)
+                    else:
+                        self.emit(
+                            "status",
+                            "Получен некорректный ответ sysinfo."
+                        )
+
+                elif kind == "error":
+                    self.emit(
+                        "status",
+                        f"Relay: {payload.get('message', 'ошибка')}"
+                    )
+
+                elif kind == "ping":
+                    await transport.send(
+                        create_message(
+                            "pong",
+                            {"nonce": payload.get("nonce", "")}
+                        )
+                    )
+
+                elif kind == "close":
+                    self.emit("status", "Agent завершил соединение.")
+                    return
+
+        except (ConnectionClosed, TransportError, OSError) as exc:
+            self.emit("status", f"Соединение завершено: {exc}")
+
+        except Exception as exc:
+            self.emit("status", f"Ошибка Controller: {exc}")
+
+        finally:
+            if transport:
+                try:
+                    await transport.close()
+                except Exception:
+                    pass
+
+
+class AgentWindow:
+    def __init__(self):
+        self.root = tk.Tk()
+        self.root.title("CobaRemote — Agent")
+        self.root.geometry("470x330")
+        self.events = queue.Queue()
+        self.worker = None
+        self._build()
+        self.root.protocol("WM_DELETE_WINDOW", self._close)
+        self.root.after(100, self._poll)
+
+    def _build(self):
+        frame = ttk.Frame(self.root, padding=16)
+        frame.pack(fill="both", expand=True)
+
+        ttk.Label(
+            frame,
+            text="CobaRemote Agent",
+            font=("Segoe UI", 16, "bold")
+        ).pack(anchor="w")
+
+        ttk.Label(
+            frame,
+            text="Это устройство предоставляет доступ только после вашего согласия."
+        ).pack(anchor="w", pady=(4, 12))
+
+        self.code = tk.StringVar(value="Код появится после подключения")
+        ttk.Label(
+            frame,
+            textvariable=self.code,
+            font=("Consolas", 19, "bold")
+        ).pack(pady=8)
+
+        self.status = tk.StringVar(value="Нажмите «Запустить Agent».")
+        ttk.Label(
+            frame,
+            textvariable=self.status,
+            wraplength=420
+        ).pack(fill="x", pady=8)
+
+        self.start_btn = ttk.Button(
+            frame,
+            text="Запустить Agent",
+            command=self._start
+        )
+        self.start_btn.pack(fill="x", pady=4)
+
+        self.disconnect_btn = ttk.Button(
+            frame,
+            text="Отключить",
+            command=self._disconnect,
+            state="disabled"
+        )
+        self.disconnect_btn.pack(fill="x", pady=4)
+
+        self.screen_stop_btn = ttk.Button(
+            frame, text="Остановить просмотр экрана",
+            command=lambda: self.worker.command("screen_stop") if self.worker else None
+        )
+        self.screen_stop_btn.pack(fill="x", pady=4)
+
+    def _start(self):
+        self.worker = AgentWorker(self.events)
+        self.start_btn.configure(state="disabled")
+        self.disconnect_btn.configure(state="normal")
+
+    def _disconnect(self):
+        if self.worker:
+            self.worker.command("disconnect")
+
+    def _poll(self):
+        try:
+            while True:
+                kind, value = self.events.get_nowait()
+
+                if kind == "status":
+                    self.status.set(value)
+
+                elif kind == "code":
+                    self.code.set(f"КОД: {value}")
+
+                elif kind == "screen_consent":
+                    accepted = messagebox.askyesno(
+                        "Разрешение на просмотр экрана",
+                        value + "\n\nРазрешить просмотр? Вы сможете остановить его кнопкой в Agent.",
+                        parent=self.root
+                    )
+                    self.worker.command("screen_consent", accepted)
+
+                elif kind == "consent":
+                    accepted = messagebox.askyesno(
+                        "Запрос подключения",
+                        value
+                        + "\n\nРазрешить подключение? Согласие действует "
+                        "только для просмотра указанной базовой информации.",
+                        parent=self.root
+                    )
+                    self.worker.command("consent", accepted)
+
+        except queue.Empty:
+            pass
+
+        self.root.after(100, self._poll)
+
+    def _close(self):
+        self._disconnect()
+        self.root.destroy()
+
+    def run(self):
+        self.root.mainloop()
+
+
+class ControllerWindow:
+    def __init__(self):
+        self.root = tk.Tk()
+        self.root.title("CobaRemote — Controller")
+        self.root.geometry("520x430")
+        self.events = queue.Queue()
+        self.worker = None
+        self.paired = False
+        self._build()
+        self.root.protocol("WM_DELETE_WINDOW", self._close)
+        self.root.after(100, self._poll)
+
+    def _build(self):
+        frame = ttk.Frame(self.root, padding=16)
+        frame.pack(fill="both", expand=True)
+
+        ttk.Label(
+            frame,
+            text="CobaRemote Controller",
+            font=("Segoe UI", 16, "bold")
+        ).pack(anchor="w")
+
+        ttk.Label(
+            frame,
+            text="Подключайтесь только к устройству, владелец которого сообщил вам код."
+        ).pack(anchor="w", pady=(4, 12))
+
+        self.code = tk.StringVar()
+        row = ttk.Frame(frame)
+        row.pack(fill="x", pady=4)
+
+        ttk.Entry(
+            row,
+            textvariable=self.code,
+            font=("Consolas", 14)
+        ).pack(side="left", fill="x", expand=True)
+
+        self.pair_btn = ttk.Button(
+            row,
+            text="Подключиться",
+            command=self._pair,
+            state="disabled"
+        )
+        self.pair_btn.pack(side="left", padx=(8, 0))
+
+        self.status = tk.StringVar(
+            value="Нажмите «Запустить Controller»."
+        )
+        ttk.Label(
+            frame,
+            textvariable=self.status,
+            wraplength=470
+        ).pack(anchor="w", pady=8)
+
+        self.info = tk.Text(
+            frame,
+            height=10,
+            wrap="word",
+            state="disabled"
+        )
+        self.info.pack(fill="both", expand=True, pady=6)
+
+        self.start_btn = ttk.Button(
+            frame,
+            text="Запустить Controller",
+            command=self._start
+        )
+        self.start_btn.pack(fill="x", pady=3)
+
+        self.info_btn = ttk.Button(
+            frame,
+            text="Запросить системную информацию",
+            command=self._sysinfo,
+            state="disabled"
+        )
+        self.info_btn.pack(fill="x", pady=3)
+
+        self.screen_btn = ttk.Button(
+            frame,
+            text="Запросить просмотр экрана",
+            command=self._screen_view,
+            state="disabled"
+        )
+        self.screen_btn.pack(fill="x", pady=3)
+
+        self.screen_stop_btn = ttk.Button(
+            frame,
+            text="Остановить просмотр",
+            command=self._screen_stop,
+            state="disabled"
+        )
+        self.screen_stop_btn.pack(fill="x", pady=3)
+
+        self.screen_label = ttk.Label(frame, text="Трансляция экрана не запущена.")
+        self.screen_label.pack(fill="both", expand=True, pady=5)
+
+        self._screen_photo = None
+
+        self.disconnect_btn = ttk.Button(
+            frame,
+            text="Отключиться",
+            command=self._disconnect,
+            state="disabled"
+        )
+        self.disconnect_btn.pack(fill="x", pady=3)
+
+    def _start(self):
+        self.worker = ControllerWorker(self.events)
+        self.start_btn.configure(state="disabled")
+        self.pair_btn.configure(state="normal")
+        self.disconnect_btn.configure(state="normal")
+
+    def _pair(self):
+        code = self.code.get().strip()
+
+        if len(code) != 8 or not code.isdigit():
+            messagebox.showerror(
+                "Неверный код",
+                "Введите 8 цифр из окна Agent.",
+                parent=self.root
+            )
+            return
+
+        self.worker.command("pair", code)
+
+    def _sysinfo(self):
+        if self.worker and self.paired:
+            self.worker.command("sysinfo")
+
+    def _screen_view(self):
+        if self.worker and self.paired:
+            self.worker.command("screen_view")
+
+    def _screen_stop(self):
+        if self.worker and self.paired:
+            self.worker.command("screen_stop")
+
+    def _show_frame(self, encoded):
+        try:
+            raw = base64.b64decode(encoded, validate=True)
+            image = Image.open(io.BytesIO(raw)).convert("RGB")
+            image.thumbnail((460, 260))
+            self._screen_photo = ImageTk.PhotoImage(image)
+            self.screen_label.configure(image=self._screen_photo, text="")
+        except Exception:
+            self.screen_label.configure(text="Не удалось отобразить кадр.")
+
+    def _disconnect(self):
+        if self.worker:
+            self.worker.command("disconnect")
+
+    def _append_info(self, data):
+        labels = {
+            "os": "Операционная система",
+            "os_release": "Версия ОС",
+            "architecture": "Архитектура",
+            "python": "Версия Python",
+            "cpu_count": "Логических CPU",
+            "memory_total_mb": "ОЗУ, всего (МБ)",
+        }
+
+        self.info.configure(state="normal")
+        self.info.delete("1.0", "end")
+
+        for key, label in labels.items():
+            if key in data:
+                self.info.insert(
+                    "end",
+                    f"{label}: {data[key]}\n"
+                )
+
+        self.info.configure(state="disabled")
+
+    def _poll(self):
+        try:
+            while True:
+                kind, value = self.events.get_nowait()
+
+                if kind == "status":
+                    self.status.set(value)
+
+                elif kind == "paired":
+                    self.paired = bool(value)
+                    self.info_btn.configure(
+                        state="normal" if self.paired else "disabled"
+                    )
+                    self.screen_btn.configure(
+                        state="normal" if self.paired else "disabled"
+                    )
+
+                elif kind == "screen_frame":
+                    self._show_frame(value)
+
+                elif kind == "screen_allowed":
+                    self.screen_stop_btn.configure(
+                        state="normal" if value else "disabled"
+                    )
+
+                elif kind == "screen_stopped":
+                    self.screen_label.configure(
+                        image="", text="Трансляция экрана остановлена."
+                    )
+                    self._screen_photo = None
+                    self.screen_stop_btn.configure(state="disabled")
+
+                elif kind == "sysinfo":
+                    self._append_info(value)
+
+        except queue.Empty:
+            pass
+
+        self.root.after(100, self._poll)
+
+    def _close(self):
+        self._disconnect()
+        self.root.destroy()
+
+    def run(self):
+        self.root.mainloop()
+
+
+========== protocol.py ==========
+"""Validated JSON message protocol for CobaRemote."""
+
+from __future__ import annotations
+
+import json
+import uuid
+from typing import Any
+
+
+PROTOCOL_VERSION = 1
+MAX_MESSAGE_SIZE = 64 * 1024  # 64 KiB
+
+MESSAGE_TYPES = {
+    "hello",
+    "pair_request",
+    "pairing_code",
+    "consent_request",
+    "pairing_result",
+    "consent_response",
+    "sysinfo_request",
+    "sysinfo_response",
+    "screen_consent_request",
+    "screen_consent_response",
+    "screen_consent_result",
+    "screen_frame",
+    "screen_stop",
+    "ping",
+    "pong",
+    "close",
+    "error",
+}
+
+
+class ProtocolError(ValueError):
+    """Raised when a protocol message is invalid."""
+
+
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = {}
+
+    for key, value in pairs:
+        if key in result:
+            raise ProtocolError(f"Duplicate JSON key: {key}")
+        result[key] = value
+
+    return result
+
+
+def create_message(
+    message_type: str,
+    payload: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Create a new protocol message."""
+
+    if message_type not in MESSAGE_TYPES:
+        raise ProtocolError(f"Unsupported message type: {message_type}")
+
+    if payload is None:
+        payload = {}
+
+    if not isinstance(payload, dict):
+        raise ProtocolError("Payload must be a JSON object")
+
+    message = {
+        "version": PROTOCOL_VERSION,
+        "type": message_type,
+        "id": str(uuid.uuid4()),
+        "payload": payload,
+    }
+
+    # Validate serializability and size before returning.
+    encode_message(message)
+
+    return message
+
+
+def encode_message(message: dict[str, Any]) -> bytes:
+    """Validate and encode a message as UTF-8 JSON."""
+
+    _validate_message(message)
+
+    try:
+        encoded = json.dumps(
+            message,
+            ensure_ascii=False,
+            separators=(",", ":"),
+            allow_nan=False,
+        ).encode("utf-8")
+    except (TypeError, ValueError, UnicodeError) as exc:
+        raise ProtocolError(f"Cannot encode message: {exc}") from exc
+
+    if len(encoded) > MAX_MESSAGE_SIZE:
+        raise ProtocolError("Message exceeds maximum allowed size")
+
+    return encoded
+
+
+def decode_message(data: bytes | str) -> dict[str, Any]:
+    """Decode and validate an incoming UTF-8 JSON message."""
+
+    if isinstance(data, str):
+        try:
+            raw = data.encode("utf-8")
+        except UnicodeError as exc:
+            raise ProtocolError("Invalid text encoding") from exc
+    elif isinstance(data, bytes):
+        raw = data
+    else:
+        raise ProtocolError("Message must be bytes or string")
+
+    if len(raw) > MAX_MESSAGE_SIZE:
+        raise ProtocolError("Message exceeds maximum allowed size")
+
+    try:
+        text = raw.decode("utf-8")
+        message = json.loads(
+            text,
+            object_pairs_hook=_reject_duplicate_keys,
+            parse_constant=lambda value: (_ for _ in ()).throw(
+                ProtocolError(f"Invalid JSON constant: {value}")
+            ),
+        )
+    except ProtocolError:
+        raise
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise ProtocolError(f"Invalid JSON message: {exc}") from exc
+
+    _validate_message(message)
+    return message
+
+
+def _validate_message(message: Any) -> None:
+    """Check the structure and basic types of a message."""
+
+    if not isinstance(message, dict):
+        raise ProtocolError("Message must be a JSON object")
+
+    expected_keys = {"version", "type", "id", "payload"}
+
+    if set(message.keys()) != expected_keys:
+        raise ProtocolError("Message has missing or unexpected fields")
+
+    version = message["version"]
+
+    if type(version) is not int or version != PROTOCOL_VERSION:
+        raise ProtocolError("Unsupported protocol version")
+
+    message_type = message["type"]
+
+    if not isinstance(message_type, str) or message_type not in MESSAGE_TYPES:
+        raise ProtocolError("Unsupported message type")
+
+    message_id = message["id"]
+
+    if not isinstance(message_id, str) or len(message_id) != 36:
+        raise ProtocolError("Invalid message ID")
+
+    try:
+        uuid.UUID(message_id)
+    except ValueError as exc:
+        raise ProtocolError("Invalid message ID") from exc
+
+    if not isinstance(message["payload"], dict):
+        raise ProtocolError("Payload must be a JSON object")
+
+
+
+========== README.md ==========
+
+
+========== README_CLIENT_PACK.md ==========
+# CobaRemote — клиентский пакет (этапы 5–8)
+
+## Установка
+Скопируйте папки `client`, `controller`, `common` и `tests` в корень существующего проекта, согласившись на добавление новых файлов. Существующие `common/protocol.py`, `common/ws_websockets.py`, `server/relay.py` и существующие тесты не заменяйте.
+
+Требуется активированное виртуальное окружение и установленные зависимости из `requirements.txt`.
+
+## Запуск
+Терминал 1:
+```powershell
+python -m server.relay
+```
+Терминал 2:
+```powershell
+python -m client.agent
+```
+Терминал 3:
+```powershell
+python -m controller.controller
+```
+
+В Agent нажмите «Запустить Agent» и передайте показанный код владельцу Controller. В Controller нажмите «Запустить Controller», введите код и запросите подключение. Владелец устройства должен вручную разрешить запрос в окне Agent.
+
+## Проверка
+```powershell
+python -m compileall common client controller server security tests
+python -m unittest discover -s tests -v
+```
+
+## Ограничения
+- По умолчанию подключение только к `127.0.0.1`.
+- Передача системной информации ограничена ОС, версией ОС, архитектурой, версией Python, количеством логических CPU и общим объемом RAM.
+- Не передаются имя пользователя, имя компьютера, IP-адреса, список процессов, файлы, пароли или токены.
+- Нет удаленного выполнения команд, скрытого доступа или автозапуска.
+- Не выставляйте Relay в интернет. Для удаленной работы сначала необходимы TLS, аутентификация Relay, строгие схемы payload, аудит безопасности и дополнительные тесты.
+
+
+========== relay.py ==========
 import asyncio
 import logging
 import secrets
@@ -1474,6 +1995,11 @@ ALLOWED_ROLES = {"agent", "controller"}
 ALLOWED_MESSAGES = {
     "sysinfo_request",
     "sysinfo_response",
+    "screen_consent_request",
+    "screen_consent_response",
+    "screen_consent_result",
+    "screen_frame",
+    "screen_stop",
     "ping",
     "pong",
     "close",
@@ -1488,6 +2014,9 @@ class RelaySession:
     consent_pending: bool = False
     code_expires_at: float = 0.0
     consent_deadline: float = 0.0
+    screen_view_allowed: bool = False
+    screen_consent_pending: bool = False
+    screen_consent_deadline: float = 0.0
     lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
 
@@ -1766,6 +2295,64 @@ class RelayServer:
 
             return True
 
+        if message_type == "screen_consent_response":
+            accepted = message["payload"].get("accepted")
+            if type(accepted) is not bool:
+                await self._send_error(websocket, "Invalid screen consent response")
+                return True
+
+            async with session.lock:
+                if (
+                    session.agent is not websocket
+                    or not session.paired
+                    or not session.screen_consent_pending
+                    or session.controller is None
+                ):
+                    await self._send_error(websocket, "No pending screen consent")
+                    return True
+
+                controller = session.controller
+                session.screen_consent_pending = False
+                session.screen_consent_deadline = 0.0
+                session.screen_view_allowed = accepted
+
+            await self._send(controller, "screen_consent_result", {"accepted": accepted})
+            await self._send(websocket, "screen_consent_result", {"accepted": accepted})
+            return True
+
+        if message_type == "screen_frame":
+            frame = message["payload"].get("jpeg")
+            async with session.lock:
+                allowed = (
+                    session.agent is websocket
+                    and session.paired
+                    and session.screen_view_allowed
+                    and isinstance(frame, str)
+                    and len(frame) <= 48 * 1024
+                )
+                target = session.controller
+
+            if not allowed or target is None:
+                await self._send_error(websocket, "Screen streaming is not permitted")
+                return True
+
+            await target.send(encode_message(message))
+            return True
+
+        if message_type == "screen_stop":
+            async with session.lock:
+                if session.agent is not websocket or not session.paired:
+                    await self._send_error(websocket, "Session is not paired")
+                    return True
+                session.screen_view_allowed = False
+                session.screen_consent_pending = False
+                session.screen_consent_deadline = 0.0
+                target = session.controller
+
+            if target is not None:
+                await target.send(encode_message(message))
+            return True
+
         if message_type not in ALLOWED_MESSAGES:
             await self._send_error(
                 websocket,
@@ -1801,6 +2388,40 @@ class RelayServer:
         message: dict,
     ) -> bool:
         message_type = message["type"]
+
+        if message_type == "screen_consent_request":
+            async with session.lock:
+                if (
+                    not session.paired
+                    or session.controller is not websocket
+                    or session.agent is None
+                ):
+                    await self._send_error(websocket, "Session is not paired")
+                    return True
+                if session.screen_view_allowed or session.screen_consent_pending:
+                    await self._send_error(websocket, "Screen consent is already active or pending")
+                    return True
+
+                session.screen_consent_pending = True
+                session.screen_consent_deadline = time.monotonic() + self.consent_timeout
+                target = session.agent
+
+            await self._send(target, "screen_consent_request", {"requested": True})
+            return True
+
+        if message_type == "screen_stop":
+            async with session.lock:
+                if not session.paired or session.controller is not websocket:
+                    await self._send_error(websocket, "Session is not paired")
+                    return True
+                session.screen_view_allowed = False
+                session.screen_consent_pending = False
+                session.screen_consent_deadline = 0.0
+                target = session.agent
+
+            if target is not None:
+                await target.send(encode_message(message))
+            return True
 
         if message_type not in ALLOWED_MESSAGES:
             await self._send_error(
@@ -1856,6 +2477,9 @@ class RelayServer:
                 session.paired = False
                 session.consent_pending = False
                 session.consent_deadline = 0.0
+                session.screen_view_allowed = False
+                session.screen_consent_pending = False
+                session.screen_consent_deadline = 0.0
 
                 self.authority.revoke(session_id)
 
@@ -1867,6 +2491,9 @@ class RelayServer:
                 session.paired = False
                 session.consent_pending = False
                 session.consent_deadline = 0.0
+                session.screen_view_allowed = False
+                session.screen_consent_pending = False
+                session.screen_consent_deadline = 0.0
 
                 if session.agent is not None:
                     replacement_agent = session.agent
@@ -1910,12 +2537,14 @@ class RelayServer:
                 expired_controller = None
                 replacement_agent = None
                 replacement_code = None
-                timed_out = False
+                timeout_message = None
+                close_controller = False
 
                 async with session.lock:
                     if session.agent is None:
                         continue
 
+                    # Тайм-аут первоначального подключения.
                     if (
                         session.consent_pending
                         and now >= session.consent_deadline
@@ -1931,7 +2560,18 @@ class RelayServer:
                             session_id,
                             session,
                         )
-                        timed_out = True
+                        timeout_message = "pairing_result"
+                        close_controller = True
+
+                    # Тайм-аут отдельного разрешения на просмотр экрана.
+                    elif (
+                        session.screen_consent_pending
+                        and now >= session.screen_consent_deadline
+                    ):
+                        session.screen_consent_pending = False
+                        session.screen_consent_deadline = 0.0
+                        timeout_message = "screen_consent_result"
+                        expired_controller = session.controller
 
                     elif (
                         not session.paired
@@ -1944,12 +2584,12 @@ class RelayServer:
                             session,
                         )
 
-                if timed_out:
+                if timeout_message:
                     if expired_controller is not None:
                         try:
                             await self._send(
                                 expired_controller,
-                                "pairing_result",
+                                timeout_message,
                                 {"accepted": False},
                             )
                         except Exception:
@@ -1959,7 +2599,7 @@ class RelayServer:
                         try:
                             await self._send(
                                 replacement_agent,
-                                "pairing_result",
+                                timeout_message,
                                 {"accepted": False},
                             )
                         except Exception:
@@ -1974,7 +2614,7 @@ class RelayServer:
                     except Exception:
                         pass
 
-                if expired_controller is not None:
+                if close_controller and expired_controller is not None:
                     try:
                         await expired_controller.close()
                     except Exception:
@@ -2176,10 +2816,105 @@ if __name__ == "__main__":
 
 
 
-========== server\__init__.py ==========
+========== requirements.txt ==========
+websockets==15.0.1
+cryptography>=44,<47
+mss>=10.0.0,<11
+Pillow>=11.0.0,<13
 
 
-========== tests\test_auth.py ==========
+========== screen.py ==========
+"""Consent-gated screen capture for CobaRemote."""
+from __future__ import annotations
+
+import base64
+import io
+import time
+
+import mss
+from PIL import Image
+
+
+class ScreenCapture:
+    def __init__(self, max_width: int = 1280, max_height: int = 720,
+                 fps: int = 8, jpeg_quality: int = 55):
+        self.max_width = max_width
+        self.max_height = max_height
+        self.interval = 1.0 / max(1, min(fps, 15))
+        self.jpeg_quality = max(25, min(jpeg_quality, 80))
+        self._last_frame = 0.0
+
+    def capture(self) -> str | None:
+        now = time.monotonic()
+        if now - self._last_frame < self.interval:
+            return None
+
+        self._last_frame = now
+
+        with mss.mss() as screen:
+            monitor = screen.monitors[1]
+            shot = screen.grab(monitor)
+            image = Image.frombytes("RGB", shot.size, shot.rgb)
+
+        image.thumbnail((self.max_width, self.max_height))
+
+        output = io.BytesIO()
+        image.save(output, format="JPEG", quality=self.jpeg_quality,
+                   optimize=True)
+
+        data = output.getvalue()
+        if len(data) > 36 * 1024:
+            output = io.BytesIO()
+            image.save(output, format="JPEG", quality=35, optimize=True)
+            data = output.getvalue()
+
+        if len(data) > 36 * 1024:
+            return None
+
+        return base64.b64encode(data).decode("ascii")
+
+
+========== system_info.py ==========
+"""Small allow-listed system information payload; deliberately excludes secrets."""
+from __future__ import annotations
+import os
+import platform
+import sys
+
+def collect_system_info() -> dict:
+    info = {
+        "os": platform.system(),
+        "os_release": platform.release(),
+        "architecture": platform.machine(),
+        "python": platform.python_version(),
+        "cpu_count": os.cpu_count() or 0,
+    }
+    # Optional RAM total. Do not collect usernames, hostnames, IPs, files or processes.
+    if platform.system() == "Windows":
+        try:
+            import ctypes
+            class MEMORYSTATUSEX(ctypes.Structure):
+                _fields_ = [
+                    ("dwLength", ctypes.c_ulong),
+                    ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong),
+                    ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong),
+                    ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong),
+                    ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+                ]
+            status = MEMORYSTATUSEX()
+            status.dwLength = ctypes.sizeof(status)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+                info["memory_total_mb"] = int(status.ullTotalPhys // (1024 * 1024))
+        except Exception:
+            pass
+    return info
+
+
+========== test_auth.py ==========
 import unittest
 from unittest.mock import patch
 
@@ -2262,90 +2997,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
-========== tests\test_device_identity.py ==========
-import base64
-import json
-import tempfile
-import unittest
-from pathlib import Path
-
-from security.device_identity import DeviceIdentity, DeviceIdentityError
-
-
-class DeviceIdentityTests(unittest.TestCase):
-    def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.path = Path(self.temp.name) / "identity.json"
-
-    def tearDown(self):
-        self.temp.cleanup()
-
-    def test_creates_identity_file(self):
-        identity = DeviceIdentity.load_or_create(self.path)
-        self.assertTrue(self.path.exists())
-        self.assertEqual(len(identity.device_id), 64)
-
-    def test_identity_persists_after_reload(self):
-        first = DeviceIdentity.load_or_create(self.path)
-        second = DeviceIdentity.load_or_create(self.path)
-        self.assertEqual(first.device_id, second.device_id)
-        self.assertEqual(first.public_key_b64, second.public_key_b64)
-
-    def test_signature_verifies(self):
-        identity = DeviceIdentity.load_or_create(self.path)
-        challenge = b"cobaremote-test-challenge-123"
-        signature = identity.sign(challenge)
-        self.assertTrue(
-            DeviceIdentity.verify(
-                identity.public_key_b64, challenge, signature
-            )
-        )
-
-    def test_wrong_challenge_is_rejected(self):
-        identity = DeviceIdentity.load_or_create(self.path)
-        signature = identity.sign(b"original-challenge-123")
-        self.assertFalse(
-            DeviceIdentity.verify(
-                identity.public_key_b64,
-                b"different-challenge-123",
-                signature,
-            )
-        )
-
-    def test_wrong_public_key_is_rejected(self):
-        first = DeviceIdentity.load_or_create(self.path)
-        other_path = Path(self.temp.name) / "other.json"
-        second = DeviceIdentity.load_or_create(other_path)
-        signature = first.sign(b"cobaremote-test-challenge-123")
-        self.assertFalse(
-            DeviceIdentity.verify(
-                second.public_key_b64,
-                b"cobaremote-test-challenge-123",
-                signature,
-            )
-        )
-
-    def test_short_challenge_is_rejected(self):
-        identity = DeviceIdentity.load_or_create(self.path)
-        with self.assertRaises(DeviceIdentityError):
-            identity.sign(b"short")
-
-    def test_corrupt_file_is_rejected(self):
-        self.path.write_text("{broken json", encoding="utf-8")
-        with self.assertRaises(DeviceIdentityError):
-            DeviceIdentity.load_or_create(self.path)
-
-    def test_invalid_public_key_is_rejected(self):
-        self.assertFalse(
-            DeviceIdentity.verify("not-base64!", b"challenge-123456", b"bad")
-        )
-
-
-if __name__ == "__main__":
-    unittest.main()
-
-
-========== tests\test_device_registry.py ==========
+========== test_device_registry.py ==========
 import tempfile
 import unittest
 from pathlib import Path
@@ -2412,7 +3064,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
-========== tests\test_protocol.py ==========
+========== test_protocol.py ==========
 import unittest
 import uuid
 
@@ -2471,7 +3123,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
-========== tests\test_relay.py ==========
+========== test_relay.py ==========
 import asyncio
 import unittest
 
@@ -2825,7 +3477,64 @@ if __name__ == "__main__":
 
 
 
-========== tests\test_system_info.py ==========
+========== test_results.txt ==========
+test_attempt_limit (test_auth.PairingTests.test_attempt_limit) ... ok
+test_code_is_single_use (test_auth.PairingTests.test_code_is_single_use) ... ok
+test_expired_code (test_auth.PairingTests.test_expired_code) ... ok
+test_invalid_code_format (test_auth.PairingTests.test_invalid_code_format) ... ok
+test_invalid_secret (test_auth.PairingTests.test_invalid_secret) ... ok
+test_issue_code (test_auth.PairingTests.test_issue_code) ... ok
+test_revoke (test_auth.PairingTests.test_revoke) ... ok
+test_valid_code (test_auth.PairingTests.test_valid_code) ... ok
+test_verify_code_is_single_use (test_auth.PairingTests.test_verify_code_is_single_use) ... ok
+test_verify_code_rejects_expired_code (test_auth.PairingTests.test_verify_code_rejects_expired_code) ... ok
+test_verify_code_rejects_wrong_code (test_auth.PairingTests.test_verify_code_rejects_wrong_code) ... ok
+test_verify_code_returns_session_id (test_auth.PairingTests.test_verify_code_returns_session_id) ... ok
+test_wrong_code (test_auth.PairingTests.test_wrong_code) ... ok
+test_corrupt_file_is_rejected (test_device_identity.DeviceIdentityTests.test_corrupt_file_is_rejected) ... ok
+test_creates_identity_file (test_device_identity.DeviceIdentityTests.test_creates_identity_file) ... ok
+test_identity_persists_after_reload (test_device_identity.DeviceIdentityTests.test_identity_persists_after_reload) ... ok
+test_invalid_public_key_is_rejected (test_device_identity.DeviceIdentityTests.test_invalid_public_key_is_rejected) ... ok
+test_short_challenge_is_rejected (test_device_identity.DeviceIdentityTests.test_short_challenge_is_rejected) ... ok
+test_signature_verifies (test_device_identity.DeviceIdentityTests.test_signature_verifies) ... ok
+test_wrong_challenge_is_rejected (test_device_identity.DeviceIdentityTests.test_wrong_challenge_is_rejected) ... ok
+test_wrong_public_key_is_rejected (test_device_identity.DeviceIdentityTests.test_wrong_public_key_is_rejected) ... ok
+test_corrupt_file_rejected (test_device_registry.DeviceRegistryTests.test_corrupt_file_rejected) ... ok
+test_empty_name_rejected (test_device_registry.DeviceRegistryTests.test_empty_name_rejected) ... ok
+test_long_name_rejected (test_device_registry.DeviceRegistryTests.test_long_name_rejected) ... ok
+test_persistence (test_device_registry.DeviceRegistryTests.test_persistence) ... ok
+test_register_and_list (test_device_registry.DeviceRegistryTests.test_register_and_list) ... ok
+test_remove (test_device_registry.DeviceRegistryTests.test_remove) ... ok
+test_revoke (test_device_registry.DeviceRegistryTests.test_revoke) ... ok
+test_unique_ids (test_device_registry.DeviceRegistryTests.test_unique_ids) ... ok
+test_unknown_remove (test_device_registry.DeviceRegistryTests.test_unknown_remove) ... ok
+test_duplicate_json_keys (test_protocol.ProtocolTests.test_duplicate_json_keys) ... ok
+test_invalid_json (test_protocol.ProtocolTests.test_invalid_json) ... ok
+test_oversized_message (test_protocol.ProtocolTests.test_oversized_message) ... ok
+test_payload_must_be_object (test_protocol.ProtocolTests.test_payload_must_be_object) ... ok
+test_ping_roundtrip (test_protocol.ProtocolTests.test_ping_roundtrip) ... ok
+test_unknown_message_type (test_protocol.ProtocolTests.test_unknown_message_type) ... ok
+test_uuid_is_valid (test_protocol.ProtocolTests.test_uuid_is_valid) ... ok
+test_wrong_version (test_protocol.ProtocolTests.test_wrong_version) ... ok
+test_agent_can_deny_pairing_and_retry (test_relay.RelayIntegrationTests.test_agent_can_deny_pairing_and_retry) ... ok
+test_agent_controller_ping_pong (test_relay.RelayIntegrationTests.test_agent_controller_ping_pong) ... ok
+test_attempt_limit_survives_reconnection (test_relay.RelayIntegrationTests.test_attempt_limit_survives_reconnection) ... ok
+test_consent_timeout_releases_controller (test_relay.RelayIntegrationTests.test_consent_timeout_releases_controller) ... ok
+test_controller_cannot_choose_session_id (test_relay.RelayIntegrationTests.test_controller_cannot_choose_session_id) ... WARNING:root:Relay rejected client: Controller must submit a pairing code first
+ok
+test_expired_code_is_replaced (test_relay.RelayIntegrationTests.test_expired_code_is_replaced) ... ok
+test_invalid_pairing_code_attempt_limit (test_relay.RelayIntegrationTests.test_invalid_pairing_code_attempt_limit) ... ok
+test_messages_blocked_before_consent (test_relay.RelayIntegrationTests.test_messages_blocked_before_consent) ... ok
+test_session_cleanup_after_agent_disconnect (test_relay.RelayIntegrationTests.test_session_cleanup_after_agent_disconnect) ... ok
+test_allowlisted_fields_only (test_system_info.SystemInfoTests.test_allowlisted_fields_only) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.831s
+
+OK
+
+
+========== test_system_info.py ==========
 import unittest
 from common.system_info import collect_system_info
 
@@ -2840,4 +3549,137 @@ class SystemInfoTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+========== transport.py ==========
+from abc import ABC, abstractmethod
+from typing import Any
+
+
+class Transport(ABC):
+    """Common asynchronous transport interface."""
+
+    @abstractmethod
+    async def send(self, message: dict[str, Any]) -> None:
+        raise NotImplementedError
+
+    @abstractmethod
+    async def receive(self) -> dict[str, Any]:
+        raise NotImplementedError
+
+    @abstractmethod
+    async def close(self) -> None:
+        raise NotImplementedError
+
+
+========== ws_websockets.py ==========
+from typing import Any
+
+from websockets.asyncio.client import connect, ClientConnection
+from websockets.exceptions import ConnectionClosed as WebSocketConnectionClosed
+
+from common.errors import (
+    ConnectionClosed,
+    ProtocolTransportError,
+    TransportError,
+)
+from common.protocol import ProtocolError, encode_message, decode_message
+from common.transport import Transport
+
+
+class WebSocketTransport(Transport):
+    """WebSocket transport using the websockets package."""
+
+    def __init__(self, connection: ClientConnection):
+        self._connection = connection
+        self._closed = False
+
+    @classmethod
+    async def open(cls, uri: str) -> "WebSocketTransport":
+        try:
+            connection = await connect(
+                uri,
+                open_timeout=10,
+                close_timeout=5,
+                max_size=64 * 1024,
+                ping_interval=20,
+                ping_timeout=20,
+            )
+            return cls(connection)
+
+        except Exception as exc:
+            raise TransportError(
+                f"Could not connect: {exc}"
+            ) from exc
+
+    async def send(self, message: dict[str, Any]) -> None:
+        if self._closed:
+            raise ConnectionClosed("Transport is closed")
+
+        try:
+            encoded = encode_message(message)
+        except ProtocolError as exc:
+            raise ProtocolTransportError(
+                f"Could not encode message: {exc}"
+            ) from exc
+
+        try:
+            await self._connection.send(encoded)
+
+        except WebSocketConnectionClosed as exc:
+            self._closed = True
+            raise ConnectionClosed(
+                "Remote connection closed during send"
+            ) from exc
+
+        except Exception as exc:
+            raise TransportError(
+                f"Send failed: {exc}"
+            ) from exc
+
+    async def receive(self) -> dict[str, Any]:
+        if self._closed:
+            raise ConnectionClosed("Transport is closed")
+
+        try:
+            raw = await self._connection.recv()
+
+        except WebSocketConnectionClosed as exc:
+            self._closed = True
+            raise ConnectionClosed(
+                "Remote connection closed"
+            ) from exc
+
+        except Exception as exc:
+            raise TransportError(
+                f"Receive failed: {exc}"
+            ) from exc
+
+        if isinstance(raw, str):
+            raw = raw.encode("utf-8")
+
+        try:
+            return decode_message(raw)
+
+        except ProtocolError as exc:
+            raise ProtocolTransportError(
+                f"Received invalid protocol message: {exc}"
+            ) from exc
+
+    async def close(self) -> None:
+        if self._closed:
+            return
+
+        self._closed = True
+
+        try:
+            await self._connection.close()
+
+        except Exception as exc:
+            raise TransportError(
+                f"Close failed: {exc}"
+            ) from exc
+
+
+========== __init__.py ==========
 
